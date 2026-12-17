@@ -15,6 +15,10 @@ Orca 오른쪽 사이드바에서 DB 를 보는 패널. 프로젝트 설정 파�
 - 외래키: 테이블을 고르면 컬럼 표에 「참조(FK)」, 아래에 「가리키는 테이블」·「이 테이블을 가리키는 곳」. 누르면 그 테이블로, ⧉ 는 JOIN 문을 SQL 칸에 추가 (CUBRID 는 미지원).
 - 넓은 화면·여러 창: 맨 위 ⧉ 「새 SQL 창」은 ~/DB워크시트/쿼리 N.dbsql 을 만들어 Orca 편집기 탭으로 연다(왼쪽 테이블, 오른쪽 SQL·결과).
   탭마다 접속과 SQL 이 따로 있고 파일로 저장된다(⌘S). .dbsql 파일은 어디 있든 이 편집기로 열린다. 패널의 경계선은 끌어서 크기 조절.
+- 매퍼(MyBatis): 「매퍼」 탭에서 프로젝트의 매퍼 XML 문장을 검색해 고르면 파라미터 칸이 뜨고, 값을 넣는 즉시 실행할 SQL 이 조립된다
+  (`<if>`·`<choose>`·`<where>`·`<set>`·`<trim>`·`<foreach>`·`<include>`(+property)·`<bind>`·`_databaseId`). 빈칸 = null, `''` = 빈 글자,
+  목록은 `A,B` 또는 JSON(`[{"id":1}]`). 실행 ▶ 은 SQL 칸에 붙여 실행(운영은 조회만 그대로). 넣은 값은 문장마다 기억.
+  한 글자 비교(`x == 'Y'`)처럼 실제 MyBatis 에서 오류 나는 조건식, 모르는 메서드, 비어 있는 `${}` 는 경고. 「원본 열기」는 XML 의 그 줄을 Orca 편집기로.
 - DBeaver 로 열기: 개발 접속 옆 「DBeaver」 버튼, 또는 Orca 안에서 못 붙을 때 나오는 버튼으로 같은 접속을 DBeaver 에서 연다
   (임시 접속, 저장 안 함, SQL 편집기까지 열림). 운영 접속은 쓰기를 막을 수 없어 열지 않는다. DBeaver 가 /Applications 에 있어야 함.
 
@@ -56,5 +60,5 @@ npm run build      # → dist/worker.mjs
 orca plugin dev reload .
 ```
 
-파일 구성: `src/worker.ts` 요청 처리 · `src/drivers.ts` DB 종류별 연결 · `src/profiles.ts` 설정 파일 읽기 ·
+파일 구성: `src/worker.ts` 요청 처리 · `src/mybatis.ts` 매퍼 읽기·SQL 조립 · `src/mapper.js` 매퍼 탭 · `src/drivers.ts` DB 종류별 연결 · `src/profiles.ts` 설정 파일 읽기 ·
 `src/dialect.js` DB 종류·버전별 문법(패널·워커 공용) · `src/complete.js` 자동완성 · `src/panel.*` 화면
