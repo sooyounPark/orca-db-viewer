@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "id": "db-viewer",
+  "publisher": "sooyounpark",
+  "name": "DB 보기",
+  "version": "0.3.0",
+  "description": "프로젝트 설정(application*.properties·yml)의 DB 접속으로 테이블·컬럼을 보고 SQL 을 실행합니다. MariaDB·MySQL·PostgreSQL·Oracle(12c+)·SQL Server·CUBRID. 운영 DB 는 조회만, 개발 DB 쓰기는 확인 후. DB 버전별 문법 확인·자동완성.",
+  "license": "MIT",
+  "repository": "https://github.com/sooyounPark/orca-db-viewer",
+  "engines": {
+    "orca": ">=1.4.248"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "dist/worker.mjs",
+  "contributes": {
+    "panels": [
+      {
+        "id": "db-viewer",
+        "title": "DB 보기",
+        "icon": "database",
+        "entry": "src/panel.html"
+      }
+    ],
+    "customEditors": [
+      {
+        "id": "db-sheet",
+        "title": "DB 워크시트",
+        "extensions": [
+          ".dbsql"
+        ],
+        "entry": "src/panel.html",
+        "frame": "isolated"
+      }
+    ]
+  },
+  "capabilities": [
+    {
+      "kind": "storage:own"
+    },
+    {
+      "kind": "secrets:own"
+    }
+  ]
+}

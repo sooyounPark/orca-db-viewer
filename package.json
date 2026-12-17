@@ -1,0 +1,17 @@
+{
+  "name": "orca-db-viewer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/worker.ts --bundle --platform=node --format=esm --target=node20 --external:orca --external:'orca/*' --external:pg-native --external:cloudflare:sockets --outfile=dist/worker.mjs \"--banner:js=import { createRequire as __cr } from 'module'; const require = __cr(import.meta.url);\" --log-level=warning --resolve-extensions=.ts,.mjs,.js,.json"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "mssql": "^11.0.3",
+    "mysql2": "^3.27.0",
+    "node-cubrid": "^11.0.0",
+    "oracledb": "^6.10.0",
+    "pg": "^8.23.1",
+    "pg-cursor": "^2.22.1"
+  }
+}

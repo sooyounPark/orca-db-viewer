@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="./panel.css">
+</head>
+<body>
+  <header>
+    <div class="row">
+      <select id="conn" aria-label="접속"></select>
+      <button id="newSheet" class="icon" title="새 SQL 창(워크시트) — Orca 편집기 탭으로 열림, 여러 개 가능" aria-label="새 SQL 창">⧉</button>
+      <button id="reload" class="icon" title="설정 파일 다시 읽기" aria-label="설정 파일 다시 읽기">↻</button>
+      <button id="setBtn" class="icon" title="설정: 프로젝트 폴더·개발 DB 주소" aria-label="설정">⚙</button>
+    </div>
+    <div id="settings" class="callout" hidden>
+      <b>설정</b>
+      <label class="small">프로젝트 폴더 (한 줄에 하나) — 이 아래의 application*.properties·*.yml 에서 접속 정보를 찾습니다
+        <textarea id="setRoots" rows="3" spellcheck="false"></textarea></label>
+      <label class="small">쓰기를 허용할 개발 DB 주소 (한 줄에 하나) — 여기 없는 주소는 모두 조회만
+        <textarea id="setHosts" rows="3" spellcheck="false"></textarea></label>
+      <div class="row"><button id="setSave" class="primary">저장</button><button id="setDefault">기본값</button><button id="setClose">닫기</button></div>
+      <div id="setMsg" class="muted small"></div>
+    </div>
+    <div id="connInfo" class="info"></div>
+    <div id="pwBox" class="callout warn" hidden>
+      <div id="pwTitle"></div>
+      <div class="row"><input id="pw" type="password" placeholder="비밀번호" aria-label="비밀번호"><button id="pwSave">저장</button></div>
+      <div class="muted small">Orca 비밀 저장소에 암호화해 보관합니다.</div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="tables" class="on">테이블</button>
+      <button role="tab" data-tab="query">SQL</button>
+    </nav>
+  </header>
+
+  <section id="tab-tables">
+    <div class="row"><input id="filter" type="search" placeholder="테이블·설명 검색" aria-label="테이블 검색"><button id="refresh" class="icon" title="테이블·컬럼·자동완성 다시 읽기 (DB 가 바뀌었을 때)" aria-label="테이블 다시 읽기">⟳</button></div>
+    <div id="tablesMsg" class="muted small"></div>
+    <div id="extBox" class="callout warn small" hidden><span id="extMsg"></span> <button id="extOpen" class="sm primary">DBeaver 로 열기</button></div>
+    <ul id="tables" class="list"></ul>
+    <div id="detail" hidden>
+      <div class="split" data-split="list" title="끌어서 목록 높이 조절 · 두 번 눌러 기본값"></div>
+      <div class="row between"><b id="dName"></b><button id="peek">데이터 100행</button></div>
+      <div class="row wrap"><button id="mkSelect" class="sm">SELECT 만들기</button><button id="cpName" class="sm">이름 복사</button><span class="muted small">컬럼 더블클릭 → SQL 에 넣기</span></div>
+      <div id="dComment" class="muted small"></div>
+      <div class="grid-wrap"><table id="cols" class="grid"></table></div>
+      <div id="fkBox" class="fk small" hidden></div>
+    </div>
+  </section>
+
+  <section id="tab-query" hidden>
+    <textarea id="sql" rows="14" spellcheck="false" placeholder="여러 문장을 써 두고 커서가 있는 문장만 실행 — ⌘/Ctrl+Enter · Ctrl+Space 자동완성"></textarea>
+    <div class="split" data-split="sql" title="끌어서 SQL 칸 높이 조절 · 두 번 눌러 기본값"></div>
+    <div class="row between">
+      <button id="run" class="primary" title="선택한 부분, 없으면 커서가 있는 문장(; 기준)을 실행">실행 ▶</button>
+      <span id="qStatus" class="muted small"></span>
+    </div>
+    <div id="acStatus" class="muted small"></div>
+    <div id="lint" class="callout warn small" hidden></div>
+    <div id="confirm" class="callout warn" hidden>
+      <div id="cTitle"></div>
+      <div id="cWhere" class="muted small"></div>
+      <div class="row"><button id="cYes" class="danger">실행</button><button id="cNo">취소</button></div>
+    </div>
+    <div id="qErr" class="callout bad" hidden></div>
+    <div id="qNote" class="callout ok" hidden></div>
+    <div id="resBar" class="row wrap" hidden>
+      <input id="resFilter" type="search" placeholder="결과에서 찾기" aria-label="결과에서 찾기">
+      <button id="cpTsv" class="sm" title="엑셀에 바로 붙여 넣을 수 있게 탭으로 구분해 복사">복사</button>
+      <button id="saveCsv" class="sm">CSV 저장</button>
+    </div>
+    <div class="grid-wrap tall"><table id="result" class="grid"></table></div>
+    <div id="cell" class="cellview" hidden><div class="row between"><b id="cellName"></b><button id="cellCopy">복사</button></div><pre id="cellVal"></pre></div>
+    <details id="histBox"><summary>최근 실행</summary><ul id="hist" class="list"></ul></details>
+  </section>
+  <script src="./dialect.js"></script>
+  <script src="./complete.js"></script>
+  <script src="./panel.js"></script>
+</body>
+</html>
