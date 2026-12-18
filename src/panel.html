@@ -37,19 +37,18 @@
       <button role="tab" data-tab="query">SQL</button>
     </nav>
   </header>
-  <div class="vsplit" data-vsplit="list" id="midSplit" title="끌어서 너비 조절 · 두 번 눌러 기본값"></div>
-  <div class="vsplit" data-vsplit="left" id="leftSplit" title="끌어서 왼쪽 너비 조절 · 두 번 눌러 기본값"></div>
+  <div id="dock"></div>
 
   <section id="tab-tables">
     <div id="tList" class="listPane" data-pane-el="list">
-      <div class="ph" data-pane="list" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">테이블 목록</div>
+      <div class="ph" data-pane="list" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">테이블 목록</div>
       <div class="row"><input id="filter" type="search" placeholder="테이블·설명 검색" aria-label="테이블 검색"><button id="refresh" class="icon" title="테이블·컬럼·자동완성 다시 읽기 (DB 가 바뀌었을 때)" aria-label="테이블 다시 읽기">⟳</button></div>
       <div id="tablesMsg" class="muted small"></div>
       <div id="extBox" class="callout warn small" hidden><span id="extMsg"></span> <button id="extOpen" class="sm primary">DBeaver 로 열기</button></div>
       <ul id="tables" class="list"></ul>
     </div>
     <div id="paneDetail" class="detPane" data-pane-el="detail">
-    <div class="ph" data-pane="detail" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">테이블 상세</div>
+    <div class="ph" data-pane="detail" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">테이블 상세</div>
     <div id="detailEmpty" class="empty muted">테이블 목록에서 테이블을 고르세요</div>
     <div id="detail" hidden>
       <div class="split" data-split="list" title="끌어서 목록 높이 조절 · 두 번 눌러 기본값"></div>
@@ -66,13 +65,13 @@
 
   <section id="tab-mapper" hidden>
     <div id="mbListPane" class="listPane" data-pane-el="list">
-    <div class="ph" data-pane="list" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">매퍼 문장</div>
+    <div class="ph" data-pane="list" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">매퍼 문장</div>
     <div class="row"><select id="mbProj" aria-label="프로젝트" class="narrow"></select><input id="mbQ" type="search" placeholder="매퍼 문장 검색 - id · namespace · 파일" aria-label="매퍼 문장 검색"><button id="mbRefresh" class="icon" title="매퍼 파일 다시 읽기" aria-label="매퍼 다시 읽기">⟳</button></div>
     <div id="mbMsg" class="muted small"></div>
     <ul id="mbList" class="list"></ul>
     </div>
     <div id="mbPane" class="detPane" data-pane-el="detail">
-    <div class="ph" data-pane="detail" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">문장 상세</div>
+    <div class="ph" data-pane="detail" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">문장 상세</div>
     <div class="empty muted">목록에서 문장을 고르세요</div>
     <div id="mbDetail" hidden>
       <div class="split" data-split="mb" title="끌어서 목록 높이 조절 · 두 번 눌러 기본값"></div>
@@ -90,7 +89,7 @@
 
   <section id="tab-logs" hidden>
     <div id="lgListPane" class="listPane" data-pane-el="list">
-    <div class="ph" data-pane="list" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">로그</div>
+    <div class="ph" data-pane="list" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">로그</div>
     <div class="row"><select id="lgFile" aria-label="로그 파일"></select><button id="lgRefresh" class="icon" title="로그 파일 목록 다시 찾기" aria-label="로그 목록 다시 찾기">⟳</button><button id="lgAddBtn" class="sm" title="원하는 로그 파일·폴더 열기">열기…</button><button id="lgFollow" class="sm" title="2초마다 새로 읽어 끝을 따라감">따라가기</button></div>
     <div id="lgAdd" class="callout small" hidden>
       <div class="row"><input id="lgPath" type="text" spellcheck="false" placeholder="로그 파일·폴더 경로 - 예: ~/logs/app.log" aria-label="로그 경로"><button id="lgPathGo" class="sm primary">열기</button></div>
@@ -103,7 +102,7 @@
     <ul id="lgList" class="list"></ul>
     </div>
     <div id="lgPane" class="detPane" data-pane-el="detail">
-    <div class="ph" data-pane="detail" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">로그 상세</div>
+    <div class="ph" data-pane="detail" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">로그 상세</div>
     <div class="empty muted">목록에서 항목을 고르세요</div>
     <div id="lgDetail" hidden>
       <div class="split" data-split="lg" title="끌어서 목록 높이 조절 · 두 번 눌러 기본값"></div>
@@ -117,13 +116,13 @@
   <section id="tab-api" hidden>
    <div class="apLeft">
     <div id="apListPane" class="listPane" data-pane-el="list">
-    <div class="ph" data-pane="list" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">API 목록</div>
+    <div class="ph" data-pane="list" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">API 목록</div>
     <div class="row"><select id="apProj" aria-label="프로젝트" class="narrow"></select><input id="apQ" type="search" placeholder="API 검색 - 경로 · 메서드 · 클래스" aria-label="API 검색"><button id="apRefresh" class="icon" title="컨트롤러 다시 읽기" aria-label="컨트롤러 다시 읽기">⟳</button></div>
     <div id="apMsg" class="muted small"></div>
     <ul id="apList" class="list"></ul>
     </div>
     <div id="apPane" class="detPane" data-pane-el="detail">
-    <div class="ph" data-pane="detail" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">요청</div>
+    <div class="ph" data-pane="detail" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">요청</div>
     <div class="empty muted">목록에서 API 를 고르세요</div>
     <div id="apDetail" hidden>
       <div class="split" data-split="ap" title="끌어서 목록 높이 조절 · 두 번 눌러 기본값"></div>
@@ -142,7 +141,7 @@
    </div>
     <div class="vsplit" data-vsplit="api" title="끌어서 너비 조절 · 두 번 눌러 기본값"></div>
     <div id="apResPane" data-pane-el="result">
-    <div class="ph" data-pane="result" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">응답</div>
+    <div class="ph" data-pane="result" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">응답</div>
     <div class="empty muted">보내기를 누르면 응답이 여기에 나와요</div>
     <div id="apRes" hidden>
         <div class="row between"><b id="apStatus"></b><span class="row"><button id="apLog" class="sm" hidden title="서버 에러 - 로그 탭에서 이 프로젝트의 최근 에러 보기">로그 보기</button><button id="apCopy" class="sm">복사</button></span></div>
@@ -154,7 +153,7 @@
 
   <section id="tab-query" hidden>
     <div id="paneSql" data-pane-el="sql">
-    <div class="ph" data-pane="sql" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">SQL 입력</div>
+    <div class="ph" data-pane="sql" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">SQL 입력</div>
     <textarea id="sql" rows="14" spellcheck="false" placeholder="SQL 입력. 커서가 있는 문장만 실행돼요 (⌘Enter)"></textarea>
     <div class="row between">
       <span class="row"><button id="run" class="primary" title="선택한 부분(문장이 여럿이면 차례로), 없으면 커서가 있는 문장(; 기준)을 실행 - ⌘/Ctrl+Enter">실행 ▶</button><button id="runBlock" title="누를 때마다 실행 범위를 문장 → 단락(빈 줄) → 절(-- [1] 같은 제목 줄) → 전체로 넓혀 선택. 실행은 ⌘Enter 또는 실행 ▶ - ⇧⌘/Ctrl+Shift+Enter">범위 넓히기</button><span id="roBadge" class="badge prod" hidden>운영 DB 조회만</span></span>
@@ -172,7 +171,7 @@
     </div>
     <div class="split" data-split="sql" title="끌어서 높이 조절 · 두 번 눌러 기본값"></div>
     <div id="paneRes" data-pane-el="result">
-    <div class="ph" data-pane="result" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">실행 결과</div>
+    <div class="ph" data-pane="result" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">실행 결과</div>
     <div id="resBar" class="row wrap" hidden>
       <input id="resFilter" type="search" placeholder="결과에서 찾기" aria-label="결과에서 찾기">
       <button id="cpTsv" class="sm" title="엑셀에 바로 붙여 넣을 수 있게 탭으로 구분해 복사">복사</button>

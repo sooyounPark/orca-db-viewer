@@ -598,109 +598,282 @@ $('cpName').onclick = () => S.picked && copy(S.picked, '테이블 이름')
 document.querySelectorAll('.tabs button').forEach((b) => { b.onclick = () => tab(b.dataset.tab) })
 window.SqlComplete.attach($('sql'), () => S.schema)
 
-// 넓은 화면(body.wide 와 같은 폭부터, body.grid4): 탭마다 칸을 자리 s1 | s2 | s3 위 / s4 아래 에 놓는다.
-// 칸 제목을 끌어 다른 칸에 놓으면 둘이 자리를 바꾼다. 배치는 탭마다 따로 저장
+// 넓은 화면(body.wide 와 같은 폭부터, body.grid4): 탭마다 칸을 나눔 트리로 배치한다 (IDE 도킹처럼).
+// 칸 제목을 끌어 다른 칸의 위·아래·왼쪽·오른쪽 가장자리에 놓으면 그 칸을 그 방향으로 나눠 들어가고, 가운데에 놓으면 자리를 바꾼다.
+// 칸 사이 경계선은 모두 끌어서 크기를 바꾼다. 배치는 탭마다 따로 저장(dock:<탭>)
 const PANESETS = {
   tables: { list: 'tList', detail: 'paneDetail', sql: 'paneSql', result: 'paneRes' },
   mapper: { list: 'mbListPane', detail: 'mbPane', sql: 'paneSql', result: 'paneRes' },
   logs: { list: 'lgListPane', detail: 'lgPane', sql: 'paneSql', result: 'paneRes' },
   api: { list: 'apListPane', detail: 'apPane', result: 'apResPane' },
 }
-const SLOTS0 = { list: 's1', detail: 's2', sql: 's3', result: 's4' }
-const SLOTS0_API = { list: 's1', detail: 's2', result: 's3' }
-const SLOT = {}                                             // 탭 → { 칸: 자리 }
+// 나눔 트리: 칸 = 'list' 같은 문자열, 나눔 = { d: 'row'(가로로 나란히) | 'col'(위아래), c: [자식...], s: [비율...] }
+const DOCK0 = () => ({ d: 'row', c: ['list', 'detail', { d: 'col', c: ['sql', 'result'], s: [0.35, 0.65] }], s: [0.24, 0.34, 0.42] })
+const DOCK0_API = () => ({ d: 'row', c: ['list', 'detail', 'result'], s: [0.26, 0.34, 0.4] })
+const GAP = 9, MINW = 140, MINH = 70
+const DOCK = {}                                             // 탭 → 트리
 const GRID = () => document.body.classList.contains('grid4')
 const curTab = () => S.cur || 'tables'
-const defaults = (t) => (t === 'api' ? SLOTS0_API : SLOTS0)
-const slotsOf = (t) => (SLOT[t] ||= { ...defaults(t) })
-const slotEl = (slot) => { const t = curTab(), m = slotsOf(t); const k = Object.keys(m).find((x) => m[x] === slot); return k ? $(PANESETS[t][k]) : null }
-function applySlots() {
-  const t = curTab(); if (!PANESETS[t]) return
-  for (const [k, slot] of Object.entries(slotsOf(t))) $(PANESETS[t][k]).style.setProperty('--slot', slot)
+const dockDefault = (t) => (t === 'api' ? DOCK0_API() : DOCK0())
+const dockOf = (t) => (DOCK[t] ||= dockDefault(t))
+const leaves = (n) => (typeof n === 'string' ? [n] : n.c.flatMap(leaves))
+/** 저장된 트리가 이 탭의 칸을 정확히 한 번씩 담은 올바른 모양인지 보고, 비율은 합이 1이 되게 고친다 */
+function dockValid(t, v) {
+  const keys = Object.keys(PANESETS[t])
+  const ok = (n, depth) => {
+    if (typeof n === 'string') return keys.includes(n)
+    return n && typeof n === 'object' && depth < 8 && (n.d === 'row' || n.d === 'col') && Array.isArray(n.c) && n.c.length >= 2 &&
+      Array.isArray(n.s) && n.s.length === n.c.length && n.s.every((x) => typeof x === 'number' && x > 0 && isFinite(x)) && n.c.every((c) => ok(c, depth + 1))
+  }
+  if (!ok(v, 0)) return null
+  const l = leaves(v)
+  if (l.length !== keys.length || new Set(l).size !== keys.length) return null
+  const norm = (n) => { if (typeof n === 'string') return n; const sum = n.s.reduce((a, b) => a + b, 0); return { d: n.d, c: n.c.map(norm), s: n.s.map((x) => x / sum) } }
+  return norm(v)
 }
-function setSlots(t, v) {
-  const d = defaults(t), keys = Object.keys(d)
-  const ok = v && typeof v === 'object' && keys.every((k) => typeof v[k] === 'string' && Object.values(d).includes(v[k])) && new Set(keys.map((k) => v[k])).size === keys.length
-  SLOT[t] = ok ? Object.fromEntries(keys.map((k) => [k, v[k]])) : { ...d }
+/** 예전 저장값(paneSlots: 칸 → s1..s4)을 트리로 옮긴다 */
+function fromSlots(t, slots) {
+  if (!slots || typeof slots !== 'object') return null
+  const bySlot = Object.fromEntries(Object.entries(slots).map(([k, s]) => [s, k]))
+  const tree = t === 'api' ? DOCK0_API() : DOCK0()
+  const map = t === 'api' ? { list: 's1', detail: 's2', result: 's3' } : { list: 's1', detail: 's2', sql: 's3', result: 's4' }
+  const sub = (n) => (typeof n === 'string' ? bySlot[map[n]] : { ...n, c: n.c.map(sub) })
+  return dockValid(t, sub(tree))
+}
+/** 트리에서 칸 하나를 뺀다. 자식이 하나만 남은 나눔은 풀고, 같은 방향 나눔은 합친다 */
+function dockRemove(n, key) {
+  if (typeof n === 'string') return n === key ? null : n
+  const c = [], s = []
+  n.c.forEach((x, i) => { const y = dockRemove(x, key); if (y) { c.push(y); s.push(n.s[i]) } })
+  if (c.length === 1) return c[0]
+  const sum = s.reduce((a, b) => a + b, 0)
+  return flatten({ d: n.d, c, s: s.map((x) => x / sum) })
+}
+function flatten(n) {
+  if (typeof n === 'string') return n
+  const c = [], s = []
+  n.c.forEach((x, i) => {
+    const y = flatten(x)
+    if (typeof y !== 'string' && y.d === n.d) y.c.forEach((z, j) => { c.push(z); s.push(n.s[i] * y.s[j]) })
+    else { c.push(y); s.push(n.s[i]) }
+  })
+  return { d: n.d, c, s }
+}
+/** target 칸의 side 쪽에 key 칸을 넣는다 (side: left·right·top·bottom) */
+function dockInsert(n, target, key, side) {
+  const d = side === 'left' || side === 'right' ? 'row' : 'col', before = side === 'left' || side === 'top'
+  if (n === target) return { d, c: before ? [key, target] : [target, key], s: [0.5, 0.5] }
+  if (typeof n === 'string') return n
+  const i = n.c.indexOf(target)
+  if (i >= 0 && n.d === d) {                                  // 같은 방향 나눔이면 그 줄에 끼워 넣고 target 몫을 반으로
+    const c = n.c.slice(), s = n.s.slice(), half = s[i] / 2
+    s.splice(i, 1, half, half); c.splice(before ? i : i + 1, 0, key)
+    return { d: n.d, c, s }
+  }
+  return { d: n.d, c: n.c.map((x) => dockInsert(x, target, key, side)), s: n.s.slice() }
+}
+const dockSwap = (n, a, b) => (typeof n === 'string' ? (n === a ? b : n === b ? a : n) : { ...n, c: n.c.map((x) => dockSwap(x, a, b)) })
+/** 바깥 가장자리(창 전체 왼쪽·오른쪽·위·아래)에 놓기: 전체를 그 방향으로 나눈다 */
+function dockOuter(tree, key, side) {
+  const d = side === 'left' || side === 'right' ? 'row' : 'col', before = side === 'left' || side === 'top'
+  const share = d === 'row' ? 0.3 : 0.35
+  return flatten({ d, c: before ? [key, tree] : [tree, key], s: before ? [share, 1 - share] : [1 - share, share] })
+}
+
+// 그리기: 트리를 #dock 영역 안의 사각형으로 풀어 각 칸에 left/top/width/height 를 주고, 나눔마다 경계선을 만든다
+let DIV = []                                                // 이번에 그린 경계선 [{ el, node, i, d }]
+function layoutRects(n, r, out, divs) {
+  if (typeof n === 'string') { out[n] = r; return }
+  const horiz = n.d === 'row', total = (horiz ? r.w : r.h) - GAP * (n.c.length - 1)
+  let pos = horiz ? r.x : r.y
+  n.c.forEach((c, i) => {
+    const size = i === n.c.length - 1 ? (horiz ? r.x + r.w : r.y + r.h) - pos : Math.round(total * n.s[i])
+    const cr = horiz ? { x: pos, y: r.y, w: size, h: r.h } : { x: r.x, y: pos, w: r.w, h: size }
+    layoutRects(c, cr, out, divs)
+    pos += size
+    if (i < n.c.length - 1) { divs.push({ node: n, i, d: n.d, r: horiz ? { x: pos, y: r.y, w: GAP, h: r.h } : { x: r.x, y: pos, w: r.w, h: GAP } }); pos += GAP }
+  })
+}
+function applyDock() {
+  const dock = $('dock'), t = curTab(), set = PANESETS[t]
+  document.querySelectorAll('[data-pane-el]').forEach((p) => { p.style.left = p.style.top = p.style.width = p.style.height = '' })
+  dock.replaceChildren(); DIV = []
+  if (!GRID() || !set) return
+  const br = document.body.getBoundingClientRect(), dr = dock.getBoundingClientRect()
+  const ox = dr.left - br.left, oy = dr.top - br.top
+  const rects = {}, divs = []
+  layoutRects(dockOf(t), { x: 0, y: 0, w: dr.width, h: dr.height }, rects, divs)
+  for (const [k, r] of Object.entries(rects)) {
+    const p = $(set[k]); if (!p) continue
+    Object.assign(p.style, { left: ox + r.x + 'px', top: oy + r.y + 'px', width: Math.max(0, r.w) + 'px', height: Math.max(0, r.h) + 'px' })
+  }
+  for (const dv of divs) {
+    const e = el('div', 'dsplit ' + (dv.d === 'row' ? 'v' : 'h'))
+    e.title = '끌어서 크기 조절 · 두 번 눌러 반반'
+    Object.assign(e.style, { left: dv.r.x + 'px', top: dv.r.y + 'px', width: dv.r.w + 'px', height: dv.r.h + 'px' })
+    e.onpointerdown = (ev) => dividerDrag(ev, e, dv)
+    e.ondblclick = () => { const n = dv.node, sum = n.s[dv.i] + n.s[dv.i + 1]; n.s[dv.i] = n.s[dv.i + 1] = sum / 2; applyDock(); saveDock(curTab()) }
+    dock.appendChild(e); DIV.push({ el: e, ...dv })
+  }
+}
+const saveDock = (t) => store('dock:' + t, dockOf(t))
+/** 이 칸(또는 나눔)이 그 방향으로 최소한 필요한 크기 */
+function minSize(n, d) {
+  const m = d === 'row' ? MINW : MINH
+  if (typeof n === 'string') return m
+  const parts = n.c.map((c) => minSize(c, d))
+  return n.d === d ? parts.reduce((a, b) => a + b, 0) + GAP * (n.c.length - 1) : Math.max(...parts)
+}
+function dividerDrag(e, bar, dv) {
+  if (e.button !== 0) return
+  const n = dv.node, i = dv.i, horiz = dv.d === 'row', t = curTab()
+  const p0 = horiz ? e.clientX : e.clientY
+  // 이 나눔 전체 길이(경계선 제외)를 다시 재서 비율 ↔ 픽셀 변환
+  const dr = $('dock').getBoundingClientRect()
+  const rects = {}, divs = []; layoutRects(dockOf(t), { x: 0, y: 0, w: dr.width, h: dr.height }, rects, divs)
+  const mine = divs.filter((x) => x.node === n)
+  const span = mine.length ? (() => { const first = n.c[0], r0 = boxOf(first, rects), rl = boxOf(n.c[n.c.length - 1], rects); return horiz ? rl.x + rl.w - r0.x : rl.y + rl.h - r0.y })() : 0
+  const total = span - GAP * (n.c.length - 1)
+  if (total <= 0) return
+  const s0 = n.s[i], s1 = n.s[i + 1], pair = s0 + s1
+  const minA = minSize(n.c[i], dv.d) / total, minB = minSize(n.c[i + 1], dv.d) / total
+  bar.classList.add('drag'); document.body.classList.add(horiz ? 'dragging' : 'dragging-h')
+  dragFrom(e, bar, (m) => {
+    const delta = ((horiz ? m.clientX : m.clientY) - p0) / total
+    const na = Math.max(minA, Math.min(pair - minB, s0 + delta))
+    n.s[i] = na; n.s[i + 1] = pair - na
+    applyDock(); DIV.find((x) => x.node === n && x.i === i)?.el.classList.add('drag')
+  }, () => {
+    document.body.classList.remove('dragging', 'dragging-h')
+    applyDock(); saveDock(t)
+  })
+}
+/** 칸 또는 나눔이 차지하는 사각형 */
+function boxOf(n, rects) {
+  if (typeof n === 'string') return rects[n]
+  const rs = leaves(n).map((k) => rects[k])
+  const x = Math.min(...rs.map((r) => r.x)), y = Math.min(...rs.map((r) => r.y))
+  return { x, y, w: Math.max(...rs.map((r) => r.x + r.w)) - x, h: Math.max(...rs.map((r) => r.y + r.h)) - y }
 }
 function gridLayout() {
-  document.body.classList.toggle('grid4', document.body.classList.contains('wide'))   // 두 칸이 되는 폭(패널 900px·워크시트 760px)부터 칸 옮기기
-  applySlots()
+  document.body.classList.toggle('grid4', document.body.classList.contains('wide'))   // 두 칸이 되는 폭(패널 900px·워크시트 760px)부터 도킹 배치
+  applyDock()
+}
+if (window.ResizeObserver) new ResizeObserver(() => { if (GRID()) applyDock() }).observe($('dock'))
+
+// 칸 제목 끌기: 놓을 곳 미리 보기(파란 사각형)를 보여 주고, 놓으면 나누기·자리 바꾸기
+const SIDE_TXT = { left: '왼쪽', right: '오른쪽', top: '위', bottom: '아래' }
+function dropAt(x, y, from) {
+  const t = curTab(), set = PANESETS[t], dr = $('dock').getBoundingClientRect()
+  if (x < dr.left || x > dr.right || y < dr.top || y > dr.bottom) return null
+  const EDGE = 14                                            // 창 전체 가장자리 띠
+  const outer = x - dr.left < EDGE ? 'left' : dr.right - x < EDGE ? 'right' : y - dr.top < EDGE ? 'top' : dr.bottom - y < EDGE ? 'bottom' : null
+  if (outer) {
+    const r = { x: 0, y: 0, w: dr.width, h: dr.height }, k = outer
+    const box = k === 'left' ? { ...r, w: r.w * 0.3 } : k === 'right' ? { ...r, x: r.w * 0.7, w: r.w * 0.3 } : k === 'top' ? { ...r, h: r.h * 0.35 } : { ...r, y: r.h * 0.65, h: r.h * 0.35 }
+    return { kind: 'outer', side: k, box, label: `전체 ${SIDE_TXT[k]}에 넣기` }
+  }
+  const hit = document.elementFromPoint(x, y)?.closest('[data-pane-el]')
+  const k = hit?.dataset.paneEl
+  if (!k || set[k] !== hit.id) return null
+  const pr = hit.getBoundingClientRect()
+  const r = { x: pr.left - dr.left, y: pr.top - dr.top, w: pr.width, h: pr.height }
+  const nx = (x - pr.left) / pr.width, ny = (y - pr.top) / pr.height
+  if (k === from) return { kind: 'none' }
+  if (nx > 0.3 && nx < 0.7 && ny > 0.3 && ny < 0.7) return { kind: 'swap', target: k, box: r, label: '자리 바꾸기' }
+  const side = [['left', nx], ['right', 1 - nx], ['top', ny], ['bottom', 1 - ny]].sort((a, b) => a[1] - b[1])[0][0]
+  const box = side === 'left' ? { ...r, w: r.w / 2 } : side === 'right' ? { ...r, x: r.x + r.w / 2, w: r.w / 2 } : side === 'top' ? { ...r, h: r.h / 2 } : { ...r, y: r.y + r.h / 2, h: r.h / 2 }
+  return { kind: 'split', target: k, side, box, label: `${hit.querySelector('.ph').textContent} ${SIDE_TXT[side]}에 나눠 넣기` }
 }
 document.querySelectorAll('.ph').forEach((ph) => {
   const from = ph.dataset.pane
   ph.onpointerdown = (e) => {
     if (!GRID() || e.button !== 0) return
-    const tabName = curTab(), set = PANESETS[tabName], slots = slotsOf(tabName)
-    e.preventDefault(); ph.setPointerCapture(e.pointerId)
+    const t = curTab()
     const x0 = e.clientX, y0 = e.clientY
-    let ghost = null, target = null
-    const mark = (t) => {
-      if (t === target) return
-      document.querySelectorAll('.drop-target').forEach((x) => x.classList.remove('drop-target'))
-      target = t
-      if (t) $(set[t]).classList.add('drop-target')
-    }
-    ph.onpointermove = (m) => {
+    let ghost = null, hint = null, drop = null
+    dragFrom(e, ph, (m) => {
       if (!ghost) {
         if (Math.hypot(m.clientX - x0, m.clientY - y0) < 5) return
         ghost = el('div', 'ghost', ph.textContent); document.body.appendChild(ghost); document.body.classList.add('moving')
+        hint = el('div', 'dropHint'); $('dock').appendChild(hint)
       }
       ghost.style.left = m.clientX + 12 + 'px'; ghost.style.top = m.clientY + 10 + 'px'
-      const hit = document.elementFromPoint(m.clientX, m.clientY)?.closest('[data-pane-el]')
-      const k = hit?.dataset.paneEl
-      mark(k && k !== from && set[k] === hit.id ? k : null)
-    }
-    const end = () => {
-      ph.onpointermove = ph.onpointerup = ph.onpointercancel = null
-      ghost?.remove(); document.body.classList.remove('moving')
-      const t = target; mark(null)
-      if (!t) return
-      ;[slots[from], slots[t]] = [slots[t], slots[from]]
-      applySlots(); store('paneSlots:' + tabName, slots)
-      toast(`${ph.textContent} ↔ ${$(set[t]).querySelector('.ph').textContent} 자리를 바꿨어요`)
-    }
-    ph.onpointerup = end
-    ph.onpointercancel = () => { target = null; end() }
+      drop = dropAt(m.clientX, m.clientY, from)
+      if (drop && drop.box) {
+        Object.assign(hint.style, { display: 'flex', left: drop.box.x + 'px', top: drop.box.y + 'px', width: drop.box.w + 'px', height: drop.box.h + 'px' })
+        hint.textContent = drop.label; hint.className = 'dropHint ' + drop.kind
+        ghost.textContent = ph.textContent + ' → ' + drop.label
+      } else { hint.style.display = 'none'; ghost.textContent = ph.textContent }
+    }, (m, ok) => {
+      ghost?.remove(); hint?.remove(); document.body.classList.remove('moving')
+      if (!ghost || !ok || !drop || !drop.kind || drop.kind === 'none') return
+      const before = dockOf(t)
+      let next
+      if (drop.kind === 'swap') next = dockSwap(before, from, drop.target)
+      else {
+        const rest = dockRemove(before, from)
+        next = drop.kind === 'outer' ? dockOuter(rest, from, drop.side) : flatten(dockInsert(rest, drop.target, from, drop.side))
+      }
+      const v = dockValid(t, next); if (!v) return
+      DOCK[t] = v; applyDock(); saveDock(t)
+      toast(drop.kind === 'swap' ? `${ph.textContent} ↔ ${$(PANESETS[t][drop.target]).querySelector('.ph').textContent} 자리를 바꿨어요` : `${ph.textContent}: ${drop.label}`)
+    })
   }
-  ph.ondblclick = () => { const t = curTab(); setSlots(t, null); applySlots(); store('paneSlots:' + t, slotsOf(t)); toast('처음 배치로 돌렸어요') }
+  ph.ondblclick = () => { const t = curTab(); DOCK[t] = dockDefault(t); applyDock(); saveDock(t); toast('처음 배치로 돌렸어요') }
 })
 
-// 가로 경계선: 각 탭 목록 높이, SQL 칸 높이(네 칸 배치에선 위 칸 높이 --r1). 값은 저장해 두고 다음에도 씀
+// 끌기 도우미: 손잡이 요소가 아니라 창 전체에서 움직임·놓기를 듣는다(Orca 패널에서 놓기 신호를 놓치는 일 대비).
+// 버튼이 이미 떼어진 움직임, 포인터 취소, 창 포커스 잃음도 끝으로 본다
+function dragFrom(e, el, onMove, onEnd) {
+  e.preventDefault()
+  try { el.setPointerCapture(e.pointerId) } catch { /* 없어도 창에서 듣는다 */ }
+  let done = false
+  const move = (m) => { if (m.pointerId !== undefined && m.pointerId !== e.pointerId) return; if (m.buttons === 0) return end(m); onMove(m) }
+  const end = (m) => {
+    if (done) return; done = true
+    window.removeEventListener('pointermove', move, true); window.removeEventListener('pointerup', end, true)
+    window.removeEventListener('pointercancel', cancel, true); window.removeEventListener('blur', cancel)
+    try { el.releasePointerCapture(e.pointerId) } catch { }
+    onEnd(m, m && m.type === 'pointerup')
+  }
+  const cancel = (m) => end({ type: 'cancel', clientX: m?.clientX, clientY: m?.clientY })
+  window.addEventListener('pointermove', move, true); window.addEventListener('pointerup', end, true)
+  window.addEventListener('pointercancel', cancel, true); window.addEventListener('blur', cancel)
+}
+
+// 가로 경계선(좁은 화면): 각 탭 목록 높이, SQL 칸 높이. 값은 저장해 두고 다음에도 씀
 const SPLIT = { list: { v: '--listH', el: () => $('tables'), box: 'tab-tables' }, mb: { v: '--mbH', el: () => $('mbList'), box: 'tab-mapper' }, lg: { v: '--lgH', el: () => $('lgList'), box: 'tab-logs' }, ap: { v: '--apH', el: () => $('apList'), box: 'tab-api' }, sql: { v: '--sqlH', el: () => $('sql') } }
-const splitOf = (k) => (k === 'sql' && GRID() ? { v: '--r1', key: 'split:r1', el: () => slotEl('s3') } : { v: SPLIT[k].v, key: 'split:' + k, el: SPLIT[k].el, box: SPLIT[k].box })
+const splitOf = (k) => ({ v: SPLIT[k].v, key: 'split:' + k, el: SPLIT[k].el, box: SPLIT[k].box })
 document.querySelectorAll('.split').forEach((bar) => {
   const k = bar.dataset.split
   bar.onpointerdown = (e) => {
-    e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag')
+    if (e.button !== 0) return
+    bar.classList.add('drag')
     const d = splitOf(k)
     const y0 = e.clientY, h0 = d.el().getBoundingClientRect().height
     const max = d.box ? $(d.box).getBoundingClientRect().bottom - d.el().getBoundingClientRect().top - 200 : window.innerHeight - 220
-        bar.onpointermove = (m) => document.body.style.setProperty(d.v, Math.round(Math.max(80, Math.min(max, h0 + m.clientY - y0))) + 'px')
-    bar.onpointerup = () => {
-      bar.onpointermove = bar.onpointerup = null; bar.classList.remove('drag')
+    dragFrom(e, bar, (m) => document.body.style.setProperty(d.v, Math.round(Math.max(80, Math.min(max, h0 + m.clientY - y0))) + 'px'), () => {
+      bar.classList.remove('drag')
       store(d.key, Math.round(d.el().getBoundingClientRect().height))
-    }
+    })
   }
   bar.ondblclick = () => { const d = splitOf(k); document.body.style.removeProperty(d.v); store(d.key, 0) }
 })
-// 세로 경계선: 네 칸 배치에선 s1 너비(--c1)·s2 너비(--c2), 그 밖엔 왼쪽 칸 너비(--leftW), API 탭 왼쪽(--apW)
+// 세로 경계선(도킹 배치가 아닐 때): API 탭 왼쪽(--apW)
 const VSPLIT = {
-  left: () => (GRID() ? { v: '--c2', el: () => slotEl('s2'), min: 200, limit: () => window.innerWidth - 20 - 18 - 300 - slotEl('s1').getBoundingClientRect().width }
-    : { v: '--leftW', el: () => $('tab-' + (S.cur || 'tables')), min: 240, limit: () => window.innerWidth - 20 - 9 - 360 }),
-  list: () => ({ v: '--c1', el: () => slotEl('s1'), min: 140, limit: () => window.innerWidth - 20 - 18 - 300 - slotEl('s2').getBoundingClientRect().width }),
   api: () => ({ v: '--apW', el: () => document.querySelector('#tab-api > .apLeft'), min: 240, limit: () => $('tab-api').getBoundingClientRect().width - 9 - 320 }),
 }
 document.querySelectorAll('.vsplit').forEach((bar) => {
   const k = bar.dataset.vsplit
   bar.onpointerdown = (e) => {
-    e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag'); document.body.classList.add('dragging')
+    if (e.button !== 0) return
+    bar.classList.add('drag'); document.body.classList.add('dragging')
     const d = VSPLIT[k](), x0 = e.clientX, w0 = d.el().getBoundingClientRect().width, limit = d.limit()
-    bar.onpointermove = (m) => document.body.style.setProperty(d.v, Math.round(Math.max(d.min, Math.min(limit, w0 + m.clientX - x0))) + 'px')
-    bar.onpointerup = () => {
-      bar.onpointermove = bar.onpointerup = null; bar.classList.remove('drag'); document.body.classList.remove('dragging')
+    dragFrom(e, bar, (m) => document.body.style.setProperty(d.v, Math.round(Math.max(d.min, Math.min(limit, w0 + m.clientX - x0))) + 'px'), () => {
+      bar.classList.remove('drag'); document.body.classList.remove('dragging')
       store('vsplit:' + d.v, Math.round(d.el().getBoundingClientRect().width))
-    }
+    })
   }
   bar.ondblclick = () => { const d = VSPLIT[k](); document.body.style.removeProperty(d.v); store('vsplit:' + d.v, 0) }
 })
@@ -712,9 +885,11 @@ document.querySelectorAll('.vsplit').forEach((bar) => {
     sheet.onReplace((v) => { $('sql').value = v.sql })
   } else $('sql').value = await load('sql', 'SELECT 1')
   for (const k of Object.keys(SPLIT)) { const px = await load('split:' + k, 0); if (px) document.body.style.setProperty(SPLIT[k].v, px + 'px') }
-  { const px = await load('split:r1', 0); if (px) document.body.style.setProperty('--r1', px + 'px') }
-  for (const v of ['--leftW', '--c1', '--c2', '--apW']) { const px = await load('vsplit:' + v, 0); if (px) document.body.style.setProperty(v, px + 'px') }
-  for (const t of Object.keys(PANESETS)) setSlots(t, await load('paneSlots:' + t, t === 'tables' ? await load('paneSlots', null) : null))
+  for (const v of ['--apW']) { const px = await load('vsplit:' + v, 0); if (px) document.body.style.setProperty(v, px + 'px') }
+  for (const t of Object.keys(PANESETS)) {
+    const v = dockValid(t, await load('dock:' + t, null)) || fromSlots(t, await load('paneSlots:' + t, t === 'tables' ? await load('paneSlots', null) : null))
+    if (v) DOCK[t] = v
+  }
   history = await load('history', []); renderHist()
   layout(); window.addEventListener('resize', () => { clearTimeout(S.lyT); S.lyT = setTimeout(layout, 120) })
   tab(SHEET ? 'query' : await load('tab', 'tables'))

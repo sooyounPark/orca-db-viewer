@@ -233,8 +233,6 @@ body.dragging, body.dragging * { cursor: col-resize !important; user-select: non
 
 /* 넓은 화면: 왼쪽 | 경계선 | 오른쪽(SQL·결과) */
 body.wide { grid-template-columns: minmax(240px, var(--leftW, 360px)) 9px minmax(320px, 1fr); column-gap: 0; }
-body.wide #leftSplit { display: block; grid-column: 2; grid-row: 2; }
-body.wide:not(.grid4).t-api #leftSplit { display: none; }
 body.wide #tab-query { grid-column: 3; }
 body.wide #sql { height: var(--sqlH, 180px); }
 body.wide #tab-query .grid-wrap.tall:has(table:empty) { display: flex; align-items: center; justify-content: center; min-height: 120px; }
@@ -262,21 +260,27 @@ body.wide #tab-query .grid-wrap.tall:has(table:empty)::before { content: "실행
 #mbDetail, #lgDetail { flex: 1 1 0 !important; }
 #apResPane { flex: 1; }
 
-/* 넓은 화면(body.grid4): 탭마다 칸을 자리 s1 | s2 | s3 위 / s4 아래 에 놓는다. 칸 제목을 끌어 다른 칸에 놓으면 자리를 바꾼다 */
-body.grid4 {
-  grid-template-columns: minmax(140px, var(--c1, clamp(170px, 24%, 280px))) 9px minmax(200px, var(--c2, clamp(240px, 34%, 460px))) 9px minmax(260px, 1fr);
-  grid-template-rows: auto minmax(80px, var(--r1, 240px)) 7px minmax(0, 1fr);
-  grid-template-areas: "head head head head head" "s1 v1 s2 v2 s3" "s1 v1 s2 v2 h" "s1 v1 s2 v2 s4";
-  row-gap: 6px;
-}
-body.grid4.t-api { grid-template-areas: "head head head head head" "s1 v1 s2 v2 s3" "s1 v1 s2 v2 s3" "s1 v1 s2 v2 s3"; }
+/* 넓은 화면(body.grid4): 도킹 배치. 칸 위치·크기는 panel.js 가 나눔 트리로 계산해 left/top/width/height 로 준다 */
+body.grid4 { position: relative; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "head" "dock"; column-gap: 0; }
 body.grid4 header { grid-area: head; }
+#dock { display: none; }
+body.grid4 #dock { display: block; grid-area: dock; position: relative; min-height: 0; min-width: 0; }
 body.grid4 #tab-tables, body.grid4 #tab-mapper, body.grid4 #tab-logs, body.grid4 #tab-api, body.grid4 #tab-query, body.grid4 .apLeft { display: contents; }
-body.grid4 #midSplit { display: block; grid-area: v1; }
-body.grid4 #leftSplit { display: block; grid-area: v2; }
-body.grid4 #tab-api > .vsplit { display: none; }
-body.grid4 #tab-query > .split { grid-area: h; margin: 0; height: 7px; }
-body.grid4 [data-pane-el] { grid-area: var(--slot); min-height: 0; min-width: 0; flex: none; }
+body.grid4 #tab-api > .vsplit, body.grid4 #tab-query > .split { display: none; }
+body.grid4 [data-pane-el] { position: absolute; min-height: 0; min-width: 0; flex: none; overflow: hidden; }
+.dsplit { position: absolute; z-index: 3; touch-action: none; }
+.dsplit.v { cursor: col-resize; }
+.dsplit.h { cursor: row-resize; }
+.dsplit::after { content: ""; position: absolute; background: var(--orca-border); }
+.dsplit.v::after { top: 0; bottom: 0; left: 4px; width: 1px; }
+.dsplit.h::after { left: 0; right: 0; top: 4px; height: 1px; }
+.dsplit:hover::after, .dsplit.drag::after { background: var(--orca-ring); border-radius: 2px; }
+.dsplit.v:hover::after, .dsplit.v.drag::after { left: 3px; width: 3px; }
+.dsplit.h:hover::after, .dsplit.h.drag::after { top: 3px; height: 3px; }
+body.dragging-h, body.dragging-h * { cursor: row-resize !important; user-select: none !important; }
+.dropHint { position: absolute; z-index: 20; pointer-events: none; display: none; box-sizing: border-box; border: 2px solid var(--orca-ring); border-radius: var(--orca-radius); background: color-mix(in srgb, var(--orca-ring) 16%, transparent);
+  align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--orca-foreground); text-align: center; padding: 6px; transition: left .08s, top .08s, width .08s, height .08s; }
+.dropHint.swap { border-style: dashed; }
 body.grid4 #paneSql { overflow: auto; }
 body.grid4 #sql { height: auto; flex: 1 1 0; min-height: 48px; }
 body.grid4 #paneRes .grid-wrap.tall { min-height: 40px; }
@@ -292,7 +296,6 @@ body.grid4 .detPane:has(> [id$=etail][hidden]) > .empty, body.grid4 #apResPane:h
 body.grid4 .ph { display: flex; align-items: center; gap: 6px; height: 18px; font-size: 11px; font-weight: 600; color: var(--orca-muted-foreground); cursor: grab; user-select: none; flex: none; }
 body.grid4 .ph::before { content: "⋮⋮"; letter-spacing: -3px; font-weight: 400; opacity: .7; }
 body.grid4 .ph:hover { color: var(--orca-foreground); }
-[data-pane-el].drop-target { outline: 2px dashed var(--orca-ring); outline-offset: -2px; border-radius: var(--orca-radius); background: color-mix(in srgb, var(--orca-ring) 8%, transparent); }
 body.moving, body.moving * { cursor: grabbing !important; user-select: none !important; }
 .ghost { position: fixed; z-index: 30; pointer-events: none; padding: 3px 10px; font-size: 11px; font-weight: 600; background: var(--orca-popover, var(--orca-card)); border: 1px solid var(--orca-border); border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.3); }
 
@@ -301,3 +304,10 @@ body.moving, body.moving * { cursor: grabbing !important; user-select: none !imp
 #paneSql > .row.between { flex-wrap: wrap; row-gap: 4px; }
 #qStatus { white-space: nowrap; }
 @container (max-width: 520px) { #paneSql .keys { display: none; } }
+
+/* 경계선이 어디인지 보이게: 전체 길이에 얇은 선, 마우스를 올리면 굵고 진하게 */
+.vsplit::after { top: 0; bottom: 0; left: 4px; width: 1px; border-radius: 0; background: var(--orca-border); }
+.vsplit:hover::after, .vsplit.drag::after { left: 3px; width: 3px; border-radius: 2px; background: var(--orca-ring); }
+.split::after { left: 0; right: 0; top: 3px; height: 1px; border-radius: 0; }
+.split:hover::after, .split.drag::after { top: 2px; height: 3px; border-radius: 2px; background: var(--orca-ring); }
+.vsplit, .split { z-index: 3; }

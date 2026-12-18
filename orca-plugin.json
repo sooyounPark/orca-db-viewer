@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "db-viewer",
   "name": "DB Viewer (DB 보기)",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Browse tables and run SQL straight from your Spring project's DB settings — MySQL, MariaDB, PostgreSQL, Oracle, SQL Server, CUBRID. Run MyBatis mapper queries with parameters, read Tomcat/Spring logs (error groups, stack trace → source), and call controller REST APIs. 프로젝트 설정의 DB 로 테이블·SQL, MyBatis 매퍼 실행, 로그 보기, API 호출. 운영 DB 는 조회만.",
   "license": "MIT",
   "repository": "https://github.com/sooyounPark/orca-db-viewer",
