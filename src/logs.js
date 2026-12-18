@@ -20,7 +20,7 @@
     const sel = $('lgFile'); sel.textContent = ''
     if (!L.files.length) {
       const o = el('option', '', '로그 파일 없음'); o.value = ''; sel.appendChild(o)
-      $('lgMsg').textContent = '로그 파일을 찾지 못했습니다 — IDE 로 띄운 Tomcat 의 logs, 프로젝트의 logs 폴더를 찾습니다. ⚙ 설정에서 폴더를 더할 수 있습니다.'
+      $('lgMsg').textContent = '로그 파일을 찾지 못했습니다 - IDE 로 띄운 Tomcat 의 logs, 프로젝트의 logs 폴더를 찾습니다. ⚙ 설정에서 폴더를 더할 수 있습니다.'
       return
     }
     // 이 접속의 프로젝트 → 최근 것 먼저. 묶음(그룹)별로
@@ -71,7 +71,7 @@
         if (g.last === L.sel) li.classList.add('on')
         ul.appendChild(li)
       }
-      $('lgMsg').textContent = `${parts.join(' · ')} — 에러 ${r.groups.length}종류 (같은 예외·같은 코드 줄끼리)`
+      $('lgMsg').textContent = `${parts.join(' · ')} - 에러 ${r.groups.length}종류 (같은 예외·같은 코드 줄끼리)`
     } else {
       for (const e of r.entries) {
         const li = el('li', 'lv-' + (e.level || 'x').toLowerCase())
@@ -89,7 +89,7 @@
         ul.appendChild(li)
       }
       const shown = r.entries.length
-      $('lgMsg').textContent = `${parts.join(' · ')} — ${shown ? `${r.more ? '최근 ' : ''}${shown}개 표시` : '맞는 항목 없음'}${r.cut ? ' · 큰 파일이라 끝 16MB 만' : ''}`
+      $('lgMsg').textContent = `${parts.join(' · ')} - ${shown ? `${r.more ? '최근 ' : ''}${shown}개 표시` : '맞는 항목 없음'}${r.cut ? ' · 큰 파일이라 끝 16MB 만' : ''}`
     }
     if (atEnd || !opts.quiet) ul.scrollTop = L.mode === 'groups' ? 0 : ul.scrollHeight
     if (grew && opts.quiet && (c.ERROR || 0) > (L.errs || 0)) toast(`새 에러 ${c.ERROR - (L.errs || 0)}건`)
@@ -108,7 +108,7 @@
     const box = $('lgText'); box.textContent = ''
     if (!r.ok) { $('lgTitle').textContent = '읽지 못함'; box.textContent = r.error; show('lgSql', false); show('lgMapper', false); return }
     const e = r.entry
-    $('lgTitle').textContent = `${e.level || '—'} · ${e.ts}${e.thread ? ` · [${e.thread}]` : ''}`
+    $('lgTitle').textContent = `${e.level || '-'} · ${e.ts}${e.thread ? ` · [${e.thread}]` : ''}`
     $('lgWhere').textContent = `${e.logger || ''}  (${(cur()?.name || '')}:${e.line})`
     show('lgSql', !!r.sql); show('lgMapper', !!r.mapper)
     $('lgMapper').textContent = r.mapper ? `매퍼: ${r.mapper.split('.').slice(-1)[0]}` : ''
@@ -198,7 +198,7 @@
       const uri = (e.dataTransfer?.getData('text/uri-list') || e.dataTransfer?.getData('text/plain') || '').split('\n')[0].trim()
       const path = (f && f.path) || (uri.startsWith('file://') || uri.startsWith('/') ? uri : '')
       show('lgAdd', true)
-      if (!path) { $('lgAddMsg').textContent = '끌어 놓은 파일의 경로를 알 수 없습니다 — 「파일 고르기…」나 경로 입력을 써 주세요'; return }
+      if (!path) { $('lgAddMsg').textContent = '끌어 놓은 파일의 경로를 알 수 없습니다 - 「파일 고르기…」나 경로 입력을 써 주세요'; return }
       $('lgPath').value = path; $('lgPathGo').onclick()
     })
   }
@@ -206,7 +206,7 @@
   $('lgQ').oninput = () => { clearTimeout(L.qT); L.qT = setTimeout(() => view(), 250) }
   document.querySelectorAll('#lgModes button').forEach((b) => (b.onclick = () => setMode(b.dataset.m)))
   $('lgCopy').onclick = () => L.d && copy(L.d.text, '로그')
-  $('lgSql').onclick = () => { if (L.d?.sql) { addStatement(`-- 로그에서 (${L.d.entry.ts})\n${L.d.sql}`, false); toast('SQL 칸에 넣었습니다 — ? 자리에 값을 넣어 실행하세요') } }
+  $('lgSql').onclick = () => { if (L.d?.sql) { addStatement(`-- 로그에서 (${L.d.entry.ts})\n${L.d.sql}`, false); toast('SQL 칸에 넣었습니다 - ? 자리에 값을 넣어 실행하세요') } }
   $('lgMapper').onclick = () => { if (L.d?.mapper) window.Mapper?.openName(L.d.mapper) }
 
   window.Logs = {

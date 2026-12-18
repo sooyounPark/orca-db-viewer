@@ -71,7 +71,7 @@ declare module 'orca' {
     'api.get': { input: { key: string }; output: { ok: true; ep: unknown; bases: string[] } | { ok: false; error: string } }
     'api.open': { input: { key: string }; output: { ok: boolean; error?: string } }
     'api.pickFile': { input: Record<string, never>; output: { ok: boolean; path?: string; error?: string; cancel?: boolean } }
-    'api.send': { input: { url: string; method: string; headers?: Record<string, string>; body?: string; form?: Record<string, string>; files?: Record<string, string> }; output: { ok: true; status: number; statusText: string; ms: number; headers: Record<string, string>; body: string; json: boolean; size: number; cut: boolean; location?: string; cookies: number } | { ok: false; error: string } }
+    'api.send': { input: { url: string; method: string; headers?: Record<string, string>; body?: string; form?: Record<string, string>; files?: Record<string, string> }; output: { ok: true; status: number; statusText: string; ms: number; headers: Record<string, string>; body: string; json: boolean; size: number; cut: boolean; partial?: boolean; location?: string; cookies: number } | { ok: false; error: string } }
     'api.cookies': { input: { origin: string; clear?: boolean }; output: { count: number } }
     'log.open': { input: { path: string; line: number }; output: { ok: boolean; error?: string } }
   }

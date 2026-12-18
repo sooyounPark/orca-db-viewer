@@ -30,7 +30,9 @@ export function parseXml(src: string): XNode {
       adv(k + 1); continue
     }
     if (src[i + 1] === '/') {
-      const e = src.indexOf('>', i); const name = src.slice(i + 2, e).trim(); adv(e + 1)
+      const e = src.indexOf('>', i)
+      if (e < 0) { text(decode(src.slice(i))); break }   // 닫는 태그가 > 없이 끝난 파일(편집 중 저장): 처음으로 되돌아가 무한 반복하지 않게
+      const name = src.slice(i + 2, e).trim(); adv(e + 1)
       for (let k = stack.length - 1; k > 0; k--) if (stack[k].name === name) { stack.length = k; break }
       continue
     }
@@ -234,7 +236,7 @@ function callMethod(target: unknown, name: string, args: unknown[], cx: EvalCtx)
     case 'containsKey': return !!target && typeof target === 'object' && String(args[0]) in (target as object)
     case 'get': return Array.isArray(target) ? target[Number(args[0])] : target && typeof target === 'object' ? (target as any)[String(args[0])] : null
   }
-  cx.warn(`모르는 메서드 .${name}() — 결과를 null 로 봄`)
+  cx.warn(`모르는 메서드 .${name}() - 결과를 null 로 봄`)
   return null
 }
 function callStatic(name: string, args: unknown[], cx: EvalCtx): unknown {
@@ -242,7 +244,7 @@ function callStatic(name: string, args: unknown[], cx: EvalCtx): unknown {
   if (/^(is)?(Empty|Blank|Null)$/i.test(name)) return isEmptyV(args[0])
   if (/^(is)?equals?$/i.test(name)) return eq(args[0], args[1])
   if (/^(is)?not_?equals?$/i.test(name)) return !eq(args[0], args[1])
-  cx.warn(`모르는 정적 메서드 @…@${name}() — 거짓으로 봄`)
+  cx.warn(`모르는 정적 메서드 @…@${name}() - 거짓으로 봄`)
   return false
 }
 
@@ -469,7 +471,7 @@ export function buildStatement(key: string, values: Record<string, string>, dial
       if (m[1] === '$') {
         if (props.has(name)) { out.push(props.get(name)!); continue }
         const v = evalExpr(name, cx)
-        if (v === null || v === undefined) { missing.add(name); warn(`\${${name}} 가 비어 있음 — 빈 글자로 넣음`) }
+        if (v === null || v === undefined) { missing.add(name); warn(`\${${name}} 가 비어 있음 - 빈 글자로 넣음`) }
         out.push(v === null || v === undefined ? '' : String(v))
       } else {
         const v = evalExpr(name, cx)

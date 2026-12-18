@@ -140537,6 +140537,10 @@ function parseXml(src) {
     }
     if (src[i + 1] === "/") {
       const e = src.indexOf(">", i);
+      if (e < 0) {
+        text(decode(src.slice(i)));
+        break;
+      }
       const name = src.slice(i + 2, e).trim();
       adv(e + 1);
       for (let k2 = stack.length - 1; k2 > 0; k2--) if (stack[k2].name === name) {
@@ -140818,7 +140822,7 @@ function callMethod(target, name, args, cx) {
     case "get":
       return Array.isArray(target) ? target[Number(args[0])] : target && typeof target === "object" ? target[String(args[0])] : null;
   }
-  cx.warn(`\uBAA8\uB974\uB294 \uBA54\uC11C\uB4DC .${name}() \u2014 \uACB0\uACFC\uB97C null \uB85C \uBD04`);
+  cx.warn(`\uBAA8\uB974\uB294 \uBA54\uC11C\uB4DC .${name}() - \uACB0\uACFC\uB97C null \uB85C \uBD04`);
   return null;
 }
 function callStatic(name, args, cx) {
@@ -140826,7 +140830,7 @@ function callStatic(name, args, cx) {
   if (/^(is)?(Empty|Blank|Null)$/i.test(name)) return isEmptyV(args[0]);
   if (/^(is)?equals?$/i.test(name)) return eq(args[0], args[1]);
   if (/^(is)?not_?equals?$/i.test(name)) return !eq(args[0], args[1]);
-  cx.warn(`\uBAA8\uB974\uB294 \uC815\uC801 \uBA54\uC11C\uB4DC @\u2026@${name}() \u2014 \uAC70\uC9D3\uC73C\uB85C \uBD04`);
+  cx.warn(`\uBAA8\uB974\uB294 \uC815\uC801 \uBA54\uC11C\uB4DC @\u2026@${name}() - \uAC70\uC9D3\uC73C\uB85C \uBD04`);
   return false;
 }
 function evalExpr(src, cx) {
@@ -141125,7 +141129,7 @@ function buildStatement(key, values, dialect) {
         const v = evalExpr(name, cx);
         if (v === null || v === void 0) {
           missing.add(name);
-          warn(`\${${name}} \uAC00 \uBE44\uC5B4 \uC788\uC74C \u2014 \uBE48 \uAE00\uC790\uB85C \uB123\uC74C`);
+          warn(`\${${name}} \uAC00 \uBE44\uC5B4 \uC788\uC74C - \uBE48 \uAE00\uC790\uB85C \uB123\uC74C`);
         }
         out.push(v === null || v === void 0 ? "" : String(v));
       } else {
@@ -141524,7 +141528,7 @@ function readText(f, from) {
 var parsedCache = /* @__PURE__ */ new Map();
 function parse(path3) {
   const f = allowed(path3);
-  if (!f) throw new Error("\uBAA9\uB85D\uC5D0 \uC5C6\uB294 \uD30C\uC77C\uC785\uB2C8\uB2E4 \u2014 \uB85C\uADF8 \uBAA9\uB85D\uC744 \uC0C8\uB85C\uACE0\uCE68\uD574 \uC8FC\uC138\uC694");
+  if (!f) throw new Error("\uBAA9\uB85D\uC5D0 \uC5C6\uB294 \uD30C\uC77C\uC785\uB2C8\uB2E4 - \uB85C\uADF8 \uBAA9\uB85D\uC744 \uC0C8\uB85C\uACE0\uCE68\uD574 \uC8FC\uC138\uC694");
   const st = safeStat(path3);
   if (!st) throw new Error("\uD30C\uC77C\uC774 \uC5C6\uC5B4\uC84C\uC2B5\uB2C8\uB2E4");
   f.size = st.size;
@@ -142159,7 +142163,31 @@ async function send(o) {
   try {
     r = await fetch(u, { method: o.method, headers: h, body: o.method === "GET" || o.method === "HEAD" ? void 0 : payload, redirect: "manual", signal: ac.signal });
   } catch (e) {
-    throw new Error(ac.signal.aborted ? "60\uCD08 \uC548\uC5D0 \uB2F5\uC774 \uC5C6\uC74C" : `\uC5F0\uACB0 \uC2E4\uD328 \u2014 \uC11C\uBC84\uAC00 \uCF1C\uC838 \uC788\uB098\uC694? (${e?.cause?.code || e.message})`);
+    clearTimeout(t);
+    throw new Error(ac.signal.aborted ? "60\uCD08 \uC548\uC5D0 \uB2F5\uC774 \uC5C6\uC74C" : `\uC5F0\uACB0 \uC2E4\uD328 - \uC11C\uBC84\uAC00 \uCF1C\uC838 \uC788\uB098\uC694? (${e?.cause?.code || e.message})`);
+  }
+  const MAX_BODY = 2e6;
+  const chunks = [];
+  let got = 0, over = false;
+  try {
+    if (r.body) {
+      const rd = r.body.getReader();
+      for (; ; ) {
+        const { done, value } = await rd.read();
+        if (done) break;
+        chunks.push(Buffer.from(value));
+        got += value.length;
+        if (got > MAX_BODY) {
+          over = true;
+          await rd.cancel().catch(() => {
+          });
+          break;
+        }
+      }
+    }
+  } catch (e) {
+    if (!ac.signal.aborted) throw new Error("\uC751\uB2F5 \uBCF8\uBB38\uC744 \uC77D\uC9C0 \uBABB\uD568: " + e.message);
+    over = true;
   } finally {
     clearTimeout(t);
   }
@@ -142171,7 +142199,7 @@ async function send(o) {
     if (/max-age=0|expires=Thu, 01 Jan 1970/i.test(line)) jar.get(origin).delete(m[1]);
     else jar.get(origin).set(m[1], m[2]);
   }
-  const buf = Buffer.from(await r.arrayBuffer());
+  const buf = Buffer.concat(chunks);
   const ms = Date.now() - t0;
   const ct = r.headers.get("content-type") || "";
   const LIMIT = 4e5;
@@ -142189,7 +142217,7 @@ async function send(o) {
   r.headers.forEach((v, k) => {
     headers[k] = k === "set-cookie" ? "(\uC800\uC7A5\uD568)" : v;
   });
-  return { status: r.status, statusText: r.statusText, ms, headers, body, json, size: buf.length, cut: textual && buf.length > LIMIT, ...r.headers.get("location") ? { location: r.headers.get("location") } : {} };
+  return { status: r.status, statusText: r.statusText, ms, headers, body, json, size: buf.length, cut: textual && (buf.length > LIMIT || over), ...over ? { partial: true } : {}, ...r.headers.get("location") ? { location: r.headers.get("location") } : {} };
 }
 
 // src/worker.ts
@@ -142259,7 +142287,7 @@ function openInOrca(path3, line) {
     let out = "";
     p.stdout.on("data", (d) => out += d);
     p.stderr.on("data", (d) => out += d);
-    p.on("close", (code) => res(code === 0 ? { ok: true } : { ok: false, error: "\uD30C\uC77C\uC744 \uC5F4\uC9C0 \uBABB\uD568 \u2014 \uC774 \uD504\uB85C\uC81D\uD2B8\uAC00 Orca \uC5D0 \uCD94\uAC00\uB3FC \uC788\uC5B4\uC57C \uD569\uB2C8\uB2E4. " + out.replace(/\s+/g, " ").slice(0, 200) }));
+    p.on("close", (code) => res(code === 0 ? { ok: true } : { ok: false, error: "\uD30C\uC77C\uC744 \uC5F4\uC9C0 \uBABB\uD568 - \uC774 \uD504\uB85C\uC81D\uD2B8\uAC00 Orca \uC5D0 \uCD94\uAC00\uB3FC \uC788\uC5B4\uC57C \uD569\uB2C8\uB2E4. " + out.replace(/\s+/g, " ").slice(0, 200) }));
     p.on("error", (e) => res({ ok: false, error: String(e) }));
   });
 }
@@ -142450,7 +142478,7 @@ function activate(orca) {
       while (used.has(n)) n++;
       const name = `\uCFFC\uB9AC ${n}.dbsql`, file = join5(dir, name);
       const id = conns().some((c) => c.id === conn) ? String(conn) : "";
-      writeFileSync(file, `-- db-viewer: ${id} (DB \uBCF4\uAE30 \uC6CC\uD06C\uC2DC\uD2B8 \u2014 \uC774 \uC904\uC740 \uC811\uC18D \uC815\uBCF4)
+      writeFileSync(file, `-- db-viewer: ${id} (DB \uBCF4\uAE30 \uC6CC\uD06C\uC2DC\uD2B8 - \uC774 \uC904\uC740 \uC811\uC18D \uC815\uBCF4)
 SELECT 1;
 `, { flag: "wx" });
       const cli = orcaCli();
@@ -142562,7 +142590,7 @@ SELECT 1;
   };
   handle("log.add", async ({ path: path3 }) => addLogPath(String(path3 || "")));
   handle("log.pick", async ({ folder }) => {
-    if (process.platform !== "darwin") return { ok: false, error: "\uC774 \uCEF4\uD4E8\uD130\uC5D0\uC120 \uACE0\uB974\uAE30 \uCC3D\uC744 \uBABB \uB744\uC6C1\uB2C8\uB2E4 \u2014 \uACBD\uB85C\uB97C \uC9C1\uC811 \uC801\uC5B4 \uC8FC\uC138\uC694" };
+    if (process.platform !== "darwin") return { ok: false, error: "\uC774 \uCEF4\uD4E8\uD130\uC5D0\uC120 \uACE0\uB974\uAE30 \uCC3D\uC744 \uBABB \uB744\uC6C1\uB2C8\uB2E4 - \uACBD\uB85C\uB97C \uC9C1\uC811 \uC801\uC5B4 \uC8FC\uC138\uC694" };
     const script = folder ? 'POSIX path of (choose folder with prompt "\uB85C\uADF8 \uD3F4\uB354 \uACE0\uB974\uAE30")' : 'POSIX path of (choose file with prompt "\uB85C\uADF8 \uD30C\uC77C \uACE0\uB974\uAE30")';
     const out = await new Promise((res) => {
       const p = spawn2("/usr/bin/osascript", ["-e", "activate", "-e", script], { stdio: ["ignore", "pipe", "pipe"] });
@@ -142598,7 +142626,7 @@ SELECT 1;
     return e ? openInOrca(e.file, e.line) : { ok: false, error: "\uC5D4\uB4DC\uD3EC\uC778\uD2B8\uB97C \uCC3E\uC9C0 \uBABB\uD568" };
   });
   handle("api.pickFile", async () => {
-    if (process.platform !== "darwin") return { ok: false, error: "\uC774 \uCEF4\uD4E8\uD130\uC5D0\uC120 \uACE0\uB974\uAE30 \uCC3D\uC744 \uBABB \uB744\uC6C1\uB2C8\uB2E4 \u2014 \uACBD\uB85C\uB97C \uC9C1\uC811 \uC801\uC5B4 \uC8FC\uC138\uC694" };
+    if (process.platform !== "darwin") return { ok: false, error: "\uC774 \uCEF4\uD4E8\uD130\uC5D0\uC120 \uACE0\uB974\uAE30 \uCC3D\uC744 \uBABB \uB744\uC6C1\uB2C8\uB2E4 - \uACBD\uB85C\uB97C \uC9C1\uC811 \uC801\uC5B4 \uC8FC\uC138\uC694" };
     const out = await new Promise((res) => {
       const p = spawn2("/usr/bin/osascript", ["-e", "activate", "-e", 'POSIX path of (choose file with prompt "\uBCF4\uB0BC \uD30C\uC77C \uACE0\uB974\uAE30")'], { stdio: ["ignore", "pipe", "pipe"] });
       let text = "";
@@ -142618,7 +142646,7 @@ SELECT 1;
       return { ok: false, error: "\uC8FC\uC18C\uAC00 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4" };
     }
     if (!/^https?:$/.test(u.protocol)) return { ok: false, error: "http\xB7https \uB9CC \uBCF4\uB0BC \uC218 \uC788\uC2B5\uB2C8\uB2E4" };
-    if (!hostAllowed(u, settings.devHosts)) return { ok: false, error: `${u.hostname} \uC5D0\uB294 \uBCF4\uB0B4\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4 \u2014 \uB0B4 \uCEF4\uD4E8\uD130(localhost)\uC640 \u2699 \uC124\uC815\uC758 \uAC1C\uBC1C \uC8FC\uC18C\uB9CC \uB429\uB2C8\uB2E4` };
+    if (!hostAllowed(u, settings.devHosts)) return { ok: false, error: `${u.hostname} \uC5D0\uB294 \uBCF4\uB0B4\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4 - \uB0B4 \uCEF4\uD4E8\uD130(localhost)\uC640 \u2699 \uC124\uC815\uC758 \uAC1C\uBC1C \uC8FC\uC18C\uB9CC \uB429\uB2C8\uB2E4` };
     const m = String(method || "GET").toUpperCase();
     if (!/^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)$/.test(m)) return { ok: false, error: "\uBAA8\uB974\uB294 \uBA54\uC11C\uB4DC" };
     loadJar(u.origin, await orca.secrets.get("jar:" + u.origin).then((v) => v ? JSON.parse(v) : null).catch(() => null));
@@ -142657,7 +142685,7 @@ SELECT 1;
   handle("log.entry", async ({ path: path3, i, project }) => {
     try {
       const d = detail(String(path3 || ""), Number(i), String(project || ""));
-      return d ? { ok: true, ...d } : { ok: false, error: "\uD56D\uBAA9\uC744 \uCC3E\uC9C0 \uBABB\uD568 \u2014 \uD30C\uC77C\uC774 \uBC14\uB00C\uC5C8\uC73C\uBA74 \uC0C8\uB85C\uACE0\uCE68" };
+      return d ? { ok: true, ...d } : { ok: false, error: "\uD56D\uBAA9\uC744 \uCC3E\uC9C0 \uBABB\uD568 - \uD30C\uC77C\uC774 \uBC14\uB00C\uC5C8\uC73C\uBA74 \uC0C8\uB85C\uACE0\uCE68" };
     } catch (e) {
       return { ok: false, error: msg(e) };
     }

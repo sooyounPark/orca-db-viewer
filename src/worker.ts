@@ -91,7 +91,7 @@ function openInOrca(path: string, line: number): Promise<{ ok: boolean; error?: 
     const p = spawn(cli, ['file', 'open', path, '--line', String(line), '--focus', '--json'], { cwd: dirname(path), stdio: ['ignore', 'pipe', 'pipe'] })
     let out = ''
     p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d))
-    p.on('close', (code) => res(code === 0 ? { ok: true } : { ok: false, error: '파일을 열지 못함 — 이 프로젝트가 Orca 에 추가돼 있어야 합니다. ' + out.replace(/\s+/g, ' ').slice(0, 200) }))
+    p.on('close', (code) => res(code === 0 ? { ok: true } : { ok: false, error: '파일을 열지 못함 - 이 프로젝트가 Orca 에 추가돼 있어야 합니다. ' + out.replace(/\s+/g, ' ').slice(0, 200) }))
     p.on('error', (e) => res({ ok: false, error: String(e) }))
   })
 }
@@ -224,7 +224,7 @@ export default function activate(orca: OrcaWorkerApi): void {
     } catch (e) { return { ok: false as const, error: msg(e) } } finally { await h?.db.close() }
   })
 
-  // 외부 프로그램(DBeaver)으로 같은 접속 열기 — Orca 안에서 못 붙는 DB(Oracle 11g 등)용.
+  // 외부 프로그램(DBeaver)으로 같은 접속 열기 - Orca 안에서 못 붙는 DB(Oracle 11g 등)용.
   // 비밀번호는 DBeaver 프로세스 인자로만 넘기고(저장 안 함, 임시 접속), 패널로는 보내지 않는다.
   handle('db.external', async ({ id, check }) => {
     const app = dbeaverPath()
@@ -248,7 +248,7 @@ export default function activate(orca: OrcaWorkerApi): void {
   })
 
   // 새 워크시트: ~/DB워크시트/쿼리 N.dbsql 를 만들고 Orca 편집기 탭으로 연다(이 플러그인의 .dbsql 편집기).
-  // 여는 것은 Orca CLI(orca plugin open --editor) — 처음 한 번은 그 폴더가 Orca 에 폴더 작업공간으로 생긴다
+  // 여는 것은 Orca CLI(orca plugin open --editor) - 처음 한 번은 그 폴더가 Orca 에 폴더 작업공간으로 생긴다
   handle('db.newSheet', async ({ conn }) => {
     try {
       const dir = join(homedir(), 'DB워크시트')
@@ -257,7 +257,7 @@ export default function activate(orca: OrcaWorkerApi): void {
       let n = 1; while (used.has(n)) n++
       const name = `쿼리 ${n}.dbsql`, file = join(dir, name)
       const id = conns().some((c) => c.id === conn) ? String(conn) : ''
-      writeFileSync(file, `-- db-viewer: ${id} (DB 보기 워크시트 — 이 줄은 접속 정보)\nSELECT 1;\n`, { flag: 'wx' })
+      writeFileSync(file, `-- db-viewer: ${id} (DB 보기 워크시트 - 이 줄은 접속 정보)\nSELECT 1;\n`, { flag: 'wx' })
       const cli = orcaCli()
       if (!cli) return { ok: false as const, error: `Orca 명령을 찾지 못했습니다. ${file} 를 Orca 에서 직접 여세요.` }
       const out = await new Promise<string>((res) => {
@@ -358,7 +358,7 @@ export default function activate(orca: OrcaWorkerApi): void {
   }
   handle('log.add', async ({ path }) => addLogPath(String(path || '')))
   handle('log.pick', async ({ folder }) => {
-    if (process.platform !== 'darwin') return { ok: false, error: '이 컴퓨터에선 고르기 창을 못 띄웁니다 — 경로를 직접 적어 주세요' }
+    if (process.platform !== 'darwin') return { ok: false, error: '이 컴퓨터에선 고르기 창을 못 띄웁니다 - 경로를 직접 적어 주세요' }
     const script = folder ? 'POSIX path of (choose folder with prompt "로그 폴더 고르기")' : 'POSIX path of (choose file with prompt "로그 파일 고르기")'
     const out: { code: number; text: string } = await new Promise((res) => {
       const p = spawn('/usr/bin/osascript', ['-e', 'activate', '-e', script], { stdio: ['ignore', 'pipe', 'pipe'] })
@@ -393,7 +393,7 @@ export default function activate(orca: OrcaWorkerApi): void {
     return e ? openInOrca(e.file, e.line) : { ok: false, error: '엔드포인트를 찾지 못함' }
   })
   handle('api.pickFile', async () => {
-    if (process.platform !== 'darwin') return { ok: false, error: '이 컴퓨터에선 고르기 창을 못 띄웁니다 — 경로를 직접 적어 주세요' }
+    if (process.platform !== 'darwin') return { ok: false, error: '이 컴퓨터에선 고르기 창을 못 띄웁니다 - 경로를 직접 적어 주세요' }
     const out: { code: number; text: string } = await new Promise((res) => {
       const p = spawn('/usr/bin/osascript', ['-e', 'activate', '-e', 'POSIX path of (choose file with prompt "보낼 파일 고르기")'], { stdio: ['ignore', 'pipe', 'pipe'] })
       let text = ''
@@ -407,7 +407,7 @@ export default function activate(orca: OrcaWorkerApi): void {
     let u: URL
     try { u = new URL(String(url)) } catch { return { ok: false, error: '주소가 올바르지 않습니다' } }
     if (!/^https?:$/.test(u.protocol)) return { ok: false, error: 'http·https 만 보낼 수 있습니다' }
-    if (!hostAllowed(u, settings.devHosts)) return { ok: false, error: `${u.hostname} 에는 보내지 않습니다 — 내 컴퓨터(localhost)와 ⚙ 설정의 개발 주소만 됩니다` }
+    if (!hostAllowed(u, settings.devHosts)) return { ok: false, error: `${u.hostname} 에는 보내지 않습니다 - 내 컴퓨터(localhost)와 ⚙ 설정의 개발 주소만 됩니다` }
     const m = String(method || 'GET').toUpperCase()
     if (!/^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)$/.test(m)) return { ok: false, error: '모르는 메서드' }
     loadJar(u.origin, (await orca.secrets.get('jar:' + u.origin).then((v) => (v ? JSON.parse(v) : null)).catch(() => null)))
@@ -437,7 +437,7 @@ export default function activate(orca: OrcaWorkerApi): void {
   handle('log.entry', async ({ path, i, project }) => {
     try {
       const d = logDetail(String(path || ''), Number(i), String(project || ''))
-      return d ? { ok: true, ...d } : { ok: false, error: '항목을 찾지 못함 — 파일이 바뀌었으면 새로고침' }
+      return d ? { ok: true, ...d } : { ok: false, error: '항목을 찾지 못함 - 파일이 바뀌었으면 새로고침' }
     } catch (e) { return { ok: false, error: msg(e) } }
   })
   handle('log.open', async ({ path, line }) => {

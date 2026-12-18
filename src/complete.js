@@ -12,7 +12,10 @@
     'LIMIT', 'USING', 'VALUES', 'HAVING', 'UNION', 'NATURAL', 'STRAIGHT_JOIN', 'FOR', 'LOCK', 'WINDOW'])
 
   /** 문자열·주석을 같은 길이의 공백으로 바꿔 위치를 보존 */
+  let DIALECT = ''
+  function setDialect(d) { DIALECT = d || '' }
   function blank(sql) {
+    if (DIALECT && globalThis.SqlDialect) return globalThis.SqlDialect.blank(sql, DIALECT)   // # 주석·\' 는 MySQL 계열만
     return sql.replace(/--[^\n]*|#[^\n]*|\/\*[\s\S]*?(\*\/|$)|'(?:\\.|[^'\\])*('|$)|"(?:\\.|[^"\\])*("|$)/g, (m) => m.replace(/[^\n]/g, ' '))
   }
   /** 커서가 문자열·주석 안인지 */
@@ -173,5 +176,5 @@
     return { start, end, text: sql.slice(start, end) }
   }
 
-  window.SqlComplete = { attach, suggest, refs, statementAt, blank, setKeywords }
+  window.SqlComplete = { attach, suggest, refs, statementAt, blank, setKeywords, setDialect }
 })()

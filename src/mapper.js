@@ -31,9 +31,9 @@
       li.onclick = () => pick(s, li)
       ul.appendChild(li)
     }
-    $('mbMsg').textContent = !r.all ? '매퍼 XML 을 찾지 못했습니다 — ⚙ 설정의 프로젝트 폴더를 확인하세요'
+    $('mbMsg').textContent = !r.all ? '매퍼 XML 을 찾지 못했습니다 - ⚙ 설정의 프로젝트 폴더를 확인하세요'
       : !r.total ? '맞는 문장이 없습니다'
-      : `${r.items.length < r.total ? `${r.items.length} / ` : ''}${r.total}개 문장${r.items.length < r.total ? ' — 검색어로 좁혀 주세요' : ''}`
+      : `${r.items.length < r.total ? `${r.items.length} / ` : ''}${r.total}개 문장${r.items.length < r.total ? ' - 검색어로 좁혀 주세요' : ''}`
   }
 
   async function pick(s, li) {
@@ -46,7 +46,7 @@
     if (!r.ok) { $('mbName').textContent = s.id; $('mbFile').textContent = r.error; $('mbParams').textContent = ''; $('mbSql').textContent = ''; M.info = null; return }
     M.info = r
     $('mbName').textContent = `${r.stmt.kind.toUpperCase()} · ${r.stmt.id}`
-    $('mbFile').textContent = `${r.stmt.ns} — ${r.stmt.project}/${r.stmt.file}:${r.stmt.line}`
+    $('mbFile').textContent = `${r.stmt.ns} - ${r.stmt.project}/${r.stmt.file}:${r.stmt.line}`
     $('mbRaw').textContent = r.raw
     M.values = await load(vkey(), {}) || {}
     renderParams()

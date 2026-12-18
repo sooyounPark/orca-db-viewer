@@ -193,7 +193,7 @@ function indexFile(path: string): CFile | null {
     let args = ''
     while (src[k] === ' ' || src[k] === '\t') k++
     if (src[k] === '(') { const e = matchClose(src, k); args = src.slice(k + 1, e); k = e + 1 }
-    // 메서드 머리: 다음 이름( … ) — Java: 타입 이름(, Kotlin: fun 이름(
+    // 메서드 머리: 다음 이름( … ) - Java: 타입 이름(, Kotlin: fun 이름(
     const rest = src.slice(k, k + 3000)
     const sig = /(?:\bfun\s+(\w+)\s*\(|([\w<>\[\]?,. ]+)\s+(\w+)\s*\()/.exec(rest.replace(/@\w+(?:\.\w+)*(\s*\((?:[^()]|\([^()]*\))*\))?/g, (x) => ' '.repeat(x.length)))
     if (!sig) continue
@@ -210,7 +210,7 @@ function indexFile(path: string): CFile | null {
     else {
       const mm = annoAttr(args, 'method')
       methods = mm ? [...mm.matchAll(/RequestMethod\.(\w+)/g)].map((x) => x[1]) : []
-      if (!methods.length) methods = ['GET']   // 메서드 없는 @RequestMapping 은 모두 받음 — 기본 GET 으로 보여 줌(바꿀 수 있음)
+      if (!methods.length) methods = ['GET']   // 메서드 없는 @RequestMapping 은 모두 받음 - 기본 GET 으로 보여 줌(바꿀 수 있음)
     }
     let paths = annoValues(args)
     if (!paths.length) paths = ['']
@@ -368,8 +368,25 @@ export async function send(o: { url: string; method: string; headers: Record<str
   const t0 = Date.now()
   let r: Response
   try { r = await fetch(u, { method: o.method, headers: h, body: o.method === 'GET' || o.method === 'HEAD' ? undefined : payload, redirect: 'manual', signal: ac.signal }) }
-  catch (e) { throw new Error(ac.signal.aborted ? '60초 안에 답이 없음' : `연결 실패 — 서버가 켜져 있나요? (${(e as any)?.cause?.code || (e as Error).message})`) }
-  finally { clearTimeout(t) }
+  catch (e) { clearTimeout(t); throw new Error(ac.signal.aborted ? '60초 안에 답이 없음' : `연결 실패 - 서버가 켜져 있나요? (${(e as any)?.cause?.code || (e as Error).message})`) }
+  // 본문도 같은 60초 안에, 최대 2MB 까지만 읽는다(스트리밍·큰 다운로드가 워커를 붙잡거나 메모리를 다 쓰지 않게)
+  const MAX_BODY = 2_000_000
+  const chunks: Buffer[] = []
+  let got = 0, over = false
+  try {
+    if (r.body) {
+      const rd = r.body.getReader()
+      for (;;) {
+        const { done, value } = await rd.read()
+        if (done) break
+        chunks.push(Buffer.from(value)); got += value.length
+        if (got > MAX_BODY) { over = true; await rd.cancel().catch(() => {}); break }
+      }
+    }
+  } catch (e) {
+    if (!ac.signal.aborted) throw new Error('응답 본문을 읽지 못함: ' + (e as Error).message)
+    over = true                                   // 60초가 지나 끊김: 받은 데까지만 보여 준다
+  } finally { clearTimeout(t) }
   const sc = (r.headers as any).getSetCookie?.() as string[] | undefined
   for (const line of sc || []) {
     const m = /^\s*([^=;\s]+)=([^;]*)/.exec(line)
@@ -377,7 +394,7 @@ export async function send(o: { url: string; method: string; headers: Record<str
     if (!jar.has(origin)) jar.set(origin, new Map())
     if (/max-age=0|expires=Thu, 01 Jan 1970/i.test(line)) jar.get(origin)!.delete(m[1]); else jar.get(origin)!.set(m[1], m[2])
   }
-  const buf = Buffer.from(await r.arrayBuffer())
+  const buf = Buffer.concat(chunks)
   const ms = Date.now() - t0
   const ct = r.headers.get('content-type') || ''
   const LIMIT = 400_000
@@ -387,5 +404,5 @@ export async function send(o: { url: string; method: string; headers: Record<str
   if (/json/.test(ct) && buf.length <= LIMIT) { try { body = JSON.stringify(JSON.parse(body), null, 2); json = true } catch { /* */ } }
   const headers: Record<string, string> = {}
   r.headers.forEach((v, k) => { headers[k] = k === 'set-cookie' ? '(저장함)' : v })
-  return { status: r.status, statusText: r.statusText, ms, headers, body, json, size: buf.length, cut: textual && buf.length > LIMIT, ...(r.headers.get('location') ? { location: r.headers.get('location')! } : {}) }
+  return { status: r.status, statusText: r.statusText, ms, headers, body, json, size: buf.length, cut: textual && (buf.length > LIMIT || over), ...(over ? { partial: true } : {}), ...(r.headers.get('location') ? { location: r.headers.get('location')! } : {}) }
 }

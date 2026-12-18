@@ -32,9 +32,9 @@
       li.onclick = () => pick(s, li)
       ul.appendChild(li)
     }
-    $('apMsg').textContent = !r.all ? '컨트롤러를 찾지 못했습니다 — ⚙ 설정의 프로젝트 폴더를 확인하세요'
+    $('apMsg').textContent = !r.all ? '컨트롤러를 찾지 못했습니다 - ⚙ 설정의 프로젝트 폴더를 확인하세요'
       : !r.total ? '맞는 API 가 없습니다'
-      : `${r.items.length < r.total ? `${r.items.length} / ` : ''}${r.total}개 API${r.items.length < r.total ? ' — 검색어로 좁혀 주세요 (경로·메서드·클래스)' : ''}`
+      : `${r.items.length < r.total ? `${r.items.length} / ` : ''}${r.total}개 API${r.items.length < r.total ? ' - 검색어로 좁혀 주세요 (경로·메서드·클래스)' : ''}`
   }
 
   async function pick(s, li) {
@@ -80,7 +80,7 @@
       const inp = el('input'); inp.id = id; inp.spellcheck = false
       const k = p.in + ':' + p.name
       inp.value = A.vals[k] ?? ''
-      inp.placeholder = p.in === 'file' ? '보낼 파일 경로 — 예: ~/Desktop/a.xlsx' : p.def !== undefined ? `기본 ${p.def}` : p.type
+      inp.placeholder = p.in === 'file' ? '보낼 파일 경로 - 예: ~/Desktop/a.xlsx' : p.def !== undefined ? `기본 ${p.def}` : p.type
       inp.oninput = () => { if (inp.value === '') delete A.vals[k]; else A.vals[k] = inp.value; preview(); save() }
       inp.onkeydown = (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); sendIt() } }
       box.appendChild(lab)
@@ -162,13 +162,13 @@
     $('apSend').disabled = false
     show('apLog', false)
     if (!a.ok) { $('apStatus').textContent = a.error; $('apStatus').className = 'bad'; $('apResH').textContent = ''; return }
-    $('apStatus').textContent = `${a.status} ${a.statusText || ''} · ${a.ms}ms · ${a.size.toLocaleString()}바이트${a.location ? ` → ${a.location}` : ''}${a.cut ? ' · 앞 400KB 만' : ''}`
+    $('apStatus').textContent = `${a.status} ${a.statusText || ''} · ${a.ms}ms · ${a.size.toLocaleString()}바이트${a.location ? ` → ${a.location}` : ''}${a.partial ? ' · 2MB 또는 60초에서 끊고 받은 데까지만' : a.cut ? ' · 앞 400KB 만' : ''}`
     $('apStatus').className = a.status >= 500 ? 'bad' : a.status >= 400 ? 'warnc' : a.status >= 300 ? 'muted' : 'okc'
     $('apOut').textContent = a.body
     $('apResH').textContent = Object.entries(a.headers).map(([k, v]) => `${k}: ${v}`).join('\n')
     show('apLog', a.status >= 500)
-    if (a.status === 401 || (a.status === 302 && /login|signin/i.test(a.location || ''))) toast('로그인이 필요해 보입니다 — 로그인 API 를 먼저 보내 보세요')
-    if (a.status === 403) toast('403 — 권한이 없거나 CSRF 토큰이 필요할 수 있습니다')
+    if (a.status === 401 || (a.status === 302 && /login|signin/i.test(a.location || ''))) toast('로그인이 필요해 보입니다 - 로그인 API 를 먼저 보내 보세요')
+    if (a.status === 403) toast('403 - 권한이 없거나 CSRF 토큰이 필요할 수 있습니다')
     cookieInfo()
   }
 

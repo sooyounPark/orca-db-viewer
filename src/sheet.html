@@ -8,17 +8,17 @@
   <header>
     <div class="row">
       <select id="conn" aria-label="접속"></select>
-      <button id="newSheet" class="icon" title="새 SQL 창(워크시트) — Orca 편집기 탭으로 열림, 여러 개 가능" aria-label="새 SQL 창">⧉</button>
+      <button id="newSheet" class="icon" title="새 SQL 창(워크시트) - Orca 편집기 탭으로 열림, 여러 개 가능" aria-label="새 SQL 창">⧉</button>
       <button id="reload" class="icon" title="설정 파일 다시 읽기" aria-label="설정 파일 다시 읽기">↻</button>
       <button id="setBtn" class="icon" title="설정: 프로젝트 폴더·개발 DB 주소" aria-label="설정">⚙</button>
     </div>
     <div id="settings" class="callout" hidden>
       <b>설정</b>
-      <label class="small">프로젝트 폴더 (한 줄에 하나) — 이 아래의 application*.properties·*.yml 에서 접속 정보를 찾습니다
+      <label class="small">프로젝트 폴더 (한 줄에 하나) - 이 아래의 application*.properties·*.yml 에서 접속 정보를 찾습니다
         <textarea id="setRoots" rows="3" spellcheck="false"></textarea></label>
-      <label class="small">쓰기를 허용할 개발 DB 주소 (한 줄에 하나) — 여기 없는 주소는 모두 조회만
+      <label class="small">쓰기를 허용할 개발 DB 주소 (한 줄에 하나) - 여기 없는 주소는 모두 조회만
         <textarea id="setHosts" rows="3" spellcheck="false"></textarea></label>
-      <label class="small">로그 폴더·파일 더하기 (한 줄에 하나) — IDE Tomcat·프로젝트 logs 폴더는 저절로 찾습니다
+      <label class="small">로그 폴더·파일 더하기 (한 줄에 하나) - IDE Tomcat·프로젝트 logs 폴더는 저절로 찾습니다
         <textarea id="setLogs" rows="2" spellcheck="false"></textarea></label>
       <div class="row"><button id="setSave" class="primary">저장</button><button id="setDefault">기본값</button><button id="setClose">닫기</button></div>
       <div id="setMsg" class="muted small"></div>
@@ -32,31 +32,48 @@
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="tables" class="on">테이블</button>
       <button role="tab" data-tab="mapper" title="MyBatis 매퍼 XML 의 쿼리를 값 넣어 바로 실행">매퍼</button>
-      <button role="tab" data-tab="logs" title="Tomcat·Spring 로그 — 에러 모음, 스택트레이스 → 소스, 로그 SQL → SQL 칸">로그</button>
+      <button role="tab" data-tab="logs" title="Tomcat·Spring 로그 - 에러 모음, 스택트레이스 → 소스, 로그 SQL → SQL 칸">로그</button>
       <button role="tab" data-tab="api" title="컨트롤러의 API 를 골라 값 넣고 로컬·개발 서버로 보내기">API</button>
       <button role="tab" data-tab="query">SQL</button>
     </nav>
   </header>
+  <div class="vsplit" data-vsplit="list" id="midSplit" title="끌어서 너비 조절 · 두 번 눌러 기본값"></div>
+  <div class="vsplit" data-vsplit="left" id="leftSplit" title="끌어서 왼쪽 너비 조절 · 두 번 눌러 기본값"></div>
 
   <section id="tab-tables">
-    <div class="row"><input id="filter" type="search" placeholder="테이블·설명 검색" aria-label="테이블 검색"><button id="refresh" class="icon" title="테이블·컬럼·자동완성 다시 읽기 (DB 가 바뀌었을 때)" aria-label="테이블 다시 읽기">⟳</button></div>
-    <div id="tablesMsg" class="muted small"></div>
-    <div id="extBox" class="callout warn small" hidden><span id="extMsg"></span> <button id="extOpen" class="sm primary">DBeaver 로 열기</button></div>
-    <ul id="tables" class="list"></ul>
+    <div id="tList" class="listPane" data-pane-el="list">
+      <div class="ph" data-pane="list" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">테이블 목록</div>
+      <div class="row"><input id="filter" type="search" placeholder="테이블·설명 검색" aria-label="테이블 검색"><button id="refresh" class="icon" title="테이블·컬럼·자동완성 다시 읽기 (DB 가 바뀌었을 때)" aria-label="테이블 다시 읽기">⟳</button></div>
+      <div id="tablesMsg" class="muted small"></div>
+      <div id="extBox" class="callout warn small" hidden><span id="extMsg"></span> <button id="extOpen" class="sm primary">DBeaver 로 열기</button></div>
+      <ul id="tables" class="list"></ul>
+    </div>
+    <div id="paneDetail" class="detPane" data-pane-el="detail">
+    <div class="ph" data-pane="detail" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">테이블 상세</div>
+    <div id="detailEmpty" class="empty muted">테이블 목록에서 테이블을 고르세요</div>
     <div id="detail" hidden>
       <div class="split" data-split="list" title="끌어서 목록 높이 조절 · 두 번 눌러 기본값"></div>
-      <div class="row between"><b id="dName"></b><button id="peek">데이터 100행</button></div>
-      <div class="row wrap"><button id="mkSelect" class="sm">SELECT 만들기</button><button id="cpName" class="sm">이름 복사</button><span class="muted small">컬럼 더블클릭 → SQL 에 넣기</span></div>
-      <div id="dComment" class="muted small"></div>
-      <div class="grid-wrap"><table id="cols" class="grid"></table></div>
-      <div id="fkBox" class="fk small" hidden></div>
+      <div class="row dhead"><b id="dName"></b><span class="row"><button id="mkSelect" class="sm" title="컬럼을 모두 적은 SELECT 문을 SQL 칸에 넣기">SELECT 만들기</button><button id="peek" class="sm" title="앞 100행을 바로 조회">데이터 100행</button><button id="cpName" class="sm">이름 복사</button></span></div>
+      <div id="dComment" class="muted small clamp"></div>
+      <button id="dMore" class="link small" hidden>더보기</button>
+      <div id="dLoad" class="muted small" hidden>컬럼 불러오는 중…</div>
+      <div id="dErr" class="callout bad small" hidden><span id="dErrMsg"></span><button id="dRetry" class="sm">다시 시도</button></div>
+      <div class="grid-wrap" id="colsWrap" title="컬럼 행을 두 번 누르면 이름을 SQL 칸에 넣어요"><table id="cols" class="grid stick1"></table></div>
+      <details id="fkBox" class="fk small" hidden><summary id="fkSum"></summary><div id="fkBody"></div></details>
+    </div>
     </div>
   </section>
 
   <section id="tab-mapper" hidden>
-    <div class="row"><select id="mbProj" aria-label="프로젝트" class="narrow"></select><input id="mbQ" type="search" placeholder="매퍼 문장 검색 — id · namespace · 파일" aria-label="매퍼 문장 검색"><button id="mbRefresh" class="icon" title="매퍼 파일 다시 읽기" aria-label="매퍼 다시 읽기">⟳</button></div>
+    <div id="mbListPane" class="listPane" data-pane-el="list">
+    <div class="ph" data-pane="list" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">매퍼 문장</div>
+    <div class="row"><select id="mbProj" aria-label="프로젝트" class="narrow"></select><input id="mbQ" type="search" placeholder="매퍼 문장 검색 - id · namespace · 파일" aria-label="매퍼 문장 검색"><button id="mbRefresh" class="icon" title="매퍼 파일 다시 읽기" aria-label="매퍼 다시 읽기">⟳</button></div>
     <div id="mbMsg" class="muted small"></div>
     <ul id="mbList" class="list"></ul>
+    </div>
+    <div id="mbPane" class="detPane" data-pane-el="detail">
+    <div class="ph" data-pane="detail" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">문장 상세</div>
+    <div class="empty muted">목록에서 문장을 고르세요</div>
     <div id="mbDetail" hidden>
       <div class="split" data-split="mb" title="끌어서 목록 높이 조절 · 두 번 눌러 기본값"></div>
       <div class="row between"><b id="mbName" class="mono"></b><button id="mbOpen" class="sm" title="매퍼 XML 의 이 문장 위치를 Orca 편집기로 열기">원본 열기</button></div>
@@ -68,59 +85,80 @@
       <div class="row wrap"><button id="mbRun" class="primary" title="조립된 SQL 을 SQL 칸 끝에 붙이고 실행 (운영 DB 는 조회만)">실행 ▶</button><button id="mbInsert">SQL 칸에 넣기</button><button id="mbCopy" class="sm">복사</button><button id="mbClear" class="sm">값 지우기</button></div>
       <details id="mbRawBox"><summary class="small">원본 XML</summary><pre id="mbRaw" class="sqlprev"></pre></details>
     </div>
+    </div>
   </section>
 
   <section id="tab-logs" hidden>
+    <div id="lgListPane" class="listPane" data-pane-el="list">
+    <div class="ph" data-pane="list" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">로그</div>
     <div class="row"><select id="lgFile" aria-label="로그 파일"></select><button id="lgRefresh" class="icon" title="로그 파일 목록 다시 찾기" aria-label="로그 목록 다시 찾기">⟳</button><button id="lgAddBtn" class="sm" title="원하는 로그 파일·폴더 열기">열기…</button><button id="lgFollow" class="sm" title="2초마다 새로 읽어 끝을 따라감">따라가기</button></div>
     <div id="lgAdd" class="callout small" hidden>
-      <div class="row"><input id="lgPath" type="text" spellcheck="false" placeholder="로그 파일·폴더 경로 — 예: ~/logs/app.log" aria-label="로그 경로"><button id="lgPathGo" class="sm primary">열기</button></div>
+      <div class="row"><input id="lgPath" type="text" spellcheck="false" placeholder="로그 파일·폴더 경로 - 예: ~/logs/app.log" aria-label="로그 경로"><button id="lgPathGo" class="sm primary">열기</button></div>
       <div class="row wrap"><button id="lgPickFile" class="sm">파일 고르기…</button><button id="lgPickDir" class="sm">폴더 고르기…</button><button id="lgDel" class="sm" hidden title="직접 추가한 이 경로를 목록에서 빼기 (파일은 그대로)">목록에서 빼기</button><button id="lgAddClose" class="sm">닫기</button></div>
       <div class="muted">연 파일·폴더는 목록의 「직접 추가」에 남습니다. 폴더는 안의 .log·.out·.txt·.gz 를 보여 줍니다. 파일을 여기로 끌어 놓아도 됩니다.</div>
       <div id="lgAddMsg" class="muted"></div>
     </div>
-    <div class="row"><span id="lgModes" class="seg" role="group" aria-label="보기"><button data-m="err" class="on">에러</button><button data-m="warn">경고↑</button><button data-m="all">전체</button><button data-m="groups" title="같은 예외·같은 코드 줄끼리 묶어 횟수로">에러 모음</button></span><input id="lgQ" type="search" placeholder="찾기 — 글자·클래스·스레드" aria-label="로그에서 찾기"></div>
+    <div class="row"><span id="lgModes" class="seg" role="group" aria-label="보기"><button data-m="err" class="on">에러</button><button data-m="warn">경고↑</button><button data-m="all">전체</button><button data-m="groups" title="같은 예외·같은 코드 줄끼리 묶어 횟수로">에러 모음</button></span><input id="lgQ" type="search" placeholder="찾기 - 글자·클래스·스레드" aria-label="로그에서 찾기"></div>
     <div id="lgMsg" class="muted small"></div>
     <ul id="lgList" class="list"></ul>
+    </div>
+    <div id="lgPane" class="detPane" data-pane-el="detail">
+    <div class="ph" data-pane="detail" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">로그 상세</div>
+    <div class="empty muted">목록에서 항목을 고르세요</div>
     <div id="lgDetail" hidden>
       <div class="split" data-split="lg" title="끌어서 목록 높이 조절 · 두 번 눌러 기본값"></div>
       <div class="row between"><b id="lgTitle" class="mono"></b><span class="row"><button id="lgMapper" class="sm" hidden></button><button id="lgSql" class="sm" hidden title="로그에 찍힌 SQL 을 SQL 칸에 넣기">SQL 칸에 넣기</button><button id="lgCopy" class="sm">복사</button></span></div>
       <div id="lgWhere" class="muted small mono"></div>
       <div id="lgText" class="logtext" aria-label="로그 내용"></div>
     </div>
+    </div>
   </section>
 
   <section id="tab-api" hidden>
    <div class="apLeft">
-    <div class="row"><select id="apProj" aria-label="프로젝트" class="narrow"></select><input id="apQ" type="search" placeholder="API 검색 — 경로 · 메서드 · 클래스" aria-label="API 검색"><button id="apRefresh" class="icon" title="컨트롤러 다시 읽기" aria-label="컨트롤러 다시 읽기">⟳</button></div>
+    <div id="apListPane" class="listPane" data-pane-el="list">
+    <div class="ph" data-pane="list" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">API 목록</div>
+    <div class="row"><select id="apProj" aria-label="프로젝트" class="narrow"></select><input id="apQ" type="search" placeholder="API 검색 - 경로 · 메서드 · 클래스" aria-label="API 검색"><button id="apRefresh" class="icon" title="컨트롤러 다시 읽기" aria-label="컨트롤러 다시 읽기">⟳</button></div>
     <div id="apMsg" class="muted small"></div>
     <ul id="apList" class="list"></ul>
+    </div>
+    <div id="apPane" class="detPane" data-pane-el="detail">
+    <div class="ph" data-pane="detail" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">요청</div>
+    <div class="empty muted">목록에서 API 를 고르세요</div>
     <div id="apDetail" hidden>
       <div class="split" data-split="ap" title="끌어서 목록 높이 조절 · 두 번 눌러 기본값"></div>
       <div class="row between"><b id="apName" class="mono"></b><button id="apOpen" class="sm" title="컨트롤러의 이 메서드를 Orca 편집기로 열기">원본 열기</button></div>
       <div id="apFile" class="muted small"></div>
-      <div class="row"><input id="apBase" list="apBases" spellcheck="false" aria-label="서버 주소" title="서버 주소 — 프로젝트마다 기억. 내 컴퓨터(localhost)와 ⚙ 설정의 개발 주소만 보낼 수 있음"><datalist id="apBases"></datalist></div>
+      <div class="row"><input id="apBase" list="apBases" spellcheck="false" aria-label="서버 주소" title="서버 주소 - 프로젝트마다 기억. 내 컴퓨터(localhost)와 ⚙ 설정의 개발 주소만 보낼 수 있음"><datalist id="apBases"></datalist></div>
       <div class="row small"><span id="apCk" class="muted"></span><button id="apCkClear" class="sm" hidden title="이 서버에 대해 기억한 쿠키(세션) 지우기">쿠키 지우기</button></div>
       <div class="row"><select id="apMethod" aria-label="메서드" class="narrow" style="flex:0 0 90px"><option>GET</option><option>POST</option><option>PUT</option><option>PATCH</option><option>DELETE</option></select><code id="apUrl" class="mono small apurl"></code></div>
       <div id="apParams" class="params"></div>
       <div id="apBodyBox"><div class="row between small"><span class="muted">본문 (JSON)</span><button id="apBodyReset" class="sm" title="컨트롤러에서 읽은 틀로 되돌리기">틀로 되돌리기</button></div><textarea id="apBody" rows="6" spellcheck="false" aria-label="본문"></textarea></div>
-      <details><summary class="small">헤더 더하기</summary><textarea id="apHdr" rows="2" spellcheck="false" placeholder="이름: 값 (한 줄에 하나) — 예: Authorization: Bearer …" aria-label="헤더"></textarea></details>
+      <details><summary class="small">헤더 더하기</summary><textarea id="apHdr" rows="2" spellcheck="false" placeholder="이름: 값 (한 줄에 하나) - 예: Authorization: Bearer …" aria-label="헤더"></textarea></details>
       <div id="apWarn" class="callout warn small" hidden></div>
       <div class="row wrap"><button id="apSend" class="primary" title="⌘/Ctrl+Enter">보내기 ▶</button><button id="apCurl" class="sm" title="터미널용 curl 명령으로 복사">curl 복사</button><button id="apClear" class="sm">값 지우기</button></div>
     </div>
+    </div>
    </div>
+    <div class="vsplit" data-vsplit="api" title="끌어서 너비 조절 · 두 번 눌러 기본값"></div>
+    <div id="apResPane" data-pane-el="result">
+    <div class="ph" data-pane="result" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">응답</div>
+    <div class="empty muted">보내기를 누르면 응답이 여기에 나와요</div>
     <div id="apRes" hidden>
-        <div class="row between"><b id="apStatus"></b><span class="row"><button id="apLog" class="sm" hidden title="서버 에러 — 로그 탭에서 이 프로젝트의 최근 에러 보기">로그 보기</button><button id="apCopy" class="sm">복사</button></span></div>
+        <div class="row between"><b id="apStatus"></b><span class="row"><button id="apLog" class="sm" hidden title="서버 에러 - 로그 탭에서 이 프로젝트의 최근 에러 보기">로그 보기</button><button id="apCopy" class="sm">복사</button></span></div>
         <pre id="apOut" class="sqlprev apout" aria-label="응답"></pre>
         <details><summary class="small">응답 헤더</summary><pre id="apResH" class="sqlprev"></pre></details>
+    </div>
     </div>
   </section>
 
   <section id="tab-query" hidden>
-    <textarea id="sql" rows="14" spellcheck="false" placeholder="여러 문장을 써 두고 커서가 있는 문장만 실행 — ⌘/Ctrl+Enter · ⇧⌘/Ctrl+Shift+Enter 를 누를 때마다 범위가 문장→단락→절→전체로 넓어지고 ⌘Enter 로 그 범위를 차례로 실행 · Ctrl+Space 자동완성"></textarea>
-    <div class="split" data-split="sql" title="끌어서 SQL 칸 높이 조절 · 두 번 눌러 기본값"></div>
+    <div id="paneSql" data-pane-el="sql">
+    <div class="ph" data-pane="sql" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">SQL 입력</div>
+    <textarea id="sql" rows="14" spellcheck="false" placeholder="SQL 입력. 커서가 있는 문장만 실행돼요 (⌘Enter)"></textarea>
     <div class="row between">
-      <span class="row"><button id="run" class="primary" title="선택한 부분(문장이 여럿이면 차례로), 없으면 커서가 있는 문장(; 기준)을 실행 — ⌘/Ctrl+Enter">실행 ▶</button><button id="runBlock" title="누를 때마다 실행 범위를 문장 → 단락(빈 줄) → 절(-- [1] 같은 제목 줄) → 전체로 넓혀 선택. 실행은 ⌘Enter 또는 실행 ▶ — ⇧⌘/Ctrl+Shift+Enter">범위 넓히기</button></span>
-      <span id="qStatus" class="muted small"></span>
+      <span class="row"><button id="run" class="primary" title="선택한 부분(문장이 여럿이면 차례로), 없으면 커서가 있는 문장(; 기준)을 실행 - ⌘/Ctrl+Enter">실행 ▶</button><button id="runBlock" title="누를 때마다 실행 범위를 문장 → 단락(빈 줄) → 절(-- [1] 같은 제목 줄) → 전체로 넓혀 선택. 실행은 ⌘Enter 또는 실행 ▶ - ⇧⌘/Ctrl+Shift+Enter">범위 넓히기</button><span id="roBadge" class="badge prod" hidden>운영 DB 조회만</span></span>
+      <span class="row"><span id="qStatus" class="muted small"></span><span class="muted small keys" title="⇧⌘Enter: 실행 범위를 문장, 단락, 절, 전체 순으로 넓히기 · Ctrl+Space: 자동완성">⇧⌘Enter 범위 · Ctrl+Space 자동완성</span></span>
     </div>
     <div id="acStatus" class="muted small"></div>
     <div id="lint" class="callout warn small" hidden></div>
@@ -131,14 +169,19 @@
     </div>
     <div id="qErr" class="callout bad" hidden></div>
     <div id="qNote" class="callout ok" hidden></div>
+    </div>
+    <div class="split" data-split="sql" title="끌어서 높이 조절 · 두 번 눌러 기본값"></div>
+    <div id="paneRes" data-pane-el="result">
+    <div class="ph" data-pane="result" title="끌어서 다른 칸에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">실행 결과</div>
     <div id="resBar" class="row wrap" hidden>
       <input id="resFilter" type="search" placeholder="결과에서 찾기" aria-label="결과에서 찾기">
       <button id="cpTsv" class="sm" title="엑셀에 바로 붙여 넣을 수 있게 탭으로 구분해 복사">복사</button>
       <button id="saveCsv" class="sm">CSV 저장</button>
     </div>
-    <div class="grid-wrap tall"><table id="result" class="grid"></table></div>
+    <div class="grid-wrap tall" id="resWrap"><table id="result" class="grid"></table></div>
     <div id="cell" class="cellview" hidden><div class="row between"><b id="cellName"></b><button id="cellCopy">복사</button></div><pre id="cellVal"></pre></div>
     <details id="histBox"><summary>최근 실행</summary><ul id="hist" class="list"></ul></details>
+    </div>
   </section>
   <script src="./sheet-flag.js"></script>
   <script src="./dialect.js"></script>

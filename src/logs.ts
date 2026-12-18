@@ -44,7 +44,7 @@ function logsIn(dir: string, project: string, group: string, out: Map<string, Lo
   }
 }
 
-/** IntelliJ 가 띄운 Tomcat 의 작업 폴더(CATALINA_BASE) 들 — conf 의 docBase 로 어느 프로젝트인지 안다 */
+/** IntelliJ 가 띄운 Tomcat 의 작업 폴더(CATALINA_BASE) 들 - conf 의 docBase 로 어느 프로젝트인지 안다 */
 function ideTomcats(): { base: string; project: string }[] {
   const h = homedir()
   const caches = platform() === 'darwin' ? [join(h, 'Library/Caches/JetBrains')]
@@ -73,7 +73,7 @@ export function listLogs(fresh = false): LogFile[] {
   const out = new Map<string, LogFile>()
   // 1) IDE Tomcat
   for (const t of ideTomcats()) logsIn(join(t.base, 'logs'), t.project, t.project ? `${t.project} · IDE Tomcat` : 'IDE Tomcat', out)
-  // 2) 프로젝트 안 logs 폴더(Spring Boot 는 실행 폴더에 logs/ 를 만든다) — 프로젝트/logs, 프로젝트/모듈/logs
+  // 2) 프로젝트 안 logs 폴더(Spring Boot 는 실행 폴더에 logs/ 를 만든다) - 프로젝트/logs, 프로젝트/모듈/logs
   for (const r of ROOTS) for (const proj of safeDir(r)) {
     if (proj.startsWith('.')) continue
     const pr = join(r, proj)
@@ -209,7 +209,7 @@ const parsedCache = new Map<string, Parsed>()
 /** 파일을 항목으로. 늘어나기만 했으면 늘어난 부분만 더 읽는다(따라가기) */
 export function parse(path: string): Parsed {
   const f = allowed(path)
-  if (!f) throw new Error('목록에 없는 파일입니다 — 로그 목록을 새로고침해 주세요')
+  if (!f) throw new Error('목록에 없는 파일입니다 - 로그 목록을 새로고침해 주세요')
   const st = safeStat(path)
   if (!st) throw new Error('파일이 없어졌습니다')
   f.size = st.size; f.mtime = st.mtimeMs
@@ -286,7 +286,7 @@ export function sources(): Map<string, string[]> {
       if (n.startsWith('.') || SKIP_DIR.has(n)) continue
       const p = join(d, n)
       if (/\.(java|kt|groovy|scala)$/.test(n)) { const a = byName.get(n); if (a) a.push(p); else byName.set(n, [p]); continue }
-      if (n.includes('.')) continue   // 폴더 이름엔 점이 거의 없다 — 파일 stat 을 아낀다
+      if (n.includes('.')) continue   // 폴더 이름엔 점이 거의 없다 - 파일 stat 을 아낀다
       if (safeStat(p)?.isDirectory()) walk(p, depth + 1)
     }
   }

@@ -8,21 +8,22 @@ const prof = () => S.profiles.find((p) => p.id === $('conn').value)
 const show = (id, on) => { $(id).hidden = !on }
 const Dl = window.SqlDialect
 // 같은 화면을 두 곳에서 씀: 오른쪽 패널, 그리고 .dbsql 파일을 여는 편집기 탭(워크시트, 여러 개 띄울 수 있음)
-// 워크시트(편집기 탭)는 sheet.html 로 열린다 — 패널에도 orca.document 가 있는 Orca 판이 있어 그것만으론 못 가른다
+// 워크시트(편집기 탭)는 sheet.html 로 열린다 - 패널에도 orca.document 가 있는 Orca 판이 있어 그것만으론 못 가른다
 const SHEET = !!(window.DBV_SHEET && window.orca && orca.document)
 if (SHEET) document.body.classList.add('sheet')
 // 넓을 때만 두 칸(왼쪽 목록, 오른쪽 SQL·결과). 좁으면 한 칸 + SQL 탭
 const WIDE_PX = () => (SHEET ? 760 : 900)
 function layout() {
   const w = window.innerWidth >= WIDE_PX()
-  if (w === document.body.classList.contains('wide')) return
+  if (w === document.body.classList.contains('wide')) { gridLayout(); return }
   document.body.classList.toggle('wide', w)
+  gridLayout()
   if (S.cur) tab(w ? S.cur : (S.cur === 'tables' && SHEET ? 'query' : S.cur))
 }
 let sheet = null                                            // 워크시트: 파일과 동기화하는 세션 { conn, sql }
 const META = /^-- db-viewer: (\S*)[^\n]*\n?/
 const decodeSheet = (c) => { const t = c.kind === 'text' ? c.text : ''; const m = t.match(META); return { conn: m ? m[1] : '', sql: m ? t.slice(m[0].length) : t } }
-const encodeSheet = (v) => ({ kind: 'text', text: `-- db-viewer: ${v.conn || ''} (DB 보기 워크시트 — 이 줄은 접속 정보)\n${v.sql}` })
+const encodeSheet = (v) => ({ kind: 'text', text: `-- db-viewer: ${v.conn || ''} (DB 보기 워크시트 - 이 줄은 접속 정보)\n${v.sql}` })
 function saveSql() {
   if (SHEET) { if (sheet) sheet.change({ conn: $('conn').value, sql: $('sql').value }) }
   else store('sql', $('sql').value)
@@ -44,7 +45,7 @@ async function loadProfiles() {
   let og = null
   for (const p of S.profiles) {
     if (p.project !== group) { og = el('optgroup'); og.label = p.project; sel.appendChild(og); group = p.project }
-    const o = el('option', '', (p.kind === 'prod' ? '🔴 ' : '') + p.label + (p.dialect && p.dialect !== 'mariadb' ? ` [${Dl.NAMES[p.dialect]}]` : ''))
+    const o = el('option', '', (p.kind === 'prod' ? '[운영] ' : '') + p.label + (p.dialect && p.dialect !== 'mariadb' ? ` [${Dl.NAMES[p.dialect]}]` : ''))
     o.value = p.id; og.appendChild(o)
   }
   const last = SHEET && sheet?.value.conn ? sheet.value.conn : await load('current', '')
@@ -63,9 +64,11 @@ function onConn() {
   const badge = el('span', 'badge db', Dl.label(p.dialect || 'mariadb', '')); badge.id = 'dbBadge'; info.appendChild(badge)
   info.appendChild(el('span', 'addr', `${p.user}@${p.host}:${p.port}/${p.db}`))
   if (S.extApp && p.kind !== 'prod') { const b = el('button', 'sm ext', 'DBeaver'); b.title = '이 접속을 DBeaver 에서 열기 (임시 접속)'; b.onclick = openExternal; info.appendChild(b) }
-  if (p.kind === 'prod') info.appendChild(el('div', 'prodline', `${p.why} — 조회(SELECT 등)만 실행됩니다.`))
+  if (p.kind === 'prod') info.appendChild(el('div', 'prodline', `${p.why}. 조회(SELECT 등)만 실행됩니다.`))
+  show('roBadge', p.kind === 'prod')
   S.server = null
   window.SqlComplete.setKeywords(Dl.keywords(p.dialect || 'mariadb'))
+  window.SqlComplete.setDialect(p.dialect || 'mariadb')
   lint()
   const needPw = p.password === 'encrypted' || p.password === 'missing'
   show('pwBox', needPw)
@@ -117,7 +120,7 @@ async function loadTables(keep) {
     return
   }
   S.tables = r.tables; S.loadedAt = hhmm()
-  if (r.server) { S.server = { id, ...r.server }; const b = $('dbBadge'); if (b) b.textContent = Dl.label(r.server.dialect, r.server.version); lint() }
+  if (r.server) { S.server = { id, ...r.server }; window.SqlComplete.setDialect(r.server.dialect); const b = $('dbBadge'); if (b) b.textContent = Dl.label(r.server.dialect, r.server.version); lint() }
   renderTables()
   if (was && S.tables.some((t) => t.name === was)) pick(was)
 }
@@ -129,7 +132,7 @@ async function openExternal() {
   const p = prof(); if (!p) return
   const r = await req('db.external', { id: p.id }).catch((e) => ({ ok: false, error: String(e) }))
   if (!r.ok) { $('extMsg').textContent = r.error; show('extBox', true); return }
-  toast(r.askPw ? 'DBeaver 를 엽니다 — 비밀번호는 DBeaver 에서 입력' : 'DBeaver 를 엽니다 (임시 접속, 저장 안 함)')
+  toast(r.askPw ? 'DBeaver 를 엽니다 - 비밀번호는 DBeaver 에서 입력' : 'DBeaver 를 엽니다 (임시 접속, 저장 안 함)')
 }
 
 function renderTables() {
@@ -140,12 +143,15 @@ function renderTables() {
   const frag = document.createDocumentFragment()
   for (const t of shown.slice(0, 800)) {
     const li = el('li'); li.tabIndex = 0
-    if (t.name === S.picked) li.className = 'on'
-    const top = el('div', 'row between')
-    top.appendChild(el('span', 't', t.name))
-    top.appendChild(el('span', 'v', (t.type === 'VIEW' ? '뷰 ' : '') + (t.rows === null ? '' : '~' + t.rows.toLocaleString())))
-    li.appendChild(top)
-    if (t.comment) li.appendChild(el('span', 'c', t.comment))
+    if (t.name === S.picked) li.classList.add('on')
+    li.title = t.comment ? `${t.name}\n${t.comment}` : t.name
+    li.appendChild(el('span', 't', t.name))
+    li.appendChild(el('span', 'v', (t.type === 'VIEW' ? '뷰 ' : '') + (t.rows === null ? '' : '~' + t.rows.toLocaleString())))
+    if (q && !t.name.toLowerCase().includes(q) && t.comment) {   // 설명으로만 걸린 행: 걸린 부분 앞뒤를 보여 줌
+      const i = t.comment.toLowerCase().indexOf(q)
+      li.classList.add('two')
+      li.appendChild(el('span', 'hit', (i > 20 ? '…' : '') + t.comment.slice(Math.max(0, i - 20), i + q.length + 20) + (i + q.length + 20 < t.comment.length ? '…' : '')))
+    }
     li.onclick = () => pick(t.name)
     li.onkeydown = (e) => { if (e.key === 'Enter') pick(t.name) }
     frag.appendChild(li)
@@ -157,47 +163,71 @@ async function pick(name) {
   S.picked = name; renderTables()
   show('detail', true)
   $('dName').textContent = name
-  $('dComment').textContent = S.tables.find((t) => t.name === name)?.comment || ''
+  const cm = $('dComment'); cm.textContent = S.tables.find((t) => t.name === name)?.comment || ''
+  cm.classList.remove('open'); $('dMore').textContent = '더보기'
+  requestAnimationFrame(() => show('dMore', cm.scrollHeight > cm.clientHeight + 2))
+  show('dErr', false)
   const tbl = $('cols'); tbl.textContent = ''
+  $('colsWrap').scrollTop = 0; $('colsWrap').scrollLeft = 0
+  show('fkBox', false); show('dLoad', true)
   const r = await req('db.columns', { id: prof().id, table: name }).catch((e) => ({ ok: false, error: String(e) }))
   if (S.picked !== name) return
-  if (!r.ok) { $('dComment').textContent = '불러오지 못함: ' + r.error; return }
+  show('dLoad', false)
+  if (!r.ok) { $('dErrMsg').textContent = '컬럼을 불러오지 못함: ' + r.error; show('dErr', true); return }
   S.cols = r.columns.map((c) => c.name)
   const out = {}                                            // 컬럼 → 참조 대상
-  for (const f of r.fks?.out || []) (out[f[1]] ??= []).push(`${f[2]}.${f[3]}`)
+  for (const f of r.fks?.out || []) (out[f[1]] ??= []).push([f[2], f[3]])
   const hasFk = Object.keys(out).length > 0
-  grid(tbl, ['컬럼', '타입', '키', 'NULL', '기본값', ...(hasFk ? ['참조(FK)'] : []), '설명'],
-    r.columns.map((c) => [c.name, c.type + (c.extra ? ' ' + c.extra : ''), [c.key, out[c.name] ? 'FK' : ''].filter(Boolean).join(' '), c.nullable ? 'Y' : '',
-      c.def === null ? '' : String(c.def), ...(hasFk ? [out[c.name] ? '→ ' + out[c.name].join(', ') : ''] : []), c.comment]), false)
+  // 컬럼·타입·키·참조·설명. NULL 허용·기본값은 행에 마우스를 올리면 보임
+  grid(tbl, ['컬럼', '타입', '키', ...(hasFk ? ['참조'] : []), '설명'],
+    r.columns.map((c) => [c.name, c.type + (c.extra ? ' ' + c.extra : ''), [c.key, out[c.name] ? 'FK' : ''].filter(Boolean).join(' '),
+      ...(hasFk ? [out[c.name] ? '→ ' + out[c.name].map((x) => x.join('.')).join(', ') : ''] : []), c.comment]), false)
+  const rows = tbl.tBodies[0]?.rows || []
+  r.columns.forEach((c, i) => {
+    const tr = rows[i]; if (!tr) return
+    tr.title = `${c.name}  ${c.type}\nNULL 허용: ${c.nullable ? '예' : '아니요'}${c.def === null ? '' : '\n기본값: ' + c.def}${c.comment ? '\n' + c.comment : ''}\n(두 번 누르면 이름을 SQL 칸에 넣어요)`
+    const ref = hasFk && out[c.name]?.[0]?.[0]
+    if (ref && S.tables.some((t) => t.name === ref)) {
+      const td = tr.cells[3]; td.classList.add('link'); td.title = `${ref} 테이블 보기`
+      td.onclick = (e) => { e.stopPropagation(); goTable(ref) }
+    }
+  })
   renderFk(name, r.fks)
 }
+function goTable(t) { $('filter').value = ''; pick(t); renderTables(); requestAnimationFrame(() => $('tables').querySelector('li.on')?.scrollIntoView({ block: 'nearest' })) }
 
 // 외래키: 이 테이블이 가리키는 곳 / 이 테이블을 가리키는 곳. 누르면 그 테이블로 이동, ⧉ 는 JOIN 문을 SQL 칸에 넣기
 function renderFk(name, fks) {
-  const box = $('fkBox'); box.textContent = ''
-  if (!fks) { if (prof()?.dialect === 'cubrid') { box.appendChild(el('span', 'muted', 'CUBRID 는 외래키 조회를 지원하지 않습니다.')); show('fkBox', true) } else show('fkBox', false); return }
+  const body = $('fkBody'); body.textContent = ''
+  if (!fks) {
+    if (prof()?.dialect === 'cubrid') { $('fkSum').textContent = '외래키: CUBRID 는 조회를 지원하지 않아요'; show('fkBox', true) } else show('fkBox', false)
+    return
+  }
   const group = (rows) => {                                 // 제약 이름별로 여러 컬럼 묶기
     const m = new Map()
     for (const f of rows) { const g = m.get(f[4]) || { t: f[0], rt: f[2], pairs: [] }; g.pairs.push([f[1], f[3]]); m.set(f[4], g) }
     return [...m.values()]
   }
-  const line = (label, items, other) => {
-    const row = el('div', 'row wrap'); row.appendChild(el('span', 'muted', label))
-    if (!items.length) row.appendChild(el('span', 'muted', '없음'))
+  const outs = group(fks.out), ins = group(fks.in)
+  const part = (label, items, other) => {
+    body.appendChild(el('div', 'fkh', `${label} ${items.length}개`))
+    if (!items.length) body.appendChild(el('div', 'muted', '없음'))
     for (const g of items) {
       const t = other(g)
+      const row = el('div', 'fkrow')
       const chip = el('button', 'sm chip', `${t} (${g.pairs.map((p) => p[0] + '→' + p[1]).join(', ')})`)
       chip.title = S.tables.some((x) => x.name === t) ? `${t} 테이블 보기` : t
-      chip.onclick = () => { if (S.tables.some((x) => x.name === t)) { $('filter').value = ''; pick(t); renderTables() } }
-      const j = el('button', 'sm icon', '⧉'); j.title = 'JOIN 문을 SQL 칸에 넣기'
+      chip.onclick = () => { if (S.tables.some((x) => x.name === t)) goTable(t) }
+      const j = el('button', 'sm icon cp', '⧉'); j.title = 'JOIN 문을 SQL 칸에 넣기'; j.setAttribute('aria-label', `${t} JOIN 문 넣기`)
       j.onclick = () => addStatement(`SELECT *\nFROM ${g.t} a\nJOIN ${g.rt} b ON ${g.pairs.map((p) => `b.${p[1]} = a.${p[0]}`).join(' AND ')}`, false)
       row.appendChild(chip); row.appendChild(j)
+      body.appendChild(row)
     }
-    box.appendChild(row)
   }
-  const outT = (g) => g.rt, inT = (g) => g.t
-  line('가리키는 테이블', group(fks.out), outT)
-  line('이 테이블을 가리키는 곳', group(fks.in), inT)
+  part('가리키는 테이블', outs, (g) => g.rt)
+  part('이 테이블을 가리키는 곳', ins, (g) => g.t)
+  $('fkSum').textContent = `외래키 · 가리키는 테이블 ${outs.length}개 · 가리키는 곳 ${ins.length}개`
+  $('fkBox').open = !!S.fkOpen
   show('fkBox', true)
 }
 
@@ -330,16 +360,19 @@ async function run(confirmWrite) {
     }
     sql = sql.replace(/;\s*$/, '')
   }
-  if (!p || !sql || S.busy) return
+  if (!p || S.busy) return
+  if (!sql) { toast('실행할 문장이 없어요. SQL 칸에 입력해 주세요'); $('sql').focus(); return }
   S.busy = true; $('run').disabled = true
+  const t0 = Date.now()
   $('qStatus').textContent = '실행 중…'
+  S.runT = setInterval(() => { $('qStatus').textContent = `실행 중… ${Math.round((Date.now() - t0) / 1000)}초` }, 1000)
   show('qErr', false); show('qNote', false); show('confirm', false)
   try {
     const r = await req('db.query', { id: p.id, sql, confirmWrite: !!confirmWrite }, 60000)
     if (r.ok) {
       S.result = r.result; S.sort = null; $('resFilter').value = ''
       if (r.result.note) { $('qNote').textContent = `${r.result.note} · ${r.result.ms}ms`; show('qNote', true) }
-      $('qStatus').textContent = r.result.note ? '' : `${r.result.rows.length.toLocaleString()}행${r.result.sizeCut ? ' (결과가 커서 잘림 — LIMIT·컬럼을 줄여 보세요)' : r.result.truncated ? ' (1,000행에서 잘림)' : ''} · ${r.result.ms}ms`
+      $('qStatus').textContent = r.result.note ? '' : `${r.result.rows.length.toLocaleString()}행${r.result.sizeCut ? ' (결과가 커서 잘림 - LIMIT·컬럼을 줄여 보세요)' : r.result.truncated ? ' (1,000행에서 잘림)' : ''} · ${r.result.ms}ms`
       renderResult()
       remember(sql)
       if (confirmWrite && /^\s*(CREATE|ALTER|DROP|RENAME|TRUNCATE|COMMENT)\b/i.test(sql)) refreshAll()   // 구조가 바뀌면 목록·자동완성도 새로
@@ -353,7 +386,7 @@ async function run(confirmWrite) {
     }
   } catch (e) {
     $('qErr').textContent = String(e && e.message || e); show('qErr', true); $('qStatus').textContent = ''
-  } finally { S.busy = false; $('run').disabled = false }
+  } finally { clearInterval(S.runT); S.busy = false; $('run').disabled = false }
 }
 
 // ── 여러 문장 실행: ⇧⌘Enter 로 범위(문장→단락→절→전체)를 넓혀 고르고 ⌘Enter, 또는 드래그 후 ⌘Enter ──
@@ -427,7 +460,7 @@ function expandRange() {
   ta.focus(); ta.setSelectionRange(r.start, r.end)
   const n = splitStatements(v.slice(r.start, r.end)).length
   const next = S.expand.ranges.length > 1 ? ` · ⇧⌘Enter 다시 = ${S.expand.ranges[(S.expand.i + 1) % S.expand.ranges.length].name}` : ''
-  $('qStatus').textContent = `범위: ${r.name} (${n}문장) — ⌘Enter 실행${next}`
+  $('qStatus').textContent = `범위: ${r.name} (${n}문장) - ⌘Enter 실행${next}`
 }
 /** 문장들을 위에서부터 차례로. 쓰기가 있으면 개발 DB 는 단락당 한 번 확인, 운영은 하나도 실행하지 않고 막는다. 오류가 나면 멈춘다 */
 async function runMany(stmts, whole, confirmed) {
@@ -494,6 +527,8 @@ function tab(name) {
     show('tab-query', name !== 'api')   // API 는 오른쪽 칸에 응답을 보여 준다
   } else { show('tab-query', name === 'query'); if (!SHEET) store('tab', name) }
   S.cur = name
+  document.body.className = document.body.className.replace(/\bt-\w+/g, '').trim() + ' t-' + name
+  gridLayout()
   document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name))
   show('tab-tables', name === 'tables'); show('tab-mapper', name === 'mapper'); show('tab-logs', name === 'logs'); show('tab-api', name === 'api')
   if (name === 'api') window.Api?.enter()
@@ -514,6 +549,9 @@ $('pwSave').onclick = savePw
 $('pw').onkeydown = (e) => { if (e.key === 'Enter') savePw() }
 $('filter').oninput = renderTables
 $('peek').onclick = peek
+$('dMore').onclick = () => { const on = $('dComment').classList.toggle('open'); $('dMore').textContent = on ? '접기' : '더보기' }
+$('dRetry').onclick = () => { if (S.picked) pick(S.picked) }
+$('fkBox').addEventListener('toggle', () => { S.fkOpen = $('fkBox').open })
 $('run').onclick = () => run(false)
 $('runBlock').onclick = expandRange
 $('cYes').onclick = () => { const m = S.pendingMany; S.pendingMany = null; if (m) runMany(m.stmts, m.whole, true); else run(true) }
@@ -560,22 +598,111 @@ $('cpName').onclick = () => S.picked && copy(S.picked, '테이블 이름')
 document.querySelectorAll('.tabs button').forEach((b) => { b.onclick = () => tab(b.dataset.tab) })
 window.SqlComplete.attach($('sql'), () => S.schema)
 
-// 경계선 끌기: 테이블 목록 높이(--listH), SQL 칸 높이(--sqlH). 값은 저장해 두고 다음에도 씀
+// 넓은 화면(body.wide 와 같은 폭부터, body.grid4): 탭마다 칸을 자리 s1 | s2 | s3 위 / s4 아래 에 놓는다.
+// 칸 제목을 끌어 다른 칸에 놓으면 둘이 자리를 바꾼다. 배치는 탭마다 따로 저장
+const PANESETS = {
+  tables: { list: 'tList', detail: 'paneDetail', sql: 'paneSql', result: 'paneRes' },
+  mapper: { list: 'mbListPane', detail: 'mbPane', sql: 'paneSql', result: 'paneRes' },
+  logs: { list: 'lgListPane', detail: 'lgPane', sql: 'paneSql', result: 'paneRes' },
+  api: { list: 'apListPane', detail: 'apPane', result: 'apResPane' },
+}
+const SLOTS0 = { list: 's1', detail: 's2', sql: 's3', result: 's4' }
+const SLOTS0_API = { list: 's1', detail: 's2', result: 's3' }
+const SLOT = {}                                             // 탭 → { 칸: 자리 }
+const GRID = () => document.body.classList.contains('grid4')
+const curTab = () => S.cur || 'tables'
+const defaults = (t) => (t === 'api' ? SLOTS0_API : SLOTS0)
+const slotsOf = (t) => (SLOT[t] ||= { ...defaults(t) })
+const slotEl = (slot) => { const t = curTab(), m = slotsOf(t); const k = Object.keys(m).find((x) => m[x] === slot); return k ? $(PANESETS[t][k]) : null }
+function applySlots() {
+  const t = curTab(); if (!PANESETS[t]) return
+  for (const [k, slot] of Object.entries(slotsOf(t))) $(PANESETS[t][k]).style.setProperty('--slot', slot)
+}
+function setSlots(t, v) {
+  const d = defaults(t), keys = Object.keys(d)
+  const ok = v && typeof v === 'object' && keys.every((k) => typeof v[k] === 'string' && Object.values(d).includes(v[k])) && new Set(keys.map((k) => v[k])).size === keys.length
+  SLOT[t] = ok ? Object.fromEntries(keys.map((k) => [k, v[k]])) : { ...d }
+}
+function gridLayout() {
+  document.body.classList.toggle('grid4', document.body.classList.contains('wide'))   // 두 칸이 되는 폭(패널 900px·워크시트 760px)부터 칸 옮기기
+  applySlots()
+}
+document.querySelectorAll('.ph').forEach((ph) => {
+  const from = ph.dataset.pane
+  ph.onpointerdown = (e) => {
+    if (!GRID() || e.button !== 0) return
+    const tabName = curTab(), set = PANESETS[tabName], slots = slotsOf(tabName)
+    e.preventDefault(); ph.setPointerCapture(e.pointerId)
+    const x0 = e.clientX, y0 = e.clientY
+    let ghost = null, target = null
+    const mark = (t) => {
+      if (t === target) return
+      document.querySelectorAll('.drop-target').forEach((x) => x.classList.remove('drop-target'))
+      target = t
+      if (t) $(set[t]).classList.add('drop-target')
+    }
+    ph.onpointermove = (m) => {
+      if (!ghost) {
+        if (Math.hypot(m.clientX - x0, m.clientY - y0) < 5) return
+        ghost = el('div', 'ghost', ph.textContent); document.body.appendChild(ghost); document.body.classList.add('moving')
+      }
+      ghost.style.left = m.clientX + 12 + 'px'; ghost.style.top = m.clientY + 10 + 'px'
+      const hit = document.elementFromPoint(m.clientX, m.clientY)?.closest('[data-pane-el]')
+      const k = hit?.dataset.paneEl
+      mark(k && k !== from && set[k] === hit.id ? k : null)
+    }
+    const end = () => {
+      ph.onpointermove = ph.onpointerup = ph.onpointercancel = null
+      ghost?.remove(); document.body.classList.remove('moving')
+      const t = target; mark(null)
+      if (!t) return
+      ;[slots[from], slots[t]] = [slots[t], slots[from]]
+      applySlots(); store('paneSlots:' + tabName, slots)
+      toast(`${ph.textContent} ↔ ${$(set[t]).querySelector('.ph').textContent} 자리를 바꿨어요`)
+    }
+    ph.onpointerup = end
+    ph.onpointercancel = () => { target = null; end() }
+  }
+  ph.ondblclick = () => { const t = curTab(); setSlots(t, null); applySlots(); store('paneSlots:' + t, slotsOf(t)); toast('처음 배치로 돌렸어요') }
+})
+
+// 가로 경계선: 각 탭 목록 높이, SQL 칸 높이(네 칸 배치에선 위 칸 높이 --r1). 값은 저장해 두고 다음에도 씀
 const SPLIT = { list: { v: '--listH', el: () => $('tables'), box: 'tab-tables' }, mb: { v: '--mbH', el: () => $('mbList'), box: 'tab-mapper' }, lg: { v: '--lgH', el: () => $('lgList'), box: 'tab-logs' }, ap: { v: '--apH', el: () => $('apList'), box: 'tab-api' }, sql: { v: '--sqlH', el: () => $('sql') } }
-function setSplit(k, px) { document.body.style.setProperty(SPLIT[k].v, px ? Math.round(px) + 'px' : '') }
+const splitOf = (k) => (k === 'sql' && GRID() ? { v: '--r1', key: 'split:r1', el: () => slotEl('s3') } : { v: SPLIT[k].v, key: 'split:' + k, el: SPLIT[k].el, box: SPLIT[k].box })
 document.querySelectorAll('.split').forEach((bar) => {
   const k = bar.dataset.split
   bar.onpointerdown = (e) => {
     e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag')
-    const y0 = e.clientY, h0 = SPLIT[k].el().getBoundingClientRect().height
-    const max = SPLIT[k].box ? $(SPLIT[k].box).getBoundingClientRect().bottom - SPLIT[k].el().getBoundingClientRect().top - 200 : window.innerHeight - 220
-    bar.onpointermove = (m) => setSplit(k, Math.max(80, Math.min(max, h0 + m.clientY - y0)))
+    const d = splitOf(k)
+    const y0 = e.clientY, h0 = d.el().getBoundingClientRect().height
+    const max = d.box ? $(d.box).getBoundingClientRect().bottom - d.el().getBoundingClientRect().top - 200 : window.innerHeight - 220
+        bar.onpointermove = (m) => document.body.style.setProperty(d.v, Math.round(Math.max(80, Math.min(max, h0 + m.clientY - y0))) + 'px')
     bar.onpointerup = () => {
       bar.onpointermove = bar.onpointerup = null; bar.classList.remove('drag')
-      store('split:' + k, Math.round(SPLIT[k].el().getBoundingClientRect().height))
+      store(d.key, Math.round(d.el().getBoundingClientRect().height))
     }
   }
-  bar.ondblclick = () => { setSplit(k, 0); store('split:' + k, 0) }
+  bar.ondblclick = () => { const d = splitOf(k); document.body.style.removeProperty(d.v); store(d.key, 0) }
+})
+// 세로 경계선: 네 칸 배치에선 s1 너비(--c1)·s2 너비(--c2), 그 밖엔 왼쪽 칸 너비(--leftW), API 탭 왼쪽(--apW)
+const VSPLIT = {
+  left: () => (GRID() ? { v: '--c2', el: () => slotEl('s2'), min: 200, limit: () => window.innerWidth - 20 - 18 - 300 - slotEl('s1').getBoundingClientRect().width }
+    : { v: '--leftW', el: () => $('tab-' + (S.cur || 'tables')), min: 240, limit: () => window.innerWidth - 20 - 9 - 360 }),
+  list: () => ({ v: '--c1', el: () => slotEl('s1'), min: 140, limit: () => window.innerWidth - 20 - 18 - 300 - slotEl('s2').getBoundingClientRect().width }),
+  api: () => ({ v: '--apW', el: () => document.querySelector('#tab-api > .apLeft'), min: 240, limit: () => $('tab-api').getBoundingClientRect().width - 9 - 320 }),
+}
+document.querySelectorAll('.vsplit').forEach((bar) => {
+  const k = bar.dataset.vsplit
+  bar.onpointerdown = (e) => {
+    e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag'); document.body.classList.add('dragging')
+    const d = VSPLIT[k](), x0 = e.clientX, w0 = d.el().getBoundingClientRect().width, limit = d.limit()
+    bar.onpointermove = (m) => document.body.style.setProperty(d.v, Math.round(Math.max(d.min, Math.min(limit, w0 + m.clientX - x0))) + 'px')
+    bar.onpointerup = () => {
+      bar.onpointermove = bar.onpointerup = null; bar.classList.remove('drag'); document.body.classList.remove('dragging')
+      store('vsplit:' + d.v, Math.round(d.el().getBoundingClientRect().width))
+    }
+  }
+  bar.ondblclick = () => { const d = VSPLIT[k](); document.body.style.removeProperty(d.v); store('vsplit:' + d.v, 0) }
 })
 
 ;(async () => {
@@ -584,7 +711,10 @@ document.querySelectorAll('.split').forEach((bar) => {
     $('sql').value = sheet.value.sql; $('sql').readOnly = sheet.readOnly
     sheet.onReplace((v) => { $('sql').value = v.sql })
   } else $('sql').value = await load('sql', 'SELECT 1')
-  for (const k of Object.keys(SPLIT)) { const px = await load('split:' + k, 0); if (px) setSplit(k, px) }
+  for (const k of Object.keys(SPLIT)) { const px = await load('split:' + k, 0); if (px) document.body.style.setProperty(SPLIT[k].v, px + 'px') }
+  { const px = await load('split:r1', 0); if (px) document.body.style.setProperty('--r1', px + 'px') }
+  for (const v of ['--leftW', '--c1', '--c2', '--apW']) { const px = await load('vsplit:' + v, 0); if (px) document.body.style.setProperty(v, px + 'px') }
+  for (const t of Object.keys(PANESETS)) setSlots(t, await load('paneSlots:' + t, t === 'tables' ? await load('paneSlots', null) : null))
   history = await load('history', []); renderHist()
   layout(); window.addEventListener('resize', () => { clearTimeout(S.lyT); S.lyT = setTimeout(layout, 120) })
   tab(SHEET ? 'query' : await load('tab', 'tables'))
