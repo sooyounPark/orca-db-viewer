@@ -116,10 +116,10 @@
   </section>
 
   <section id="tab-query" hidden>
-    <textarea id="sql" rows="14" spellcheck="false" placeholder="여러 문장을 써 두고 커서가 있는 문장만 실행 — ⌘/Ctrl+Enter · Ctrl+Space 자동완성"></textarea>
+    <textarea id="sql" rows="14" spellcheck="false" placeholder="여러 문장을 써 두고 커서가 있는 문장만 실행 — ⌘/Ctrl+Enter · ⇧⌘/Ctrl+Shift+Enter 를 누를 때마다 범위가 문장→단락→절→전체로 넓어지고 ⌘Enter 로 그 범위를 차례로 실행 · Ctrl+Space 자동완성"></textarea>
     <div class="split" data-split="sql" title="끌어서 SQL 칸 높이 조절 · 두 번 눌러 기본값"></div>
     <div class="row between">
-      <button id="run" class="primary" title="선택한 부분, 없으면 커서가 있는 문장(; 기준)을 실행">실행 ▶</button>
+      <span class="row"><button id="run" class="primary" title="선택한 부분(문장이 여럿이면 차례로), 없으면 커서가 있는 문장(; 기준)을 실행 — ⌘/Ctrl+Enter">실행 ▶</button><button id="runBlock" title="누를 때마다 실행 범위를 문장 → 단락(빈 줄) → 절(-- [1] 같은 제목 줄) → 전체로 넓혀 선택. 실행은 ⌘Enter 또는 실행 ▶ — ⇧⌘/Ctrl+Shift+Enter">범위 넓히기</button></span>
       <span id="qStatus" class="muted small"></span>
     </div>
     <div id="acStatus" class="muted small"></div>

@@ -162,6 +162,12 @@
     let end = b.indexOf(';', pos); if (end < 0) end = sql.length
     // 커서가 문장 끝 ; 바로 뒤(빈 줄)면 앞 문장
     if (!sql.slice(start, end).trim() && start > 0) { end = start - 1; start = b.lastIndexOf(';', end - 1) + 1 }
+    // 커서가 ; 와 같은 줄 끝(뒤에 주석만)이거나 그 아래 빈 줄이면 아래 문장이 아니라 위 문장
+    else if (start > 0 && !b.slice(start, pos).trim()) {
+      const ls = sql.lastIndexOf('\n', pos - 1) + 1, le = sql.indexOf('\n', pos)
+      const sameLine = !b.slice(start, pos).includes('\n'), blankLine = !sql.slice(ls, le < 0 ? sql.length : le).trim()
+      if (sameLine || blankLine) { end = start - 1; start = b.lastIndexOf(';', end - 1) + 1 }
+    }
     while (start < end && /\s/.test(sql[start])) start++
     while (end > start && /\s/.test(sql[end - 1])) end--
     return { start, end, text: sql.slice(start, end) }

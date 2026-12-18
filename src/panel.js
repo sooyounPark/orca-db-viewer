@@ -319,8 +319,11 @@ async function run(confirmWrite) {
   if (confirmWrite) sql = S.pendingSql
   else {
     const ta = $('sql')
-    if (ta.selectionEnd > ta.selectionStart) sql = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim()
-    else {
+    if (ta.selectionEnd > ta.selectionStart) {
+      sql = ta.value.slice(ta.selectionStart, ta.selectionEnd).trim()
+      const many = splitStatements(sql)
+      if (many.length > 1) return runMany(many, sql)   // 드래그한 범위에 문장이 여럿이면 차례로
+    } else {
       const st = window.SqlComplete.statementAt(ta.value, ta.selectionStart)
       sql = st.text
       if (sql && sql !== ta.value.trim()) { ta.setSelectionRange(st.start, st.end); setTimeout(() => ta.setSelectionRange(ta.selectionEnd, ta.selectionEnd), 600) }   // 어느 문장인지 잠깐 표시
@@ -341,7 +344,7 @@ async function run(confirmWrite) {
       remember(sql)
       if (confirmWrite && /^\s*(CREATE|ALTER|DROP|RENAME|TRUNCATE|COMMENT)\b/i.test(sql)) refreshAll()   // 구조가 바뀌면 목록·자동완성도 새로
     } else if (r.needConfirm) {
-      S.pendingSql = sql
+      S.pendingSql = sql; S.pendingMany = null
       $('cTitle').textContent = `개발 DB 에 ${r.verb} 을(를) 실행할까요?`
       $('cWhere').textContent = `${p.user}@${p.host}/${p.db} 에 바로 반영됩니다(트랜잭션 후 커밋).`
       show('confirm', true); $('qStatus').textContent = '확인 대기'
@@ -351,6 +354,125 @@ async function run(confirmWrite) {
   } catch (e) {
     $('qErr').textContent = String(e && e.message || e); show('qErr', true); $('qStatus').textContent = ''
   } finally { S.busy = false; $('run').disabled = false }
+}
+
+// ── 여러 문장 실행: ⇧⌘Enter 로 범위(문장→단락→절→전체)를 넓혀 고르고 ⌘Enter, 또는 드래그 후 ⌘Enter ──
+/** ; 로 문장을 나눈다. 문자열·주석 속 ; 는 무시, 주석뿐인 조각은 뺀다. 프로시저·BEGIN 블록이 있으면 나누지 않는다 */
+function splitStatements(text) {
+  if (/^\s*(BEGIN|DECLARE)\b|\bCREATE\s+(OR\s+REPLACE\s+)?(PROCEDURE|FUNCTION|TRIGGER|PACKAGE)\b/im.test(window.SqlComplete.blank(text))) return [text.trim()].filter(Boolean)
+  const b = window.SqlComplete.blank(text), out = []
+  let from = 0
+  for (let i = 0; i <= b.length; i++) {
+    if (i === b.length || b[i] === ';') {
+      if (b.slice(from, i).trim()) out.push(text.slice(from, i).trim())
+      from = i + 1
+    }
+  }
+  return out
+}
+/** 커서가 있는 단락(빈 줄로 나뉜 덩어리) 범위 */
+function paragraphAt(text, pos) {
+  const gap = /\n[ \t]*\n/g
+  let start = 0, end = text.length, m
+  while ((m = gap.exec(text))) {
+    if (m.index + m[0].length <= pos) start = m.index + m[0].length
+    else if (text.slice(0, m.index).trim()) { end = m.index; break }   // 커서가 단락 사이 빈 줄이면 위 단락
+    else start = m.index + m[0].length                                  // 맨 위 빈 줄이면 첫 단락
+  }
+  while (start < end && /\s/.test(text[start])) start++
+  while (end > start && /\s/.test(text[end - 1])) end--
+  return { start, end, text: text.slice(start, end) }
+}
+/** 절 제목 줄: -- [1] …, -- === …, -- # …, -- ■ …, -- 1. … */
+const HEADING = /^[ \t]*--[ \t]*(\[[^\]\n]+\]|={3,}|#+|■|▶|\d+[.)][ \t])/
+/** 커서가 있는 절(제목 줄부터 다음 제목 줄 앞까지). 제목 줄이 없으면 null */
+function sectionAt(text, pos) {
+  const heads = []; let at = 0
+  for (const line of text.split('\n')) { if (HEADING.test(line)) heads.push(at); at += line.length + 1 }
+  if (!heads.length) return null
+  let start = 0, end = text.length
+  for (const h of heads) { if (h <= pos) start = h; else { end = h; break } }
+  while (start < end && /\s/.test(text[start])) start++
+  while (end > start && /\s/.test(text[end - 1])) end--
+  return { start, end }
+}
+function trimRange(v, r) { let { start, end } = r; while (start < end && /\s/.test(v[start])) start++; while (end > start && /\s/.test(v[end - 1])) end--; return { start, end } }
+/** ⇧⌘Enter: 누를 때마다 문장 → 단락 → 절 → 전체로 범위를 넓혀 선택만 한다. 실행은 ⌘Enter(선택 범위를 차례로) */
+function expandRange() {
+  const ta = $('sql'), v = ta.value
+  const x = S.expand
+  const same = x && x.value === v && ta.selectionStart === x.ranges[x.i].start && ta.selectionEnd === x.ranges[x.i].end
+  if (same) x.i = (x.i + 1) % x.ranges.length
+  else {
+    const pos = ta.selectionStart
+    const para = paragraphAt(v, pos)
+    const st = window.SqlComplete.statementAt(v, pos)
+    let stmt = { start: Math.max(st.start, para.start), end: Math.min(st.end, para.end) }   // 문장은 단락 안으로 자른다
+    stmt = trimRange(v, stmt)
+    const whole = trimRange(v, { start: 0, end: v.length })
+    const cand = [['문장', stmt], ['단락', para], ['절', sectionAt(v, pos)], ['전체', whole]]
+    const ranges = []
+    for (const [name, raw] of cand) {
+      if (!raw) continue
+      const last = ranges[ranges.length - 1]
+      const r = last ? { start: Math.min(raw.start, last.start), end: Math.max(raw.end, last.end) } : raw   // 늘 바깥으로만 넓힌다
+      if (r.end <= r.start || !splitStatements(v.slice(r.start, r.end)).length) continue
+      if (last && last.start === r.start && last.end === r.end) { last.name += '·' + name; continue }
+      ranges.push({ name, start: r.start, end: r.end })
+    }
+    if (!ranges.length) { toast('실행할 문장이 없음'); return }
+    S.expand = { value: v, ranges, i: 0 }
+  }
+  const r = S.expand.ranges[S.expand.i]
+  ta.focus(); ta.setSelectionRange(r.start, r.end)
+  const n = splitStatements(v.slice(r.start, r.end)).length
+  const next = S.expand.ranges.length > 1 ? ` · ⇧⌘Enter 다시 = ${S.expand.ranges[(S.expand.i + 1) % S.expand.ranges.length].name}` : ''
+  $('qStatus').textContent = `범위: ${r.name} (${n}문장) — ⌘Enter 실행${next}`
+}
+/** 문장들을 위에서부터 차례로. 쓰기가 있으면 개발 DB 는 단락당 한 번 확인, 운영은 하나도 실행하지 않고 막는다. 오류가 나면 멈춘다 */
+async function runMany(stmts, whole, confirmed) {
+  const p = prof()
+  if (!p || !stmts.length || S.busy) return
+  show('qErr', false); show('qNote', false); show('confirm', false)
+  if (!confirmed) {
+    const writes = stmts.map((s) => Dl.verb(s, dia().d)).filter((v) => !v.read)
+    if (writes.length) {
+      const cnt = new Map(); for (const v of writes) cnt.set(v.verb, (cnt.get(v.verb) || 0) + 1)
+      const kinds = [...cnt].map(([k, n]) => `${k} ${n}`).join(', ')
+      if (p.kind === 'prod') { $('qErr').textContent = `운영 DB 에서는 조회만 할 수 있습니다. 이 범위에 쓰기 ${writes.length}건(${kinds})이 있어 하나도 실행하지 않았습니다.`; show('qErr', true); return }
+      S.pendingMany = { stmts, whole }
+      $('cTitle').textContent = `개발 DB 에 ${stmts.length}문장 중 쓰기 ${writes.length}건(${kinds}) 을 실행할까요?`
+      $('cWhere').textContent = `${p.user}@${p.host}/${p.db} 에 위에서부터 차례로 바로 반영됩니다(문장마다 트랜잭션 후 커밋). 오류가 나면 거기서 멈춥니다.`
+      show('confirm', true); $('qStatus').textContent = '확인 대기'
+      return
+    }
+  }
+  S.busy = true; $('run').disabled = true; $('runBlock').disabled = true
+  const lines = []
+  let lastRead = null, structural = false, failed = false
+  try {
+    for (let i = 0; i < stmts.length; i++) {
+      const s = stmts[i].replace(/;\s*$/, '')
+      const head = s.replace(/\s+/g, ' ').slice(0, 60)
+      $('qStatus').textContent = `실행 중… ${i + 1}/${stmts.length}`
+      let r
+      try { r = await req('db.query', { id: p.id, sql: s, confirmWrite: !!confirmed }, 60000) } catch (e) { r = { ok: false, error: String(e && e.message || e) } }
+      if (!r.ok) {
+        lines.push(`${i + 1}. ✕ ${head}`)
+        $('qErr').textContent = `${i + 1}번째 문장에서 멈춤 (뒤 ${stmts.length - i - 1}문장은 실행 안 함)\n${r.needConfirm ? '쓰기 확인이 필요합니다.' : r.error}`
+        show('qErr', true); failed = true; break
+      }
+      const res = r.result
+      if (res.note) lines.push(`${i + 1}. ${res.note} · ${res.ms}ms`)
+      else { lines.push(`${i + 1}. ${res.rows.length.toLocaleString()}행${res.truncated ? '(잘림)' : ''} · ${res.ms}ms · ${head}`); lastRead = res }
+      if (/^\s*(CREATE|ALTER|DROP|RENAME|TRUNCATE|COMMENT)\b/i.test(s)) structural = true
+    }
+  } finally { S.busy = false; $('run').disabled = false; $('runBlock').disabled = false }
+  $('qNote').textContent = lines.join('\n'); $('qNote').style.whiteSpace = 'pre-wrap'; show('qNote', true)
+  $('qStatus').textContent = `${failed ? '멈춤' : '완료'} · ${lines.length - (failed ? 1 : 0)}/${stmts.length}문장`
+  S.result = lastRead; S.sort = null; $('resFilter').value = ''; renderResult()   // 마지막 SELECT 결과를 표로
+  if (!failed) remember(whole.trim())
+  if (structural) refreshAll()
 }
 
 let history = []
@@ -393,9 +515,10 @@ $('pw').onkeydown = (e) => { if (e.key === 'Enter') savePw() }
 $('filter').oninput = renderTables
 $('peek').onclick = peek
 $('run').onclick = () => run(false)
-$('cYes').onclick = () => run(true)
-$('cNo').onclick = () => { show('confirm', false); $('qStatus').textContent = '취소함' }
-$('sql').onkeydown = (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); run(false) } }
+$('runBlock').onclick = expandRange
+$('cYes').onclick = () => { const m = S.pendingMany; S.pendingMany = null; if (m) runMany(m.stmts, m.whole, true); else run(true) }
+$('cNo').onclick = () => { S.pendingMany = null; show('confirm', false); $('qStatus').textContent = '취소함' }
+$('sql').onkeydown = (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); if (e.shiftKey) expandRange(); else run(false) } }
 let lintT = 0
 $('sql').oninput = () => { saveSql(); clearTimeout(lintT); lintT = setTimeout(lint, 250) }
 $('sql').addEventListener('click', () => { clearTimeout(lintT); lintT = setTimeout(lint, 150) })
