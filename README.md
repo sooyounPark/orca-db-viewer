@@ -1,64 +1,91 @@
-# DB 보기 (Orca 플러그인)
+# DB Viewer for Orca (DB 보기)
 
-Orca 오른쪽 사이드바에서 DB 를 보는 패널. 프로젝트 설정 파일에서 접속 정보를 자동으로 찾는다.
+![DB Viewer for Orca](src/assets/cover.png)
 
-- 지원 DB: MariaDB · MySQL · PostgreSQL · Oracle(12c 이상) · SQL Server · CUBRID
-- 접속 정보: 프로젝트 폴더 아래 `application*.properties` / `*.yml` (또는 `spring-*-application.properties`,
-  `globals*.properties` 등)의 `….url = jdbc:…` 와 같은 앞부분의 `username` / `password`
-- 안전: 운영 DB 는 조회만(쓰기는 접속 전에 차단), 개발 DB 쓰기는 한 번 더 확인 후 트랜잭션으로.
-  "개발 DB 주소" 목록(⚙ 설정)에 없는 주소는 모두 운영으로 보고 조회만 허용. 운영 설정 파일(prod·real·live 등)도 조회만.
-- SQL: 커서가 있는 문장만 실행, 자동완성(테이블·별칭.컬럼·키워드), DB 종류·버전에 맞지 않는 문법 경고
-  (예: Oracle 11g 의 LIMIT, MySQL 5.7 의 WITH, SQL Server 2016 의 STRING_AGG)
-- 결과: 정렬, 찾기, 엑셀용 복사, CSV 저장
-- 새로고침: 테이블 탭의 ⟳ 는 테이블·컬럼·자동완성을 DB 에서 다시 읽는다(목록 아래에 몇 시 기준인지 표시).
-  CREATE·ALTER·DROP 등을 실행하면 자동으로 다시 읽는다. 맨 위 ↻ 는 설정 파일(접속 목록)을 다시 읽는다.
-- 외래키: 테이블을 고르면 컬럼 표에 「참조(FK)」, 아래에 「가리키는 테이블」·「이 테이블을 가리키는 곳」. 누르면 그 테이블로, ⧉ 는 JOIN 문을 SQL 칸에 추가 (CUBRID 는 미지원).
-- 넓은 화면·여러 창: 맨 위 ⧉ 「새 SQL 창」은 ~/DB워크시트/쿼리 N.dbsql 을 만들어 Orca 편집기 탭으로 연다(왼쪽 테이블, 오른쪽 SQL·결과).
-  탭마다 접속과 SQL 이 따로 있고 파일로 저장된다(⌘S). .dbsql 파일은 어디 있든 이 편집기로 열린다. 패널의 경계선은 끌어서 크기 조절.
-- 매퍼(MyBatis): 「매퍼」 탭에서 프로젝트의 매퍼 XML 문장을 검색해 고르면 파라미터 칸이 뜨고, 값을 넣는 즉시 실행할 SQL 이 조립된다
-  (`<if>`·`<choose>`·`<where>`·`<set>`·`<trim>`·`<foreach>`·`<include>`(+property)·`<bind>`·`_databaseId`). 빈칸 = null, `''` = 빈 글자,
-  목록은 `A,B` 또는 JSON(`[{"id":1}]`). 실행 ▶ 은 SQL 칸에 붙여 실행(운영은 조회만 그대로). 넣은 값은 문장마다 기억.
-  한 글자 비교(`x == 'Y'`)처럼 실제 MyBatis 에서 오류 나는 조건식, 모르는 메서드, 비어 있는 `${}` 는 경고. 「원본 열기」는 XML 의 그 줄을 Orca 편집기로.
-- DBeaver 로 열기: 개발 접속 옆 「DBeaver」 버튼, 또는 Orca 안에서 못 붙을 때 나오는 버튼으로 같은 접속을 DBeaver 에서 연다
-  (임시 접속, 저장 안 함, SQL 편집기까지 열림). 운영 접속은 쓰기를 막을 수 없어 열지 않는다. DBeaver 가 /Applications 에 있어야 함.
+**Spring 프로젝트 설정 파일만으로 DB · MyBatis 매퍼 · 로그 · API 를 Orca 한 패널에서.**
+A database panel for [Orca](https://orca.dev) that reads the DB connections from your Spring project's settings — no setup, no copy-pasting JDBC URLs.
 
-## 설치
+```sh
+orca plugin install sooyounpark.db-viewer
+```
 
-빌드는 필요 없다. `dist/worker.mjs` 에 DB 드라이버가 모두 들어 있다.
+| | |
+|---|---|
+| **DB** | MySQL · MariaDB · PostgreSQL · Oracle 12c+ · SQL Server · CUBRID — 접속 정보는 `application*.properties` / `*.yml` 에서 자동으로 |
+| **안전 Safety** | 운영 DB 는 조회만(쓰기는 접속 전에 차단), 개발 DB 쓰기는 한 번 더 확인 후 트랜잭션으로. Production is read-only. |
+| **매퍼 MyBatis** | 매퍼 XML 문장을 골라 값만 넣으면 실행할 SQL 이 바로 조립된다 (`if`·`choose`·`where`·`foreach`·`include`·`bind`…) |
+| **로그 Logs** | Tomcat·Spring Boot 로그의 에러 모음, 스택트레이스 → 소스 줄, 로그 속 SQL → SQL 칸, MyBatis 오류 → 매퍼 |
+| **API** | 컨트롤러(`@GetMapping`·`@PostMapping`…)를 읽어 목록을 만들고, 값·본문 넣어 localhost 로 보낸다 |
 
-1. Orca 터미널에서
+## 화면 Screenshots
 
-   ```sh
-   orca plugin install sooyounpark.db-viewer          # Orca 커뮤니티 목록에서
-   orca plugin install sooyounPark/orca-db-viewer   # 또는 저장소에서 바로
-   orca plugin install ~/orca-plugins/db-viewer      # 또는 받아 둔 폴더에서
-   ```
+**테이블 · SQL** — 컬럼·외래키·자동완성·DB 버전별 문법 경고, 결과 정렬·찾기·엑셀 복사·CSV
+![tables](src/assets/shot-1-tables.png)
 
-   승인이 필요하다는 답과 함께 `--approve <지문>` 이 붙은 명령이 나온다. 권한
-   (저장소·비밀 저장소)을 확인하고 그 명령을 그대로 다시 실행한다.
-   고쳐 가며 쓸 거면 `install` 대신 `orca plugin dev load ~/orca-plugins/db-viewer` (같은 방식으로 승인).
-2. 오른쪽 사이드바의 데이터베이스 아이콘 → **DB 보기**
-3. ⚙ 설정에서 그 컴퓨터에 맞게 바꾼다
-   - 프로젝트 폴더: 기본값 `~/IdeaProjects` (Windows 예: `C:\Users\me\IdeaProjects`)
-   - 쓰기를 허용할 개발 DB 주소: 기본값 `localhost`, `127.0.0.1` (회사 개발 DB 주소는 여기에 추가)
-4. 비밀번호가 `ENC(…)` 로 암호화돼 있거나 없는 접속은 패널에서 한 번 입력하면 그 컴퓨터의 Orca 비밀 저장소에 암호화해 보관한다
-   (비밀번호는 다른 컴퓨터로 옮겨지지 않는다).
+**MyBatis 매퍼** — 문장을 검색해 고르고 파라미터를 넣으면 SQL 이 조립되어 바로 실행
+![mapper](src/assets/shot-2-mapper.png)
 
-## 알려진 제한
+**로그** — 같은 예외·같은 코드 줄끼리 묶은 에러 모음, 「매퍼: 문장」·「SQL 칸에 넣기」, 따라가기
+![logs](src/assets/shot-3-logs.png)
 
-- Oracle 11g 이하는 연결 불가: Oracle 클라이언트(네이티브 라이브러리)가 필요한데 Orca 앱 보안 정책이 불러오기를 막는다. → 「DBeaver 로 열기」 사용.
-- SQL Server·CUBRID 에는 "읽기 전용 트랜잭션"이 없어, 조회도 트랜잭션 안에서 실행한 뒤 항상 되돌린다(ROLLBACK).
-- 한 번에 최대 1,000행. 결과가 아주 크면 더 일찍 잘린다(Orca 응답 크기 한도 1MiB).
+**API** — 경로 변수·쿼리·본문 JSON 틀(DTO 필드에서 자동), 로그인 세션 쿠키 유지, curl 복사
+![api](src/assets/shot-4-api.png)
 
-## 고치고 다시 빌드
+## 기능 자세히 Features
 
-워커(`src/worker.ts`, `drivers.ts`, `profiles.ts`)를 고치면 번들을 다시 만든다. 패널(`panel.*`, `complete.js`, `dialect.js`)은 빌드 없이 바로 반영된다.
+- **접속 찾기**: 프로젝트 폴더 아래 `application*.properties` / `*.yml` (또는 `spring-*-application.properties`, `globals*.properties` 등)의
+  `….url = jdbc:…` 와 같은 앞부분의 `username` / `password`. 비밀번호가 `ENC(…)` 거나 없으면 패널에서 한 번 넣으면 Orca 비밀 저장소에 암호화해 보관.
+- **운영 판별**: "개발 DB 주소" 목록(⚙ 설정)에 없는 주소는 모두 운영으로 보고 조회만. 운영 설정 파일(prod·real·live 등)도 조회만.
+- **SQL**: 커서가 있는 문장만 실행, 자동완성(테이블·별칭.컬럼·키워드), DB 종류·버전에 맞지 않는 문법 경고
+  (예: Oracle 11g 의 LIMIT, MySQL 5.7 의 WITH, SQL Server 2016 의 STRING_AGG). 한 번에 최대 1,000행.
+- **외래키**: 「가리키는 테이블」·「이 테이블을 가리키는 곳」, 누르면 그 테이블로, ⧉ 는 JOIN 문 추가 (CUBRID 미지원).
+- **워크시트**: 맨 위 ⧉ 「새 SQL 창」은 `.dbsql` 파일을 Orca 편집기 탭으로 연다(넓으면 왼쪽 목록, 오른쪽 SQL·결과). 탭마다 접속·SQL 이 따로 저장된다.
+- **매퍼**: 빈칸 = null, `''` = 빈 글자, 목록은 `A,B` 또는 JSON. 넣은 값은 문장마다 기억. 실제 MyBatis 에서 오류 날 조건식(`x == 'Y'` 한 글자 비교),
+  모르는 메서드, 비어 있는 `${}` 는 경고. 「원본 열기」는 XML 의 그 줄을 Orca 편집기로.
+- **로그**: IDE(IntelliJ)로 띄운 Tomcat 의 logs, 프로젝트의 `logs/`, 집·바탕화면의 `apache-tomcat*/logs` 를 자동으로 찾고,
+  「열기…」로 아무 로그 파일·폴더나 연다(경로·고르기 창·끌어 놓기). `.gz` 가능, 큰 파일은 끝 16MB. 「따라가기」는 2초마다 늘어난 부분만 읽는다.
+  열쇠·비밀 파일(`~/.ssh`, `.env`, `*.pem` 등)은 열지 않는다.
+- **API**: 서버 주소는 IDE Tomcat·`server.port` 로 추정하고 프로젝트마다 기억. 로그인 API 를 한 번 보내면 받은 쿠키를 이후 요청에 붙인다.
+  파일 파라미터는 multipart 로(50MB 까지). 5xx 면 「로그 보기」로 그 프로젝트의 최근 에러. **보낼 수 있는 곳은 localhost 와 ⚙ 설정의 개발 주소뿐.**
+- **DBeaver 로 열기**: 같은 개발 접속을 DBeaver 에서 연다(임시 접속, 저장 안 함). 운영 접속은 열지 않는다.
+
+## 설치 Install
+
+```sh
+orca plugin install sooyounpark.db-viewer          # Orca 커뮤니티 목록에서 (from the community catalog)
+orca plugin install sooyounPark/orca-db-viewer    # 또는 저장소에서 바로 (or straight from GitHub)
+```
+
+승인이 필요하다는 답과 함께 `--approve <지문>` 이 붙은 명령이 나온다. 권한(저장소·비밀 저장소)을 확인하고 그 명령을 그대로 다시 실행한다.
+Orca 앱의 플러그인 목록에서 **DB Viewer** 를 검색해 설치해도 된다.
+
+1. 오른쪽 사이드바의 데이터베이스 아이콘 → **DB 보기**
+2. ⚙ 설정에서 그 컴퓨터에 맞게:
+   - 프로젝트 폴더 — 기본값 `~/IdeaProjects` (Windows 예: `C:\Users\me\IdeaProjects`)
+   - 쓰기를 허용할 개발 DB 주소 — 기본값 `localhost`, `127.0.0.1` (팀 개발 DB 주소는 여기에 추가)
+   - 로그 폴더·파일 더하기 (선택)
+
+## 알려진 제한 Limitations
+
+- Oracle 11g 이하는 연결 불가(Oracle 네이티브 클라이언트가 필요한데 Orca 보안 정책이 막는다) → 「DBeaver 로 열기」.
+- SQL Server·CUBRID 는 "읽기 전용 트랜잭션"이 없어, 조회도 트랜잭션 안에서 실행한 뒤 항상 되돌린다(ROLLBACK).
+- 결과가 아주 크면 1,000행보다 일찍 잘린다(Orca 응답 크기 한도 1MiB).
+- IDE 콘솔에만 찍히는 로그는 파일이 없어 볼 수 없다 — IntelliJ 실행 설정 → Logs → 「Save console output to file」 로 파일을 만들면 열 수 있다.
+
+## 고치고 다시 빌드 Build
+
+빌드 없이 쓸 수 있다(`dist/worker.mjs` 에 DB 드라이버가 모두 들어 있다). 워커(`src/*.ts`)를 고쳤을 때만:
 
 ```sh
 npm install        # 처음 한 번 (esbuild·DB 드라이버)
-npm run build      # → dist/worker.mjs
-orca plugin dev reload .
+npm run build      # → dist/worker.mjs, src/sheet.html
+orca plugin dev load .
 ```
 
-파일 구성: `src/worker.ts` 요청 처리 · `src/mybatis.ts` 매퍼 읽기·SQL 조립 · `src/mapper.js` 매퍼 탭 · `src/drivers.ts` DB 종류별 연결 · `src/profiles.ts` 설정 파일 읽기 ·
-`src/dialect.js` DB 종류·버전별 문법(패널·워커 공용) · `src/complete.js` 자동완성 · `src/panel.*` 화면
+파일 구성: `src/worker.ts` 요청 처리 · `src/drivers.ts` DB 종류별 연결 · `src/profiles.ts` 설정 파일 읽기 ·
+`src/mybatis.ts` / `src/mapper.js` 매퍼 · `src/logs.ts` / `src/logs.js` 로그 · `src/api.ts` / `src/api.js` API ·
+`src/dialect.js` DB 종류·버전별 문법 · `src/complete.js` 자동완성 · `src/panel.*` 화면 (`src/sheet.html` 은 `panel.html` 에서 만들어진다)
+
+## License
+
+MIT
