@@ -1,12 +1,16 @@
 {
   "manifestVersion": 2,
   "id": "db-viewer",
-  "publisher": "sooyounpark",
-  "name": "DB 보기",
-  "version": "0.3.0",
-  "description": "프로젝트 설정(application*.properties·yml)의 DB 접속으로 테이블·컬럼을 보고 SQL 을 실행합니다. MariaDB·MySQL·PostgreSQL·Oracle(12c+)·SQL Server·CUBRID. 운영 DB 는 조회만, 개발 DB 쓰기는 확인 후. DB 버전별 문법 확인·자동완성.",
+  "name": "DB Viewer (DB 보기)",
+  "version": "0.4.0",
+  "description": "Browse tables and run SQL straight from your Spring project's DB settings — MySQL, MariaDB, PostgreSQL, Oracle, SQL Server, CUBRID. Run MyBatis mapper queries with parameters, read Tomcat/Spring logs (error groups, stack trace → source), and call controller REST APIs. 프로젝트 설정의 DB 로 테이블·SQL, MyBatis 매퍼 실행, 로그 보기, API 호출. 운영 DB 는 조회만.",
   "license": "MIT",
   "repository": "https://github.com/sooyounPark/orca-db-viewer",
+  "homepage": "https://github.com/sooyounPark/orca-db-viewer",
+  "author": {
+    "name": "sooyounPark",
+    "url": "https://github.com/sooyounPark"
+  },
   "engines": {
     "orca": ">=1.4.248"
   },
@@ -29,7 +33,7 @@
         "extensions": [
           ".dbsql"
         ],
-        "entry": "src/panel.html",
+        "entry": "src/sheet.html",
         "frame": "isolated"
       }
     ]
@@ -40,6 +44,37 @@
     },
     {
       "kind": "secrets:own"
+    }
+  ],
+  "icon": "src/assets/icon.png",
+  "cover": {
+    "path": "src/assets/cover.png",
+    "alt": "DB Viewer for Orca — 매퍼 쿼리 실행과 API 호출 화면"
+  },
+  "screenshots": [
+    {
+      "path": "src/assets/shot-1-tables.png",
+      "alt": "테이블·컬럼·외래키와 SQL 실행 결과",
+      "caption": "Tables, columns, foreign keys and SQL results",
+      "theme": "dark"
+    },
+    {
+      "path": "src/assets/shot-2-mapper.png",
+      "alt": "MyBatis 매퍼 문장에 값을 넣어 SQL 조립·실행",
+      "caption": "Run MyBatis mapper statements with parameters",
+      "theme": "dark"
+    },
+    {
+      "path": "src/assets/shot-3-logs.png",
+      "alt": "로그 에러 모음, 스택트레이스와 로그 SQL",
+      "caption": "Spring/Tomcat log error groups → mapper, SQL, source",
+      "theme": "dark"
+    },
+    {
+      "path": "src/assets/shot-4-api.png",
+      "alt": "컨트롤러 API 를 골라 본문 넣고 보내기",
+      "caption": "Call controller REST APIs on localhost",
+      "theme": "dark"
     }
   ]
 }

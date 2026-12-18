@@ -21,7 +21,7 @@ export interface Profile {
 }
 
 /** 다른 컴퓨터에서도 맞출 수 있는 설정 (플러그인 저장소에 보관) */
-export interface Settings { roots: string[]; devHosts: string[] }
+export interface Settings { roots: string[]; devHosts: string[]; logPaths?: string[] }
 
 export interface TableInfo { name: string; type: string; rows: number | null; comment: string }
 export interface ColumnInfo { name: string; type: string; nullable: boolean; key: string; def: string | null; extra: string; comment: string }
@@ -53,5 +53,26 @@ declare module 'orca' {
     'db.newSheet': { input: { conn: string }; output: { ok: true; name: string; file: string } | { ok: false; error: string } }
     'db.settings': { input: { set?: Settings }; output: Settings & { defaults: Settings } }
     'db.setPassword': { input: { id: string; password: string }; output: { ok: boolean } }
+    /** MyBatis 매퍼: 문장 목록(최대 300개), 문장·파라미터, 값 넣어 SQL 조립, 원본 열기 */
+    'mb.list': { input: { project?: string; q?: string; fresh?: boolean }; output: { total: number; all: number; projects: string[]; items: { key: string; ns: string; id: string; kind: string; project: string; file: string; line: number }[] } }
+    'mb.get': { input: { key: string }; output: { ok: true; stmt: { key: string; ns: string; id: string; kind: string; project: string; file: string; line: number }; params: { name: string; kind: '#' | '$' | 'list' | 'test'; fields?: string[]; jdbcType?: string }[]; raw: string } | { ok: false; error: string } }
+    'mb.build': { input: { key: string; values: Record<string, string>; dialect: string }; output: { ok: true; sql: string; warnings: string[]; missing: string[] } | { ok: false; error: string } }
+    'mb.open': { input: { key: string }; output: { ok: boolean; error?: string } }
+    'mb.find': { input: { name: string }; output: { key: string | null } }
+    /** 로그 보기: 파일 목록, 항목(거른 최신 N개)·에러 모음, 항목 자세히(스택→소스, SQL, 매퍼), 소스 열기 */
+    'log.files': { input: { fresh?: boolean }; output: { files: { path: string; name: string; project: string; group: string; size: number; mtime: number; access: boolean; custom?: string }[] } }
+    'log.view': { input: { path: string; levels?: string[]; q?: string; limit?: number; groups?: boolean }; output: { ok: true; [k: string]: unknown } | { ok: false; error: string } }
+    'log.entry': { input: { path: string; i: number; project?: string }; output: { ok: true; [k: string]: unknown } | { ok: false; error: string } }
+    'log.add': { input: { path: string }; output: { ok: boolean; path?: string; note?: string; error?: string } }
+    'log.pick': { input: { folder?: boolean }; output: { ok: boolean; path?: string; note?: string; error?: string; cancel?: boolean } }
+    'log.remove': { input: { path: string }; output: { ok: boolean } }
+    /** API 호출: 컨트롤러 엔드포인트 목록·자세히, 원본 열기, 보내기(로컬·개발만), 세션 쿠키 */
+    'api.list': { input: { project?: string; q?: string; fresh?: boolean }; output: { total: number; all: number; projects: string[]; items: { key: string; method: string; path: string; project: string; cls: string; fn: string; line: number }[] } }
+    'api.get': { input: { key: string }; output: { ok: true; ep: unknown; bases: string[] } | { ok: false; error: string } }
+    'api.open': { input: { key: string }; output: { ok: boolean; error?: string } }
+    'api.pickFile': { input: Record<string, never>; output: { ok: boolean; path?: string; error?: string; cancel?: boolean } }
+    'api.send': { input: { url: string; method: string; headers?: Record<string, string>; body?: string; form?: Record<string, string>; files?: Record<string, string> }; output: { ok: true; status: number; statusText: string; ms: number; headers: Record<string, string>; body: string; json: boolean; size: number; cut: boolean; location?: string; cookies: number } | { ok: false; error: string } }
+    'api.cookies': { input: { origin: string; clear?: boolean }; output: { count: number } }
+    'log.open': { input: { path: string; line: number }; output: { ok: boolean; error?: string } }
   }
 }

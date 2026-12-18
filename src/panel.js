@@ -8,8 +8,17 @@ const prof = () => S.profiles.find((p) => p.id === $('conn').value)
 const show = (id, on) => { $(id).hidden = !on }
 const Dl = window.SqlDialect
 // 같은 화면을 두 곳에서 씀: 오른쪽 패널, 그리고 .dbsql 파일을 여는 편집기 탭(워크시트, 여러 개 띄울 수 있음)
-const SHEET = !!(window.orca && orca.document)
+// 워크시트(편집기 탭)는 sheet.html 로 열린다 — 패널에도 orca.document 가 있는 Orca 판이 있어 그것만으론 못 가른다
+const SHEET = !!(window.DBV_SHEET && window.orca && orca.document)
 if (SHEET) document.body.classList.add('sheet')
+// 넓을 때만 두 칸(왼쪽 목록, 오른쪽 SQL·결과). 좁으면 한 칸 + SQL 탭
+const WIDE_PX = () => (SHEET ? 760 : 900)
+function layout() {
+  const w = window.innerWidth >= WIDE_PX()
+  if (w === document.body.classList.contains('wide')) return
+  document.body.classList.toggle('wide', w)
+  if (S.cur) tab(w ? S.cur : (S.cur === 'tables' && SHEET ? 'query' : S.cur))
+}
 let sheet = null                                            // 워크시트: 파일과 동기화하는 세션 { conn, sql }
 const META = /^-- db-viewer: (\S*)[^\n]*\n?/
 const decodeSheet = (c) => { const t = c.kind === 'text' ? c.text : ''; const m = t.match(META); return { conn: m ? m[1] : '', sql: m ? t.slice(m[0].length) : t } }
@@ -64,6 +73,7 @@ function onConn() {
   S.result = null; S.pendingSql = ''; renderResult(); show('qErr', false); show('qNote', false); show('confirm', false); $('qStatus').textContent = ''
   loadTables()
   loadSchema()
+  window.Mapper?.onConn(); window.Api?.onConn()
 }
 
 // 자동완성용 컬럼 목록(접속마다 한 번)
@@ -356,10 +366,17 @@ function renderHist() {
 
 // ── 탭 ──
 function tab(name) {
-  if (SHEET) { show('tab-tables', true); show('tab-query', true); return }
+  if (document.body.classList.contains('wide')) {   // 넓을 때: SQL 은 늘 오른쪽, 왼쪽은 테이블·매퍼·로그·API 중 하나
+    if (name === 'query') name = S.left || 'tables'
+    S.left = name
+    show('tab-query', name !== 'api')   // API 는 오른쪽 칸에 응답을 보여 준다
+  } else { show('tab-query', name === 'query'); if (!SHEET) store('tab', name) }
+  S.cur = name
   document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === name))
-  show('tab-tables', name === 'tables'); show('tab-query', name === 'query')
-  store('tab', name)
+  show('tab-tables', name === 'tables'); show('tab-mapper', name === 'mapper'); show('tab-logs', name === 'logs'); show('tab-api', name === 'api')
+  if (name === 'api') window.Api?.enter()
+  if (name === 'mapper') window.Mapper?.enter()
+  if (name === 'logs') window.Logs?.enter()
 }
 
 // ── 연결 ──
@@ -399,12 +416,12 @@ async function openSettings(on) {
   show('settings', on)
   if (!on) return
   const s = await req('db.settings', {})
-  $('setRoots').value = s.roots.join('\n'); $('setHosts').value = s.devHosts.join('\n'); $('setMsg').textContent = ''
-  $('setDefault').onclick = () => { $('setRoots').value = s.defaults.roots.join('\n'); $('setHosts').value = s.defaults.devHosts.join('\n') }
+  $('setRoots').value = s.roots.join('\n'); $('setHosts').value = s.devHosts.join('\n'); $('setLogs').value = (s.logPaths || []).join('\n'); $('setMsg').textContent = ''
+  $('setDefault').onclick = () => { $('setRoots').value = s.defaults.roots.join('\n'); $('setHosts').value = s.defaults.devHosts.join('\n'); $('setLogs').value = '' }
 }
 async function saveSettings() {
   const lines = (id) => $(id).value.split(/\r?\n/).map((x) => x.trim()).filter(Boolean)
-  await req('db.settings', { set: { roots: lines('setRoots'), devHosts: lines('setHosts') } })
+  await req('db.settings', { set: { roots: lines('setRoots'), devHosts: lines('setHosts'), logPaths: lines('setLogs') } })
   $('setMsg').textContent = '저장함 · 접속 목록을 다시 읽었습니다'
   await loadProfiles(); onConn()
 }
@@ -421,14 +438,14 @@ document.querySelectorAll('.tabs button').forEach((b) => { b.onclick = () => tab
 window.SqlComplete.attach($('sql'), () => S.schema)
 
 // 경계선 끌기: 테이블 목록 높이(--listH), SQL 칸 높이(--sqlH). 값은 저장해 두고 다음에도 씀
-const SPLIT = { list: { v: '--listH', el: () => $('tables') }, sql: { v: '--sqlH', el: () => $('sql') } }
+const SPLIT = { list: { v: '--listH', el: () => $('tables'), box: 'tab-tables' }, mb: { v: '--mbH', el: () => $('mbList'), box: 'tab-mapper' }, lg: { v: '--lgH', el: () => $('lgList'), box: 'tab-logs' }, ap: { v: '--apH', el: () => $('apList'), box: 'tab-api' }, sql: { v: '--sqlH', el: () => $('sql') } }
 function setSplit(k, px) { document.body.style.setProperty(SPLIT[k].v, px ? Math.round(px) + 'px' : '') }
 document.querySelectorAll('.split').forEach((bar) => {
   const k = bar.dataset.split
   bar.onpointerdown = (e) => {
     e.preventDefault(); bar.setPointerCapture(e.pointerId); bar.classList.add('drag')
     const y0 = e.clientY, h0 = SPLIT[k].el().getBoundingClientRect().height
-    const max = k === 'list' ? $('tab-tables').getBoundingClientRect().bottom - SPLIT[k].el().getBoundingClientRect().top - 200 : window.innerHeight - 220
+    const max = SPLIT[k].box ? $(SPLIT[k].box).getBoundingClientRect().bottom - SPLIT[k].el().getBoundingClientRect().top - 200 : window.innerHeight - 220
     bar.onpointermove = (m) => setSplit(k, Math.max(80, Math.min(max, h0 + m.clientY - y0)))
     bar.onpointerup = () => {
       bar.onpointermove = bar.onpointerup = null; bar.classList.remove('drag')
@@ -446,6 +463,7 @@ document.querySelectorAll('.split').forEach((bar) => {
   } else $('sql').value = await load('sql', 'SELECT 1')
   for (const k of Object.keys(SPLIT)) { const px = await load('split:' + k, 0); if (px) setSplit(k, px) }
   history = await load('history', []); renderHist()
+  layout(); window.addEventListener('resize', () => { clearTimeout(S.lyT); S.lyT = setTimeout(layout, 120) })
   tab(SHEET ? 'query' : await load('tab', 'tables'))
   S.extApp = (await req('db.external', { id: '', check: true }).catch(() => null))?.app || null
   loadProfiles().catch((e) => { $('tablesMsg').textContent = '접속 목록을 읽지 못함: ' + String(e && e.message || e) })

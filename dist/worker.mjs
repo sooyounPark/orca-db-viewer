@@ -39,9 +39,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// node_modules/sql-escaper/lib/index.js
+// ../db-viewer-build/node_modules/sql-escaper/lib/index.js
 var require_lib = __commonJS({
-  "node_modules/sql-escaper/lib/index.js"(exports) {
+  "../db-viewer-build/node_modules/sql-escaper/lib/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var buffer = __require("buffer");
@@ -936,14 +936,14 @@ var require_lib = __commonJS({
       return escapeText(pad4(year) + "-" + pad2(month) + "-" + pad2(day) + " " + pad2(hour) + ":" + pad2(minute) + ":" + pad2(second) + "." + pad3(millisecond), modeFlags);
     };
     var dateToString = (date, timezone, sqlMode) => writeDate(date, timezone, toModeFlags(sqlMode));
-    var readText = (value) => {
+    var readText2 = (value) => {
       const text = value.toString();
       return typeof text === "string" ? text : String(text);
     };
     var writeTemporal = (value, timezone, modeFlags) => {
       if (typeof value.epochMilliseconds === "number") return writeDate(new Date(value.epochMilliseconds), timezone || "local", modeFlags);
-      if (value[Symbol.toStringTag] === "Temporal.PlainDateTime") return escapeText(readText(value).replace("T", " "), modeFlags);
-      return escapeText(readText(value), modeFlags);
+      if (value[Symbol.toStringTag] === "Temporal.PlainDateTime") return escapeText(readText2(value).replace("T", " "), modeFlags);
+      return escapeText(readText2(value), modeFlags);
     };
     var temporalToString = (value, timezone, sqlMode) => writeTemporal(value, timezone, toModeFlags(sqlMode));
     var regex$1 = {
@@ -1363,9 +1363,9 @@ var require_lib = __commonJS({
   }
 });
 
-// node_modules/lru.min/lib/index.js
+// ../db-viewer-build/node_modules/lru.min/lib/index.js
 var require_lib2 = __commonJS({
-  "node_modules/lru.min/lib/index.js"(exports) {
+  "../db-viewer-build/node_modules/lru.min/lib/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createLRU = void 0;
@@ -1618,9 +1618,9 @@ var require_lib2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/parsers/effective_type_cast.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/effective_type_cast.js
 var require_effective_type_cast = __commonJS({
-  "node_modules/mysql2/lib/parsers/effective_type_cast.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/effective_type_cast.js"(exports, module) {
     "use strict";
     function effectiveTypeCast(options, config) {
       if (typeof config.typeCast === "function" && typeof options.typeCast !== "function") {
@@ -1632,9 +1632,9 @@ var require_effective_type_cast = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/parsers/parser_cache.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/parser_cache.js
 var require_parser_cache = __commonJS({
-  "node_modules/mysql2/lib/parsers/parser_cache.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/parser_cache.js"(exports, module) {
     "use strict";
     var { createLRU } = require_lib2();
     var effectiveTypeCast = require_effective_type_cast();
@@ -1823,9 +1823,9 @@ var require_parser_cache = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/sql_mode.js
+// ../db-viewer-build/node_modules/mysql2/lib/sql_mode.js
 var require_sql_mode = __commonJS({
-  "node_modules/mysql2/lib/sql_mode.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/sql_mode.js"(exports, module) {
     "use strict";
     var NO_BACKSLASH_ESCAPES = Object.freeze({ noBackslashEscapes: true });
     var BACKSLASH_ESCAPES = Object.freeze({ noBackslashEscapes: false });
@@ -1838,9 +1838,9 @@ var require_sql_mode = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/ring_queue.js
+// ../db-viewer-build/node_modules/mysql2/lib/ring_queue.js
 var require_ring_queue = __commonJS({
-  "node_modules/mysql2/lib/ring_queue.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/ring_queue.js"(exports, module) {
     "use strict";
     var MIN_SHRINK_TAIL = 1e4;
     var RingQueue = class {
@@ -2101,9 +2101,9 @@ var require_ring_queue = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/errors.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/errors.js
 var require_errors = __commonJS({
-  "node_modules/mysql2/lib/constants/errors.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/errors.js"(exports) {
     "use strict";
     exports.EE_CANTCREATEFILE = 1;
     exports.EE_READ = 2;
@@ -6050,9 +6050,9 @@ var require_errors = __commonJS({
   }
 });
 
-// node_modules/long/umd/index.js
+// ../db-viewer-build/node_modules/long/umd/index.js
 var require_umd = __commonJS({
-  "node_modules/long/umd/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/long/umd/index.js"(exports, module) {
     (function(global2, factory) {
       function preferDefault(exports2) {
         return exports2.default || exports2;
@@ -7028,9 +7028,9 @@ var require_umd = __commonJS({
   }
 });
 
-// node_modules/safer-buffer/safer.js
+// ../db-viewer-build/node_modules/safer-buffer/safer.js
 var require_safer = __commonJS({
-  "node_modules/safer-buffer/safer.js"(exports, module) {
+  "../db-viewer-build/node_modules/safer-buffer/safer.js"(exports, module) {
     "use strict";
     var buffer = __require("buffer");
     var Buffer3 = buffer.Buffer;
@@ -7096,9 +7096,9 @@ var require_safer = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/lib/bom-handling.js
+// ../db-viewer-build/node_modules/iconv-lite/lib/bom-handling.js
 var require_bom_handling = __commonJS({
-  "node_modules/iconv-lite/lib/bom-handling.js"(exports) {
+  "../db-viewer-build/node_modules/iconv-lite/lib/bom-handling.js"(exports) {
     "use strict";
     var BOMChar = "\uFEFF";
     exports.PrependBOM = PrependBOMWrapper;
@@ -7142,9 +7142,9 @@ var require_bom_handling = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/lib/helpers/merge-exports.js
+// ../db-viewer-build/node_modules/iconv-lite/lib/helpers/merge-exports.js
 var require_merge_exports = __commonJS({
-  "node_modules/iconv-lite/lib/helpers/merge-exports.js"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/lib/helpers/merge-exports.js"(exports, module) {
     "use strict";
     var hasOwn = typeof Object.hasOwn === "undefined" ? Function.call.bind(Object.prototype.hasOwnProperty) : Object.hasOwn;
     function mergeModules(target, module2) {
@@ -7158,9 +7158,9 @@ var require_merge_exports = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/internal.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/internal.js
 var require_internal = __commonJS({
-  "node_modules/iconv-lite/encodings/internal.js"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/internal.js"(exports, module) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     module.exports = {
@@ -7339,9 +7339,9 @@ var require_internal = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/utf32.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/utf32.js
 var require_utf32 = __commonJS({
-  "node_modules/iconv-lite/encodings/utf32.js"(exports) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/utf32.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports._utf32 = Utf32Codec;
@@ -7574,9 +7574,9 @@ var require_utf32 = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/utf16.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/utf16.js
 var require_utf16 = __commonJS({
-  "node_modules/iconv-lite/encodings/utf16.js"(exports) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/utf16.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports.utf16be = Utf16BECodec;
@@ -7717,9 +7717,9 @@ var require_utf16 = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/utf7.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/utf7.js
 var require_utf7 = __commonJS({
-  "node_modules/iconv-lite/encodings/utf7.js"(exports) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/utf7.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports.utf7 = Utf7Codec;
@@ -7935,9 +7935,9 @@ var require_utf7 = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/sbcs-codec.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/sbcs-codec.js
 var require_sbcs_codec = __commonJS({
-  "node_modules/iconv-lite/encodings/sbcs-codec.js"(exports) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/sbcs-codec.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports._sbcs = SBCSCodec;
@@ -7997,9 +7997,9 @@ var require_sbcs_codec = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/sbcs-data.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/sbcs-data.js
 var require_sbcs_data = __commonJS({
-  "node_modules/iconv-lite/encodings/sbcs-data.js"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/sbcs-data.js"(exports, module) {
     "use strict";
     module.exports = {
       // Not supported by iconv, not sure why.
@@ -8152,9 +8152,9 @@ var require_sbcs_data = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/sbcs-data-generated.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/sbcs-data-generated.js
 var require_sbcs_data_generated = __commonJS({
-  "node_modules/iconv-lite/encodings/sbcs-data-generated.js"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/sbcs-data-generated.js"(exports, module) {
     "use strict";
     module.exports = {
       "437": "cp437",
@@ -8607,9 +8607,9 @@ var require_sbcs_data_generated = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/dbcs-codec.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/dbcs-codec.js
 var require_dbcs_codec = __commonJS({
-  "node_modules/iconv-lite/encodings/dbcs-codec.js"(exports) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/dbcs-codec.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports._dbcs = DBCSCodec;
@@ -9067,9 +9067,9 @@ var require_dbcs_codec = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/tables/shiftjis.json
+// ../db-viewer-build/node_modules/iconv-lite/encodings/tables/shiftjis.json
 var require_shiftjis = __commonJS({
-  "node_modules/iconv-lite/encodings/tables/shiftjis.json"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/tables/shiftjis.json"(exports, module) {
     module.exports = [
       ["0", "\0", 128],
       ["a1", "\uFF61", 62],
@@ -9198,9 +9198,9 @@ var require_shiftjis = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/tables/eucjp.json
+// ../db-viewer-build/node_modules/iconv-lite/encodings/tables/eucjp.json
 var require_eucjp = __commonJS({
-  "node_modules/iconv-lite/encodings/tables/eucjp.json"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/tables/eucjp.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["8ea1", "\uFF61", 62],
@@ -9386,9 +9386,9 @@ var require_eucjp = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/tables/cp936.json
+// ../db-viewer-build/node_modules/iconv-lite/encodings/tables/cp936.json
 var require_cp936 = __commonJS({
-  "node_modules/iconv-lite/encodings/tables/cp936.json"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/tables/cp936.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127, "\u20AC"],
       ["8140", "\u4E02\u4E04\u4E05\u4E06\u4E0F\u4E12\u4E17\u4E1F\u4E20\u4E21\u4E23\u4E26\u4E29\u4E2E\u4E2F\u4E31\u4E33\u4E35\u4E37\u4E3C\u4E40\u4E41\u4E42\u4E44\u4E46\u4E4A\u4E51\u4E55\u4E57\u4E5A\u4E5B\u4E62\u4E63\u4E64\u4E65\u4E67\u4E68\u4E6A", 5, "\u4E72\u4E74", 9, "\u4E7F", 6, "\u4E87\u4E8A"],
@@ -9656,9 +9656,9 @@ var require_cp936 = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/tables/gbk-added.json
+// ../db-viewer-build/node_modules/iconv-lite/encodings/tables/gbk-added.json
 var require_gbk_added = __commonJS({
-  "node_modules/iconv-lite/encodings/tables/gbk-added.json"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/tables/gbk-added.json"(exports, module) {
     module.exports = [
       ["a140", "\uE4C6", 62],
       ["a180", "\uE505", 32],
@@ -9718,16 +9718,16 @@ var require_gbk_added = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
+// ../db-viewer-build/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
 var require_gb18030_ranges = __commonJS({
-  "node_modules/iconv-lite/encodings/tables/gb18030-ranges.json"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json"(exports, module) {
     module.exports = { uChars: [128, 165, 169, 178, 184, 216, 226, 235, 238, 244, 248, 251, 253, 258, 276, 284, 300, 325, 329, 334, 364, 463, 465, 467, 469, 471, 473, 475, 477, 506, 594, 610, 712, 716, 730, 930, 938, 962, 970, 1026, 1104, 1106, 8209, 8215, 8218, 8222, 8231, 8241, 8244, 8246, 8252, 8365, 8452, 8454, 8458, 8471, 8482, 8556, 8570, 8596, 8602, 8713, 8720, 8722, 8726, 8731, 8737, 8740, 8742, 8748, 8751, 8760, 8766, 8777, 8781, 8787, 8802, 8808, 8816, 8854, 8858, 8870, 8896, 8979, 9322, 9372, 9548, 9588, 9616, 9622, 9634, 9652, 9662, 9672, 9676, 9680, 9702, 9735, 9738, 9793, 9795, 11906, 11909, 11913, 11917, 11928, 11944, 11947, 11951, 11956, 11960, 11964, 11979, 12284, 12292, 12312, 12319, 12330, 12351, 12436, 12447, 12535, 12543, 12586, 12842, 12850, 12964, 13200, 13215, 13218, 13253, 13263, 13267, 13270, 13384, 13428, 13727, 13839, 13851, 14617, 14703, 14801, 14816, 14964, 15183, 15471, 15585, 16471, 16736, 17208, 17325, 17330, 17374, 17623, 17997, 18018, 18212, 18218, 18301, 18318, 18760, 18811, 18814, 18820, 18823, 18844, 18848, 18872, 19576, 19620, 19738, 19887, 40870, 59244, 59336, 59367, 59413, 59417, 59423, 59431, 59437, 59443, 59452, 59460, 59478, 59493, 63789, 63866, 63894, 63976, 63986, 64016, 64018, 64021, 64025, 64034, 64037, 64042, 65074, 65093, 65107, 65112, 65127, 65132, 65375, 65510, 65536], gbChars: [0, 36, 38, 45, 50, 81, 89, 95, 96, 100, 103, 104, 105, 109, 126, 133, 148, 172, 175, 179, 208, 306, 307, 308, 309, 310, 311, 312, 313, 341, 428, 443, 544, 545, 558, 741, 742, 749, 750, 805, 819, 820, 7922, 7924, 7925, 7927, 7934, 7943, 7944, 7945, 7950, 8062, 8148, 8149, 8152, 8164, 8174, 8236, 8240, 8262, 8264, 8374, 8380, 8381, 8384, 8388, 8390, 8392, 8393, 8394, 8396, 8401, 8406, 8416, 8419, 8424, 8437, 8439, 8445, 8482, 8485, 8496, 8521, 8603, 8936, 8946, 9046, 9050, 9063, 9066, 9076, 9092, 9100, 9108, 9111, 9113, 9131, 9162, 9164, 9218, 9219, 11329, 11331, 11334, 11336, 11346, 11361, 11363, 11366, 11370, 11372, 11375, 11389, 11682, 11686, 11687, 11692, 11694, 11714, 11716, 11723, 11725, 11730, 11736, 11982, 11989, 12102, 12336, 12348, 12350, 12384, 12393, 12395, 12397, 12510, 12553, 12851, 12962, 12973, 13738, 13823, 13919, 13933, 14080, 14298, 14585, 14698, 15583, 15847, 16318, 16434, 16438, 16481, 16729, 17102, 17122, 17315, 17320, 17402, 17418, 17859, 17909, 17911, 17915, 17916, 17936, 17939, 17961, 18664, 18703, 18814, 18962, 19043, 33469, 33470, 33471, 33484, 33485, 33490, 33497, 33501, 33505, 33513, 33520, 33536, 33550, 37845, 37921, 37948, 38029, 38038, 38064, 38065, 38066, 38069, 38075, 38076, 38078, 39108, 39109, 39113, 39114, 39115, 39116, 39265, 39394, 189e3] };
   }
 });
 
-// node_modules/iconv-lite/encodings/tables/cp949.json
+// ../db-viewer-build/node_modules/iconv-lite/encodings/tables/cp949.json
 var require_cp949 = __commonJS({
-  "node_modules/iconv-lite/encodings/tables/cp949.json"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/tables/cp949.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["8141", "\uAC02\uAC03\uAC05\uAC06\uAC0B", 4, "\uAC18\uAC1E\uAC1F\uAC21\uAC22\uAC23\uAC25", 6, "\uAC2E\uAC32\uAC33\uAC34"],
@@ -10004,9 +10004,9 @@ var require_cp949 = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/tables/cp950.json
+// ../db-viewer-build/node_modules/iconv-lite/encodings/tables/cp950.json
 var require_cp950 = __commonJS({
-  "node_modules/iconv-lite/encodings/tables/cp950.json"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/tables/cp950.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["a140", "\u3000\uFF0C\u3001\u3002\uFF0E\u2027\uFF1B\uFF1A\uFF1F\uFF01\uFE30\u2026\u2025\uFE50\uFE51\uFE52\xB7\uFE54\uFE55\uFE56\uFE57\uFF5C\u2013\uFE31\u2014\uFE33\u2574\uFE34\uFE4F\uFF08\uFF09\uFE35\uFE36\uFF5B\uFF5D\uFE37\uFE38\u3014\u3015\uFE39\uFE3A\u3010\u3011\uFE3B\uFE3C\u300A\u300B\uFE3D\uFE3E\u3008\u3009\uFE3F\uFE40\u300C\u300D\uFE41\uFE42\u300E\u300F\uFE43\uFE44\uFE59\uFE5A"],
@@ -10187,9 +10187,9 @@ var require_cp950 = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/tables/big5-added.json
+// ../db-viewer-build/node_modules/iconv-lite/encodings/tables/big5-added.json
 var require_big5_added = __commonJS({
-  "node_modules/iconv-lite/encodings/tables/big5-added.json"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/tables/big5-added.json"(exports, module) {
     module.exports = [
       ["8740", "\u43F0\u4C32\u4603\u45A6\u4578\u{27267}\u4D77\u45B3\u{27CB1}\u4CE2\u{27CC5}\u3B95\u4736\u4744\u4C47\u4C40\u{242BF}\u{23617}\u{27352}\u{26E8B}\u{270D2}\u4C57\u{2A351}\u474F\u45DA\u4C85\u{27C6C}\u4D07\u4AA4\u46A1\u{26B23}\u7225\u{25A54}\u{21A63}\u{23E06}\u{23F61}\u664D\u56FB"],
       ["8767", "\u7D95\u591D\u{28BB9}\u3DF4\u9734\u{27BEF}\u5BDB\u{21D5E}\u5AA4\u3625\u{29EB0}\u5AD1\u5BB7\u5CFC\u676E\u8593\u{29945}\u7461\u749D\u3875\u{21D53}\u{2369E}\u{26021}\u3EEC"],
@@ -10315,9 +10315,9 @@ var require_big5_added = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/dbcs-data.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/dbcs-data.js
 var require_dbcs_data = __commonJS({
-  "node_modules/iconv-lite/encodings/dbcs-data.js"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/dbcs-data.js"(exports, module) {
     "use strict";
     module.exports = {
       // == Japanese/ShiftJIS ====================================================
@@ -10562,9 +10562,9 @@ var require_dbcs_data = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/encodings/index.js
+// ../db-viewer-build/node_modules/iconv-lite/encodings/index.js
 var require_encodings = __commonJS({
-  "node_modules/iconv-lite/encodings/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/encodings/index.js"(exports, module) {
     "use strict";
     var mergeModules = require_merge_exports();
     var modules = [
@@ -10587,9 +10587,9 @@ var require_encodings = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/lib/streams.js
+// ../db-viewer-build/node_modules/iconv-lite/lib/streams.js
 var require_streams = __commonJS({
-  "node_modules/iconv-lite/lib/streams.js"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/lib/streams.js"(exports, module) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     module.exports = function(streamModule) {
@@ -10684,9 +10684,9 @@ var require_streams = __commonJS({
   }
 });
 
-// node_modules/iconv-lite/lib/index.js
+// ../db-viewer-build/node_modules/iconv-lite/lib/index.js
 var require_lib3 = __commonJS({
-  "node_modules/iconv-lite/lib/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/iconv-lite/lib/index.js"(exports, module) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     var bomHandling = require_bom_handling();
@@ -10701,7 +10701,7 @@ var require_lib3 = __commonJS({
       var trail = encoder.end();
       return trail && trail.length > 0 ? Buffer3.concat([res, trail]) : res;
     };
-    module.exports.decode = function decode(buf, encoding, options) {
+    module.exports.decode = function decode2(buf, encoding, options) {
       if (typeof buf === "string") {
         if (!module.exports.skipDecodeWarning) {
           console.error("Iconv-lite warning: decode()-ing strings is deprecated. Refer to https://github.com/ashtuchkin/iconv-lite/wiki/Use-Buffers-when-decoding");
@@ -10816,9 +10816,9 @@ var require_lib3 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/parsers/string.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/string.js
 var require_string = __commonJS({
-  "node_modules/mysql2/lib/parsers/string.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/string.js"(exports) {
     "use strict";
     var Iconv = require_lib3();
     var { createLRU } = require_lib2();
@@ -10986,9 +10986,9 @@ var require_string = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/types.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/types.js
 var require_types = __commonJS({
-  "node_modules/mysql2/lib/constants/types.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/types.js"(exports, module) {
     "use strict";
     module.exports = {
       0: "DECIMAL",
@@ -11080,9 +11080,9 @@ var require_types = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/helpers.js
+// ../db-viewer-build/node_modules/mysql2/lib/helpers.js
 var require_helpers = __commonJS({
-  "node_modules/mysql2/lib/helpers.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/helpers.js"(exports) {
     "use strict";
     function srcEscape(str2) {
       return JSON.stringify({
@@ -11140,9 +11140,9 @@ ${msg2}:
   }
 });
 
-// node_modules/mysql2/lib/parsers/local_date.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/local_date.js
 var require_local_date = __commonJS({
-  "node_modules/mysql2/lib/parsers/local_date.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/local_date.js"(exports, module) {
     "use strict";
     var Types = require_types();
     var helpers = require_helpers();
@@ -11255,9 +11255,9 @@ var require_local_date = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/packet.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/packet.js
 var require_packet = __commonJS({
-  "node_modules/mysql2/lib/packets/packet.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/packet.js"(exports, module) {
     "use strict";
     var ErrorCodeToName = require_errors();
     var NativeBuffer = __require("buffer").Buffer;
@@ -11337,8 +11337,8 @@ var require_packet = __commonJS({
       lastTimezoneOffset = offset;
       return offset;
     }
-    function packetOverrunError(detail) {
-      const err = new Error(`Malformed packet: ${detail}`);
+    function packetOverrunError(detail2) {
+      const err = new Error(`Malformed packet: ${detail2}`);
       err.code = "PROTOCOL_PACKET_OVERRUN";
       return err;
     }
@@ -12336,9 +12336,9 @@ var require_packet = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packet_parser.js
+// ../db-viewer-build/node_modules/mysql2/lib/packet_parser.js
 var require_packet_parser = __commonJS({
-  "node_modules/mysql2/lib/packet_parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packet_parser.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var MAX_PACKET_LENGTH = 16777215;
@@ -12557,9 +12557,9 @@ var require_packet_parser = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/auth_next_factor.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/auth_next_factor.js
 var require_auth_next_factor = __commonJS({
-  "node_modules/mysql2/lib/packets/auth_next_factor.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/auth_next_factor.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var AuthNextFactor = class _AuthNextFactor {
@@ -12591,9 +12591,9 @@ var require_auth_next_factor = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/auth_switch_request.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/auth_switch_request.js
 var require_auth_switch_request = __commonJS({
-  "node_modules/mysql2/lib/packets/auth_switch_request.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/auth_switch_request.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var AuthSwitchRequest = class _AuthSwitchRequest {
@@ -12625,9 +12625,9 @@ var require_auth_switch_request = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/auth_switch_request_more_data.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/auth_switch_request_more_data.js
 var require_auth_switch_request_more_data = __commonJS({
-  "node_modules/mysql2/lib/packets/auth_switch_request_more_data.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/auth_switch_request_more_data.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var AuthSwitchRequestMoreData = class _AuthSwitchRequestMoreData {
@@ -12656,9 +12656,9 @@ var require_auth_switch_request_more_data = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/auth_switch_response.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/auth_switch_response.js
 var require_auth_switch_response = __commonJS({
-  "node_modules/mysql2/lib/packets/auth_switch_response.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/auth_switch_response.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var AuthSwitchResponse = class _AuthSwitchResponse {
@@ -12685,9 +12685,9 @@ var require_auth_switch_response = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/binary_row.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/binary_row.js
 var require_binary_row = __commonJS({
-  "node_modules/mysql2/lib/packets/binary_row.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/binary_row.js"(exports, module) {
     "use strict";
     var Types = require_types();
     var Packet = require_packet();
@@ -12771,9 +12771,9 @@ var require_binary_row = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/commands.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/commands.js
 var require_commands = __commonJS({
-  "node_modules/mysql2/lib/constants/commands.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/commands.js"(exports, module) {
     "use strict";
     module.exports = {
       SLEEP: 0,
@@ -12821,9 +12821,9 @@ var require_commands = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/binlog_dump.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/binlog_dump.js
 var require_binlog_dump = __commonJS({
-  "node_modules/mysql2/lib/packets/binlog_dump.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/binlog_dump.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var CommandCodes = require_commands();
@@ -12851,9 +12851,9 @@ var require_binlog_dump = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/client.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/client.js
 var require_client = __commonJS({
-  "node_modules/mysql2/lib/constants/client.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/client.js"(exports) {
     "use strict";
     exports.LONG_PASSWORD = 1;
     exports.FOUND_ROWS = 2;
@@ -12886,9 +12886,9 @@ var require_client = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/auth_41.js
+// ../db-viewer-build/node_modules/mysql2/lib/auth_41.js
 var require_auth_41 = __commonJS({
-  "node_modules/mysql2/lib/auth_41.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/auth_41.js"(exports) {
     "use strict";
     var crypto = __require("crypto");
     function sha1(msg2, msg1, msg22) {
@@ -12945,9 +12945,9 @@ var require_auth_41 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/charset_encodings.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/charset_encodings.js
 var require_charset_encodings = __commonJS({
-  "node_modules/mysql2/lib/constants/charset_encodings.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/charset_encodings.js"(exports, module) {
     "use strict";
     var encodings = [
       "utf8",
@@ -13286,9 +13286,9 @@ var require_charset_encodings = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/change_user.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/change_user.js
 var require_change_user = __commonJS({
-  "node_modules/mysql2/lib/packets/change_user.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/change_user.js"(exports, module) {
     "use strict";
     var CommandCode = require_commands();
     var ClientConstants = require_client();
@@ -13381,9 +13381,9 @@ var require_change_user = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/close_statement.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/close_statement.js
 var require_close_statement = __commonJS({
-  "node_modules/mysql2/lib/packets/close_statement.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/close_statement.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var CommandCodes = require_commands();
@@ -13404,9 +13404,9 @@ var require_close_statement = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/field_flags.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/field_flags.js
 var require_field_flags = __commonJS({
-  "node_modules/mysql2/lib/constants/field_flags.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/field_flags.js"(exports) {
     "use strict";
     exports.NOT_NULL = 1;
     exports.PRI_KEY = 2;
@@ -13426,9 +13426,9 @@ var require_field_flags = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/column_definition.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/column_definition.js
 var require_column_definition = __commonJS({
-  "node_modules/mysql2/lib/packets/column_definition.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/column_definition.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var StringParser = require_string();
@@ -13699,9 +13699,9 @@ var require_column_definition = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/cursor.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/cursor.js
 var require_cursor = __commonJS({
-  "node_modules/mysql2/lib/constants/cursor.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/cursor.js"(exports, module) {
     "use strict";
     module.exports = {
       NO_CURSOR: 0,
@@ -13713,9 +13713,9 @@ var require_cursor = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/typed_parameter.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/typed_parameter.js
 var require_typed_parameter = __commonJS({
-  "node_modules/mysql2/lib/packets/typed_parameter.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/typed_parameter.js"(exports, module) {
     "use strict";
     var Types = require_types();
     var Packet = require_packet();
@@ -14069,9 +14069,9 @@ var require_typed_parameter = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/encode_parameter.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/encode_parameter.js
 var require_encode_parameter = __commonJS({
-  "node_modules/mysql2/lib/packets/encode_parameter.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/encode_parameter.js"(exports, module) {
     "use strict";
     var { isAnyArrayBuffer } = __require("util").types;
     var Types = require_types();
@@ -14198,9 +14198,9 @@ var require_encode_parameter = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/execute.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/execute.js
 var require_execute = __commonJS({
-  "node_modules/mysql2/lib/packets/execute.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/execute.js"(exports, module) {
     "use strict";
     var CursorType = require_cursor();
     var CommandCodes = require_commands();
@@ -14371,9 +14371,9 @@ var require_execute = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/handshake.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/handshake.js
 var require_handshake = __commonJS({
-  "node_modules/mysql2/lib/packets/handshake.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/handshake.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var ClientConstants = require_client();
@@ -14481,9 +14481,9 @@ var require_handshake = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/handshake_response.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/handshake_response.js
 var require_handshake_response = __commonJS({
-  "node_modules/mysql2/lib/packets/handshake_response.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/handshake_response.js"(exports, module) {
     "use strict";
     var ClientConstants = require_client();
     var CharsetToEncoding = require_charset_encodings();
@@ -14642,9 +14642,9 @@ var require_handshake_response = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/parsers/sql_charset.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/sql_charset.js
 var require_sql_charset = __commonJS({
-  "node_modules/mysql2/lib/parsers/sql_charset.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/sql_charset.js"(exports, module) {
     "use strict";
     var StringParser = require_string();
     var SUBSTITUTE = "?";
@@ -14798,9 +14798,9 @@ var require_sql_charset = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/prepare_statement.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/prepare_statement.js
 var require_prepare_statement = __commonJS({
-  "node_modules/mysql2/lib/packets/prepare_statement.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/prepare_statement.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var CommandCodes = require_commands();
@@ -14838,9 +14838,9 @@ var require_prepare_statement = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/prepared_statement_header.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/prepared_statement_header.js
 var require_prepared_statement_header = __commonJS({
-  "node_modules/mysql2/lib/packets/prepared_statement_header.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/prepared_statement_header.js"(exports, module) {
     "use strict";
     var PreparedStatementHeader = class {
       constructor(packet) {
@@ -14856,9 +14856,9 @@ var require_prepared_statement_header = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/query.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/query.js
 var require_query = __commonJS({
-  "node_modules/mysql2/lib/packets/query.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/query.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var CommandCode = require_commands();
@@ -14978,9 +14978,9 @@ var require_query = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/register_slave.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/register_slave.js
 var require_register_slave = __commonJS({
-  "node_modules/mysql2/lib/packets/register_slave.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/register_slave.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var CommandCodes = require_commands();
@@ -15018,9 +15018,9 @@ var require_register_slave = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/reset_connection.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/reset_connection.js
 var require_reset_connection = __commonJS({
-  "node_modules/mysql2/lib/packets/reset_connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/reset_connection.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var CommandCodes = require_commands();
@@ -15038,9 +15038,9 @@ var require_reset_connection = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/server_status.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/server_status.js
 var require_server_status = __commonJS({
-  "node_modules/mysql2/lib/constants/server_status.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/server_status.js"(exports) {
     "use strict";
     exports.SERVER_STATUS_IN_TRANS = 1;
     exports.SERVER_STATUS_AUTOCOMMIT = 2;
@@ -15059,9 +15059,9 @@ var require_server_status = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/charsets.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/charsets.js
 var require_charsets = __commonJS({
-  "node_modules/mysql2/lib/constants/charsets.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/charsets.js"(exports) {
     "use strict";
     exports.BIG5_CHINESE_CI = 1;
     exports.LATIN2_CZECH_CS = 2;
@@ -15379,9 +15379,9 @@ var require_charsets = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/encoding_charset.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/encoding_charset.js
 var require_encoding_charset = __commonJS({
-  "node_modules/mysql2/lib/constants/encoding_charset.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/encoding_charset.js"(exports, module) {
     "use strict";
     module.exports = {
       big5: 1,
@@ -15433,9 +15433,9 @@ var require_encoding_charset = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/client_charset.js
+// ../db-viewer-build/node_modules/mysql2/lib/client_charset.js
 var require_client_charset = __commonJS({
-  "node_modules/mysql2/lib/client_charset.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/client_charset.js"(exports, module) {
     "use strict";
     var Charsets = require_charsets();
     var EncodingToCharset = require_encoding_charset();
@@ -15485,9 +15485,9 @@ var require_client_charset = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/session_track.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/session_track.js
 var require_session_track = __commonJS({
-  "node_modules/mysql2/lib/constants/session_track.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/session_track.js"(exports) {
     "use strict";
     exports.SYSTEM_VARIABLES = 0;
     exports.SCHEMA = 1;
@@ -15500,9 +15500,9 @@ var require_session_track = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/resultset_header.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/resultset_header.js
 var require_resultset_header = __commonJS({
-  "node_modules/mysql2/lib/packets/resultset_header.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/resultset_header.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var ClientConstants = require_client();
@@ -15622,9 +15622,9 @@ var require_resultset_header = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/ssl_request.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/ssl_request.js
 var require_ssl_request = __commonJS({
-  "node_modules/mysql2/lib/packets/ssl_request.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/ssl_request.js"(exports, module) {
     "use strict";
     var ClientConstants = require_client();
     var Packet = require_packet();
@@ -15652,9 +15652,9 @@ var require_ssl_request = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/text_row.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/text_row.js
 var require_text_row = __commonJS({
-  "node_modules/mysql2/lib/packets/text_row.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/text_row.js"(exports, module) {
     "use strict";
     var Packet = require_packet();
     var TextRow = class _TextRow {
@@ -15699,9 +15699,9 @@ var require_text_row = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/index.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/index.js
 var require_packets = __commonJS({
-  "node_modules/mysql2/lib/packets/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/index.js"(exports, module) {
     "use strict";
     var process10 = __require("process");
     var AuthNextFactor = require_auth_next_factor();
@@ -15831,9 +15831,9 @@ var require_packets = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/command.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/command.js
 var require_command = __commonJS({
-  "node_modules/mysql2/lib/commands/command.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/command.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events").EventEmitter;
     var Timers = __require("timers");
@@ -15885,9 +15885,9 @@ var require_command = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/mariadb_client.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/mariadb_client.js
 var require_mariadb_client = __commonJS({
-  "node_modules/mysql2/lib/constants/mariadb_client.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/mariadb_client.js"(exports) {
     "use strict";
     exports.MARIADB_CLIENT_PROGRESS = 1;
     exports.MARIADB_CLIENT_COM_MULTI = 2;
@@ -15898,9 +15898,9 @@ var require_mariadb_client = __commonJS({
   }
 });
 
-// node_modules/mysql2/package.json
+// ../db-viewer-build/node_modules/mysql2/package.json
 var require_package = __commonJS({
-  "node_modules/mysql2/package.json"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/package.json"(exports, module) {
     module.exports = {
       name: "mysql2",
       version: "3.27.0",
@@ -16001,9 +16001,9 @@ var require_package = __commonJS({
   }
 });
 
-// node_modules/aws-ssl-profiles/lib/profiles/ca/defaults.js
+// ../db-viewer-build/node_modules/aws-ssl-profiles/lib/profiles/ca/defaults.js
 var require_defaults = __commonJS({
-  "node_modules/aws-ssl-profiles/lib/profiles/ca/defaults.js"(exports) {
+  "../db-viewer-build/node_modules/aws-ssl-profiles/lib/profiles/ca/defaults.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.defaults = void 0;
@@ -16127,9 +16127,9 @@ var require_defaults = __commonJS({
   }
 });
 
-// node_modules/aws-ssl-profiles/lib/profiles/ca/proxies.js
+// ../db-viewer-build/node_modules/aws-ssl-profiles/lib/profiles/ca/proxies.js
 var require_proxies = __commonJS({
-  "node_modules/aws-ssl-profiles/lib/profiles/ca/proxies.js"(exports) {
+  "../db-viewer-build/node_modules/aws-ssl-profiles/lib/profiles/ca/proxies.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.proxies = void 0;
@@ -16143,9 +16143,9 @@ var require_proxies = __commonJS({
   }
 });
 
-// node_modules/aws-ssl-profiles/lib/index.js
+// ../db-viewer-build/node_modules/aws-ssl-profiles/lib/index.js
 var require_lib4 = __commonJS({
-  "node_modules/aws-ssl-profiles/lib/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/aws-ssl-profiles/lib/index.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var defaults_js_1 = require_defaults();
@@ -16162,9 +16162,9 @@ var require_lib4 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/constants/ssl_profiles.js
+// ../db-viewer-build/node_modules/mysql2/lib/constants/ssl_profiles.js
 var require_ssl_profiles = __commonJS({
-  "node_modules/mysql2/lib/constants/ssl_profiles.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/lib/constants/ssl_profiles.js"(exports) {
     "use strict";
     var awsCaBundle = require_lib4();
     exports["Amazon RDS"] = {
@@ -16173,9 +16173,9 @@ var require_ssl_profiles = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/connection_config.js
+// ../db-viewer-build/node_modules/mysql2/lib/connection_config.js
 var require_connection_config = __commonJS({
-  "node_modules/mysql2/lib/connection_config.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/connection_config.js"(exports, module) {
     "use strict";
     var { URL: URL2 } = __require("url");
     var ClientConstants = require_client();
@@ -16591,9 +16591,9 @@ var require_connection_config = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/auth_plugins/server_public_key.js
+// ../db-viewer-build/node_modules/mysql2/lib/auth_plugins/server_public_key.js
 var require_server_public_key = __commonJS({
-  "node_modules/mysql2/lib/auth_plugins/server_public_key.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/auth_plugins/server_public_key.js"(exports, module) {
     "use strict";
     function isSecureChannel(connection) {
       return Boolean(connection.config.ssl || connection.config.socketPath);
@@ -16619,9 +16619,9 @@ var require_server_public_key = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/auth_plugins/sha256_password.js
+// ../db-viewer-build/node_modules/mysql2/lib/auth_plugins/sha256_password.js
 var require_sha256_password = __commonJS({
-  "node_modules/mysql2/lib/auth_plugins/sha256_password.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/auth_plugins/sha256_password.js"(exports, module) {
     "use strict";
     var PLUGIN_NAME = "sha256_password";
     var crypto = __require("crypto");
@@ -16686,9 +16686,9 @@ var require_sha256_password = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/auth_plugins/caching_sha2_password.js
+// ../db-viewer-build/node_modules/mysql2/lib/auth_plugins/caching_sha2_password.js
 var require_caching_sha2_password = __commonJS({
-  "node_modules/mysql2/lib/auth_plugins/caching_sha2_password.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/auth_plugins/caching_sha2_password.js"(exports, module) {
     "use strict";
     var PLUGIN_NAME = "caching_sha2_password";
     var crypto = __require("crypto");
@@ -16786,9 +16786,9 @@ var require_caching_sha2_password = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/auth_plugins/mysql_native_password.js
+// ../db-viewer-build/node_modules/mysql2/lib/auth_plugins/mysql_native_password.js
 var require_mysql_native_password = __commonJS({
-  "node_modules/mysql2/lib/auth_plugins/mysql_native_password.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/auth_plugins/mysql_native_password.js"(exports, module) {
     "use strict";
     var auth41 = require_auth_41();
     module.exports = (pluginOptions) => ({ connection, command }) => {
@@ -16817,9 +16817,9 @@ var require_mysql_native_password = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/auth_plugins/mysql_clear_password.js
+// ../db-viewer-build/node_modules/mysql2/lib/auth_plugins/mysql_clear_password.js
 var require_mysql_clear_password = __commonJS({
-  "node_modules/mysql2/lib/auth_plugins/mysql_clear_password.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/auth_plugins/mysql_clear_password.js"(exports, module) {
     "use strict";
     function bufferFromStr(str2) {
       return Buffer.from(`${str2}\0`);
@@ -16834,9 +16834,9 @@ var require_mysql_clear_password = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/auth_switch.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/auth_switch.js
 var require_auth_switch = __commonJS({
-  "node_modules/mysql2/lib/commands/auth_switch.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/auth_switch.js"(exports, module) {
     "use strict";
     var Packets = require_packets();
     var sha256_password = require_sha256_password();
@@ -16943,9 +16943,9 @@ var require_auth_switch = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/compressed_protocol.js
+// ../db-viewer-build/node_modules/mysql2/lib/compressed_protocol.js
 var require_compressed_protocol = __commonJS({
-  "node_modules/mysql2/lib/compressed_protocol.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/compressed_protocol.js"(exports, module) {
     "use strict";
     var zlib = __require("zlib");
     var PacketParser = require_packet_parser();
@@ -17144,9 +17144,9 @@ var require_compressed_protocol = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/client_handshake.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/client_handshake.js
 var require_client_handshake = __commonJS({
-  "node_modules/mysql2/lib/commands/client_handshake.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/client_handshake.js"(exports, module) {
     "use strict";
     var Command = require_command();
     var Packets = require_packets();
@@ -17510,9 +17510,9 @@ var require_client_handshake = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/server_handshake.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/server_handshake.js
 var require_server_handshake = __commonJS({
-  "node_modules/mysql2/lib/commands/server_handshake.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/server_handshake.js"(exports, module) {
     "use strict";
     var CommandCode = require_commands();
     var Errors = require_errors();
@@ -17700,9 +17700,9 @@ var require_server_handshake = __commonJS({
   }
 });
 
-// node_modules/is-property/is-property.js
+// ../db-viewer-build/node_modules/is-property/is-property.js
 var require_is_property = __commonJS({
-  "node_modules/is-property/is-property.js"(exports, module) {
+  "../db-viewer-build/node_modules/is-property/is-property.js"(exports, module) {
     "use strict";
     function isProperty(str2) {
       return /^[$A-Z\_a-z\xaa\xb5\xba\xc0-\xd6\xd8-\xf6\xf8-\u02c1\u02c6-\u02d1\u02e0-\u02e4\u02ec\u02ee\u0370-\u0374\u0376\u0377\u037a-\u037d\u0386\u0388-\u038a\u038c\u038e-\u03a1\u03a3-\u03f5\u03f7-\u0481\u048a-\u0527\u0531-\u0556\u0559\u0561-\u0587\u05d0-\u05ea\u05f0-\u05f2\u0620-\u064a\u066e\u066f\u0671-\u06d3\u06d5\u06e5\u06e6\u06ee\u06ef\u06fa-\u06fc\u06ff\u0710\u0712-\u072f\u074d-\u07a5\u07b1\u07ca-\u07ea\u07f4\u07f5\u07fa\u0800-\u0815\u081a\u0824\u0828\u0840-\u0858\u08a0\u08a2-\u08ac\u0904-\u0939\u093d\u0950\u0958-\u0961\u0971-\u0977\u0979-\u097f\u0985-\u098c\u098f\u0990\u0993-\u09a8\u09aa-\u09b0\u09b2\u09b6-\u09b9\u09bd\u09ce\u09dc\u09dd\u09df-\u09e1\u09f0\u09f1\u0a05-\u0a0a\u0a0f\u0a10\u0a13-\u0a28\u0a2a-\u0a30\u0a32\u0a33\u0a35\u0a36\u0a38\u0a39\u0a59-\u0a5c\u0a5e\u0a72-\u0a74\u0a85-\u0a8d\u0a8f-\u0a91\u0a93-\u0aa8\u0aaa-\u0ab0\u0ab2\u0ab3\u0ab5-\u0ab9\u0abd\u0ad0\u0ae0\u0ae1\u0b05-\u0b0c\u0b0f\u0b10\u0b13-\u0b28\u0b2a-\u0b30\u0b32\u0b33\u0b35-\u0b39\u0b3d\u0b5c\u0b5d\u0b5f-\u0b61\u0b71\u0b83\u0b85-\u0b8a\u0b8e-\u0b90\u0b92-\u0b95\u0b99\u0b9a\u0b9c\u0b9e\u0b9f\u0ba3\u0ba4\u0ba8-\u0baa\u0bae-\u0bb9\u0bd0\u0c05-\u0c0c\u0c0e-\u0c10\u0c12-\u0c28\u0c2a-\u0c33\u0c35-\u0c39\u0c3d\u0c58\u0c59\u0c60\u0c61\u0c85-\u0c8c\u0c8e-\u0c90\u0c92-\u0ca8\u0caa-\u0cb3\u0cb5-\u0cb9\u0cbd\u0cde\u0ce0\u0ce1\u0cf1\u0cf2\u0d05-\u0d0c\u0d0e-\u0d10\u0d12-\u0d3a\u0d3d\u0d4e\u0d60\u0d61\u0d7a-\u0d7f\u0d85-\u0d96\u0d9a-\u0db1\u0db3-\u0dbb\u0dbd\u0dc0-\u0dc6\u0e01-\u0e30\u0e32\u0e33\u0e40-\u0e46\u0e81\u0e82\u0e84\u0e87\u0e88\u0e8a\u0e8d\u0e94-\u0e97\u0e99-\u0e9f\u0ea1-\u0ea3\u0ea5\u0ea7\u0eaa\u0eab\u0ead-\u0eb0\u0eb2\u0eb3\u0ebd\u0ec0-\u0ec4\u0ec6\u0edc-\u0edf\u0f00\u0f40-\u0f47\u0f49-\u0f6c\u0f88-\u0f8c\u1000-\u102a\u103f\u1050-\u1055\u105a-\u105d\u1061\u1065\u1066\u106e-\u1070\u1075-\u1081\u108e\u10a0-\u10c5\u10c7\u10cd\u10d0-\u10fa\u10fc-\u1248\u124a-\u124d\u1250-\u1256\u1258\u125a-\u125d\u1260-\u1288\u128a-\u128d\u1290-\u12b0\u12b2-\u12b5\u12b8-\u12be\u12c0\u12c2-\u12c5\u12c8-\u12d6\u12d8-\u1310\u1312-\u1315\u1318-\u135a\u1380-\u138f\u13a0-\u13f4\u1401-\u166c\u166f-\u167f\u1681-\u169a\u16a0-\u16ea\u16ee-\u16f0\u1700-\u170c\u170e-\u1711\u1720-\u1731\u1740-\u1751\u1760-\u176c\u176e-\u1770\u1780-\u17b3\u17d7\u17dc\u1820-\u1877\u1880-\u18a8\u18aa\u18b0-\u18f5\u1900-\u191c\u1950-\u196d\u1970-\u1974\u1980-\u19ab\u19c1-\u19c7\u1a00-\u1a16\u1a20-\u1a54\u1aa7\u1b05-\u1b33\u1b45-\u1b4b\u1b83-\u1ba0\u1bae\u1baf\u1bba-\u1be5\u1c00-\u1c23\u1c4d-\u1c4f\u1c5a-\u1c7d\u1ce9-\u1cec\u1cee-\u1cf1\u1cf5\u1cf6\u1d00-\u1dbf\u1e00-\u1f15\u1f18-\u1f1d\u1f20-\u1f45\u1f48-\u1f4d\u1f50-\u1f57\u1f59\u1f5b\u1f5d\u1f5f-\u1f7d\u1f80-\u1fb4\u1fb6-\u1fbc\u1fbe\u1fc2-\u1fc4\u1fc6-\u1fcc\u1fd0-\u1fd3\u1fd6-\u1fdb\u1fe0-\u1fec\u1ff2-\u1ff4\u1ff6-\u1ffc\u2071\u207f\u2090-\u209c\u2102\u2107\u210a-\u2113\u2115\u2119-\u211d\u2124\u2126\u2128\u212a-\u212d\u212f-\u2139\u213c-\u213f\u2145-\u2149\u214e\u2160-\u2188\u2c00-\u2c2e\u2c30-\u2c5e\u2c60-\u2ce4\u2ceb-\u2cee\u2cf2\u2cf3\u2d00-\u2d25\u2d27\u2d2d\u2d30-\u2d67\u2d6f\u2d80-\u2d96\u2da0-\u2da6\u2da8-\u2dae\u2db0-\u2db6\u2db8-\u2dbe\u2dc0-\u2dc6\u2dc8-\u2dce\u2dd0-\u2dd6\u2dd8-\u2dde\u2e2f\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303c\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fc-\u30ff\u3105-\u312d\u3131-\u318e\u31a0-\u31ba\u31f0-\u31ff\u3400-\u4db5\u4e00-\u9fcc\ua000-\ua48c\ua4d0-\ua4fd\ua500-\ua60c\ua610-\ua61f\ua62a\ua62b\ua640-\ua66e\ua67f-\ua697\ua6a0-\ua6ef\ua717-\ua71f\ua722-\ua788\ua78b-\ua78e\ua790-\ua793\ua7a0-\ua7aa\ua7f8-\ua801\ua803-\ua805\ua807-\ua80a\ua80c-\ua822\ua840-\ua873\ua882-\ua8b3\ua8f2-\ua8f7\ua8fb\ua90a-\ua925\ua930-\ua946\ua960-\ua97c\ua984-\ua9b2\ua9cf\uaa00-\uaa28\uaa40-\uaa42\uaa44-\uaa4b\uaa60-\uaa76\uaa7a\uaa80-\uaaaf\uaab1\uaab5\uaab6\uaab9-\uaabd\uaac0\uaac2\uaadb-\uaadd\uaae0-\uaaea\uaaf2-\uaaf4\uab01-\uab06\uab09-\uab0e\uab11-\uab16\uab20-\uab26\uab28-\uab2e\uabc0-\uabe2\uac00-\ud7a3\ud7b0-\ud7c6\ud7cb-\ud7fb\uf900-\ufa6d\ufa70-\ufad9\ufb00-\ufb06\ufb13-\ufb17\ufb1d\ufb1f-\ufb28\ufb2a-\ufb36\ufb38-\ufb3c\ufb3e\ufb40\ufb41\ufb43\ufb44\ufb46-\ufbb1\ufbd3-\ufd3d\ufd50-\ufd8f\ufd92-\ufdc7\ufdf0-\ufdfb\ufe70-\ufe74\ufe76-\ufefc\uff21-\uff3a\uff41-\uff5a\uff66-\uffbe\uffc2-\uffc7\uffca-\uffcf\uffd2-\uffd7\uffda-\uffdc][$A-Z\_a-z\xaa\xb5\xba\xc0-\xd6\xd8-\xf6\xf8-\u02c1\u02c6-\u02d1\u02e0-\u02e4\u02ec\u02ee\u0370-\u0374\u0376\u0377\u037a-\u037d\u0386\u0388-\u038a\u038c\u038e-\u03a1\u03a3-\u03f5\u03f7-\u0481\u048a-\u0527\u0531-\u0556\u0559\u0561-\u0587\u05d0-\u05ea\u05f0-\u05f2\u0620-\u064a\u066e\u066f\u0671-\u06d3\u06d5\u06e5\u06e6\u06ee\u06ef\u06fa-\u06fc\u06ff\u0710\u0712-\u072f\u074d-\u07a5\u07b1\u07ca-\u07ea\u07f4\u07f5\u07fa\u0800-\u0815\u081a\u0824\u0828\u0840-\u0858\u08a0\u08a2-\u08ac\u0904-\u0939\u093d\u0950\u0958-\u0961\u0971-\u0977\u0979-\u097f\u0985-\u098c\u098f\u0990\u0993-\u09a8\u09aa-\u09b0\u09b2\u09b6-\u09b9\u09bd\u09ce\u09dc\u09dd\u09df-\u09e1\u09f0\u09f1\u0a05-\u0a0a\u0a0f\u0a10\u0a13-\u0a28\u0a2a-\u0a30\u0a32\u0a33\u0a35\u0a36\u0a38\u0a39\u0a59-\u0a5c\u0a5e\u0a72-\u0a74\u0a85-\u0a8d\u0a8f-\u0a91\u0a93-\u0aa8\u0aaa-\u0ab0\u0ab2\u0ab3\u0ab5-\u0ab9\u0abd\u0ad0\u0ae0\u0ae1\u0b05-\u0b0c\u0b0f\u0b10\u0b13-\u0b28\u0b2a-\u0b30\u0b32\u0b33\u0b35-\u0b39\u0b3d\u0b5c\u0b5d\u0b5f-\u0b61\u0b71\u0b83\u0b85-\u0b8a\u0b8e-\u0b90\u0b92-\u0b95\u0b99\u0b9a\u0b9c\u0b9e\u0b9f\u0ba3\u0ba4\u0ba8-\u0baa\u0bae-\u0bb9\u0bd0\u0c05-\u0c0c\u0c0e-\u0c10\u0c12-\u0c28\u0c2a-\u0c33\u0c35-\u0c39\u0c3d\u0c58\u0c59\u0c60\u0c61\u0c85-\u0c8c\u0c8e-\u0c90\u0c92-\u0ca8\u0caa-\u0cb3\u0cb5-\u0cb9\u0cbd\u0cde\u0ce0\u0ce1\u0cf1\u0cf2\u0d05-\u0d0c\u0d0e-\u0d10\u0d12-\u0d3a\u0d3d\u0d4e\u0d60\u0d61\u0d7a-\u0d7f\u0d85-\u0d96\u0d9a-\u0db1\u0db3-\u0dbb\u0dbd\u0dc0-\u0dc6\u0e01-\u0e30\u0e32\u0e33\u0e40-\u0e46\u0e81\u0e82\u0e84\u0e87\u0e88\u0e8a\u0e8d\u0e94-\u0e97\u0e99-\u0e9f\u0ea1-\u0ea3\u0ea5\u0ea7\u0eaa\u0eab\u0ead-\u0eb0\u0eb2\u0eb3\u0ebd\u0ec0-\u0ec4\u0ec6\u0edc-\u0edf\u0f00\u0f40-\u0f47\u0f49-\u0f6c\u0f88-\u0f8c\u1000-\u102a\u103f\u1050-\u1055\u105a-\u105d\u1061\u1065\u1066\u106e-\u1070\u1075-\u1081\u108e\u10a0-\u10c5\u10c7\u10cd\u10d0-\u10fa\u10fc-\u1248\u124a-\u124d\u1250-\u1256\u1258\u125a-\u125d\u1260-\u1288\u128a-\u128d\u1290-\u12b0\u12b2-\u12b5\u12b8-\u12be\u12c0\u12c2-\u12c5\u12c8-\u12d6\u12d8-\u1310\u1312-\u1315\u1318-\u135a\u1380-\u138f\u13a0-\u13f4\u1401-\u166c\u166f-\u167f\u1681-\u169a\u16a0-\u16ea\u16ee-\u16f0\u1700-\u170c\u170e-\u1711\u1720-\u1731\u1740-\u1751\u1760-\u176c\u176e-\u1770\u1780-\u17b3\u17d7\u17dc\u1820-\u1877\u1880-\u18a8\u18aa\u18b0-\u18f5\u1900-\u191c\u1950-\u196d\u1970-\u1974\u1980-\u19ab\u19c1-\u19c7\u1a00-\u1a16\u1a20-\u1a54\u1aa7\u1b05-\u1b33\u1b45-\u1b4b\u1b83-\u1ba0\u1bae\u1baf\u1bba-\u1be5\u1c00-\u1c23\u1c4d-\u1c4f\u1c5a-\u1c7d\u1ce9-\u1cec\u1cee-\u1cf1\u1cf5\u1cf6\u1d00-\u1dbf\u1e00-\u1f15\u1f18-\u1f1d\u1f20-\u1f45\u1f48-\u1f4d\u1f50-\u1f57\u1f59\u1f5b\u1f5d\u1f5f-\u1f7d\u1f80-\u1fb4\u1fb6-\u1fbc\u1fbe\u1fc2-\u1fc4\u1fc6-\u1fcc\u1fd0-\u1fd3\u1fd6-\u1fdb\u1fe0-\u1fec\u1ff2-\u1ff4\u1ff6-\u1ffc\u2071\u207f\u2090-\u209c\u2102\u2107\u210a-\u2113\u2115\u2119-\u211d\u2124\u2126\u2128\u212a-\u212d\u212f-\u2139\u213c-\u213f\u2145-\u2149\u214e\u2160-\u2188\u2c00-\u2c2e\u2c30-\u2c5e\u2c60-\u2ce4\u2ceb-\u2cee\u2cf2\u2cf3\u2d00-\u2d25\u2d27\u2d2d\u2d30-\u2d67\u2d6f\u2d80-\u2d96\u2da0-\u2da6\u2da8-\u2dae\u2db0-\u2db6\u2db8-\u2dbe\u2dc0-\u2dc6\u2dc8-\u2dce\u2dd0-\u2dd6\u2dd8-\u2dde\u2e2f\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303c\u3041-\u3096\u309d-\u309f\u30a1-\u30fa\u30fc-\u30ff\u3105-\u312d\u3131-\u318e\u31a0-\u31ba\u31f0-\u31ff\u3400-\u4db5\u4e00-\u9fcc\ua000-\ua48c\ua4d0-\ua4fd\ua500-\ua60c\ua610-\ua61f\ua62a\ua62b\ua640-\ua66e\ua67f-\ua697\ua6a0-\ua6ef\ua717-\ua71f\ua722-\ua788\ua78b-\ua78e\ua790-\ua793\ua7a0-\ua7aa\ua7f8-\ua801\ua803-\ua805\ua807-\ua80a\ua80c-\ua822\ua840-\ua873\ua882-\ua8b3\ua8f2-\ua8f7\ua8fb\ua90a-\ua925\ua930-\ua946\ua960-\ua97c\ua984-\ua9b2\ua9cf\uaa00-\uaa28\uaa40-\uaa42\uaa44-\uaa4b\uaa60-\uaa76\uaa7a\uaa80-\uaaaf\uaab1\uaab5\uaab6\uaab9-\uaabd\uaac0\uaac2\uaadb-\uaadd\uaae0-\uaaea\uaaf2-\uaaf4\uab01-\uab06\uab09-\uab0e\uab11-\uab16\uab20-\uab26\uab28-\uab2e\uabc0-\uabe2\uac00-\ud7a3\ud7b0-\ud7c6\ud7cb-\ud7fb\uf900-\ufa6d\ufa70-\ufad9\ufb00-\ufb06\ufb13-\ufb17\ufb1d\ufb1f-\ufb28\ufb2a-\ufb36\ufb38-\ufb3c\ufb3e\ufb40\ufb41\ufb43\ufb44\ufb46-\ufbb1\ufbd3-\ufd3d\ufd50-\ufd8f\ufd92-\ufdc7\ufdf0-\ufdfb\ufe70-\ufe74\ufe76-\ufefc\uff21-\uff3a\uff41-\uff5a\uff66-\uffbe\uffc2-\uffc7\uffca-\uffcf\uffd2-\uffd7\uffda-\uffdc0-9\u0300-\u036f\u0483-\u0487\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u0610-\u061a\u064b-\u0669\u0670\u06d6-\u06dc\u06df-\u06e4\u06e7\u06e8\u06ea-\u06ed\u06f0-\u06f9\u0711\u0730-\u074a\u07a6-\u07b0\u07c0-\u07c9\u07eb-\u07f3\u0816-\u0819\u081b-\u0823\u0825-\u0827\u0829-\u082d\u0859-\u085b\u08e4-\u08fe\u0900-\u0903\u093a-\u093c\u093e-\u094f\u0951-\u0957\u0962\u0963\u0966-\u096f\u0981-\u0983\u09bc\u09be-\u09c4\u09c7\u09c8\u09cb-\u09cd\u09d7\u09e2\u09e3\u09e6-\u09ef\u0a01-\u0a03\u0a3c\u0a3e-\u0a42\u0a47\u0a48\u0a4b-\u0a4d\u0a51\u0a66-\u0a71\u0a75\u0a81-\u0a83\u0abc\u0abe-\u0ac5\u0ac7-\u0ac9\u0acb-\u0acd\u0ae2\u0ae3\u0ae6-\u0aef\u0b01-\u0b03\u0b3c\u0b3e-\u0b44\u0b47\u0b48\u0b4b-\u0b4d\u0b56\u0b57\u0b62\u0b63\u0b66-\u0b6f\u0b82\u0bbe-\u0bc2\u0bc6-\u0bc8\u0bca-\u0bcd\u0bd7\u0be6-\u0bef\u0c01-\u0c03\u0c3e-\u0c44\u0c46-\u0c48\u0c4a-\u0c4d\u0c55\u0c56\u0c62\u0c63\u0c66-\u0c6f\u0c82\u0c83\u0cbc\u0cbe-\u0cc4\u0cc6-\u0cc8\u0cca-\u0ccd\u0cd5\u0cd6\u0ce2\u0ce3\u0ce6-\u0cef\u0d02\u0d03\u0d3e-\u0d44\u0d46-\u0d48\u0d4a-\u0d4d\u0d57\u0d62\u0d63\u0d66-\u0d6f\u0d82\u0d83\u0dca\u0dcf-\u0dd4\u0dd6\u0dd8-\u0ddf\u0df2\u0df3\u0e31\u0e34-\u0e3a\u0e47-\u0e4e\u0e50-\u0e59\u0eb1\u0eb4-\u0eb9\u0ebb\u0ebc\u0ec8-\u0ecd\u0ed0-\u0ed9\u0f18\u0f19\u0f20-\u0f29\u0f35\u0f37\u0f39\u0f3e\u0f3f\u0f71-\u0f84\u0f86\u0f87\u0f8d-\u0f97\u0f99-\u0fbc\u0fc6\u102b-\u103e\u1040-\u1049\u1056-\u1059\u105e-\u1060\u1062-\u1064\u1067-\u106d\u1071-\u1074\u1082-\u108d\u108f-\u109d\u135d-\u135f\u1712-\u1714\u1732-\u1734\u1752\u1753\u1772\u1773\u17b4-\u17d3\u17dd\u17e0-\u17e9\u180b-\u180d\u1810-\u1819\u18a9\u1920-\u192b\u1930-\u193b\u1946-\u194f\u19b0-\u19c0\u19c8\u19c9\u19d0-\u19d9\u1a17-\u1a1b\u1a55-\u1a5e\u1a60-\u1a7c\u1a7f-\u1a89\u1a90-\u1a99\u1b00-\u1b04\u1b34-\u1b44\u1b50-\u1b59\u1b6b-\u1b73\u1b80-\u1b82\u1ba1-\u1bad\u1bb0-\u1bb9\u1be6-\u1bf3\u1c24-\u1c37\u1c40-\u1c49\u1c50-\u1c59\u1cd0-\u1cd2\u1cd4-\u1ce8\u1ced\u1cf2-\u1cf4\u1dc0-\u1de6\u1dfc-\u1dff\u200c\u200d\u203f\u2040\u2054\u20d0-\u20dc\u20e1\u20e5-\u20f0\u2cef-\u2cf1\u2d7f\u2de0-\u2dff\u302a-\u302f\u3099\u309a\ua620-\ua629\ua66f\ua674-\ua67d\ua69f\ua6f0\ua6f1\ua802\ua806\ua80b\ua823-\ua827\ua880\ua881\ua8b4-\ua8c4\ua8d0-\ua8d9\ua8e0-\ua8f1\ua900-\ua909\ua926-\ua92d\ua947-\ua953\ua980-\ua983\ua9b3-\ua9c0\ua9d0-\ua9d9\uaa29-\uaa36\uaa43\uaa4c\uaa4d\uaa50-\uaa59\uaa7b\uaab0\uaab2-\uaab4\uaab7\uaab8\uaabe\uaabf\uaac1\uaaeb-\uaaef\uaaf5\uaaf6\uabe3-\uabea\uabec\uabed\uabf0-\uabf9\ufb1e\ufe00-\ufe0f\ufe20-\ufe26\ufe33\ufe34\ufe4d-\ufe4f\uff10-\uff19\uff3f]*$/.test(str2);
@@ -17711,9 +17711,9 @@ var require_is_property = __commonJS({
   }
 });
 
-// node_modules/generate-function/index.js
+// ../db-viewer-build/node_modules/generate-function/index.js
 var require_generate_function = __commonJS({
-  "node_modules/generate-function/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/generate-function/index.js"(exports, module) {
     var util = __require("util");
     var isProperty = require_is_property();
     var INDENT_START = /[\{\[]/;
@@ -17870,9 +17870,9 @@ var require_generate_function = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/parsers/text_parser.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/text_parser.js
 var require_text_parser = __commonJS({
-  "node_modules/mysql2/lib/parsers/text_parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/text_parser.js"(exports, module) {
     "use strict";
     var Types = require_types();
     var Charsets = require_charsets();
@@ -18053,9 +18053,9 @@ var require_text_parser = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/parsers/static_text_parser.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/static_text_parser.js
 var require_static_text_parser = __commonJS({
-  "node_modules/mysql2/lib/parsers/static_text_parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/static_text_parser.js"(exports, module) {
     "use strict";
     var Types = require_types();
     var Charsets = require_charsets();
@@ -18209,9 +18209,9 @@ var require_static_text_parser = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/query.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/query.js
 var require_query2 = __commonJS({
-  "node_modules/mysql2/lib/commands/query.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/query.js"(exports, module) {
     "use strict";
     var process10 = __require("process");
     var Timers = __require("timers");
@@ -18636,9 +18636,9 @@ var require_query2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/close_statement.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/close_statement.js
 var require_close_statement2 = __commonJS({
-  "node_modules/mysql2/lib/commands/close_statement.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/close_statement.js"(exports, module) {
     "use strict";
     var Command = require_command();
     var Packets = require_packets();
@@ -18656,9 +18656,9 @@ var require_close_statement2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/parsers/raw_binary_value.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/raw_binary_value.js
 var require_raw_binary_value = __commonJS({
-  "node_modules/mysql2/lib/parsers/raw_binary_value.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/raw_binary_value.js"(exports, module) {
     "use strict";
     var Types = require_types();
     var fixedWidths = /* @__PURE__ */ new Map([
@@ -18682,9 +18682,9 @@ var require_raw_binary_value = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/parsers/binary_parser.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/binary_parser.js
 var require_binary_parser = __commonJS({
-  "node_modules/mysql2/lib/parsers/binary_parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/binary_parser.js"(exports, module) {
     "use strict";
     var FieldFlags = require_field_flags();
     var Charsets = require_charsets();
@@ -18929,9 +18929,9 @@ var require_binary_parser = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/parsers/static_binary_parser.js
+// ../db-viewer-build/node_modules/mysql2/lib/parsers/static_binary_parser.js
 var require_static_binary_parser = __commonJS({
-  "node_modules/mysql2/lib/parsers/static_binary_parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/parsers/static_binary_parser.js"(exports, module) {
     "use strict";
     var FieldFlags = require_field_flags();
     var Charsets = require_charsets();
@@ -19134,9 +19134,9 @@ var require_static_binary_parser = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/execute.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/execute.js
 var require_execute2 = __commonJS({
-  "node_modules/mysql2/lib/commands/execute.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/execute.js"(exports, module) {
     "use strict";
     var Timers = __require("timers");
     var SqlString = require_lib();
@@ -19275,9 +19275,9 @@ var require_execute2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/prepare.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/prepare.js
 var require_prepare = __commonJS({
-  "node_modules/mysql2/lib/commands/prepare.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/prepare.js"(exports, module) {
     "use strict";
     var Packets = require_packets();
     var Command = require_command();
@@ -19430,9 +19430,9 @@ var require_prepare = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/ping.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/ping.js
 var require_ping = __commonJS({
-  "node_modules/mysql2/lib/commands/ping.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/ping.js"(exports, module) {
     "use strict";
     var Command = require_command();
     var CommandCode = require_commands();
@@ -19463,9 +19463,9 @@ var require_ping = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/register_slave.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/register_slave.js
 var require_register_slave2 = __commonJS({
-  "node_modules/mysql2/lib/commands/register_slave.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/register_slave.js"(exports, module) {
     "use strict";
     var Command = require_command();
     var Packets = require_packets();
@@ -19491,9 +19491,9 @@ var require_register_slave2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/packets/binlog_query_statusvars.js
+// ../db-viewer-build/node_modules/mysql2/lib/packets/binlog_query_statusvars.js
 var require_binlog_query_statusvars = __commonJS({
-  "node_modules/mysql2/lib/packets/binlog_query_statusvars.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/packets/binlog_query_statusvars.js"(exports, module) {
     "use strict";
     var keys = {
       FLAGS2: 0,
@@ -19603,9 +19603,9 @@ var require_binlog_query_statusvars = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/binlog_dump.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/binlog_dump.js
 var require_binlog_dump2 = __commonJS({
-  "node_modules/mysql2/lib/commands/binlog_dump.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/binlog_dump.js"(exports, module) {
     "use strict";
     var Command = require_command();
     var Packets = require_packets();
@@ -19700,9 +19700,9 @@ var require_binlog_dump2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/change_user.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/change_user.js
 var require_change_user2 = __commonJS({
-  "node_modules/mysql2/lib/commands/change_user.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/change_user.js"(exports, module) {
     "use strict";
     var Command = require_command();
     var Packets = require_packets();
@@ -19757,9 +19757,9 @@ var require_change_user2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/reset_connection.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/reset_connection.js
 var require_reset_connection2 = __commonJS({
-  "node_modules/mysql2/lib/commands/reset_connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/reset_connection.js"(exports, module) {
     "use strict";
     var Command = require_command();
     var Packets = require_packets();
@@ -19792,9 +19792,9 @@ var require_reset_connection2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/quit.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/quit.js
 var require_quit = __commonJS({
-  "node_modules/mysql2/lib/commands/quit.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/quit.js"(exports, module) {
     "use strict";
     var Command = require_command();
     var CommandCode = require_commands();
@@ -19823,9 +19823,9 @@ var require_quit = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/commands/index.js
+// ../db-viewer-build/node_modules/mysql2/lib/commands/index.js
 var require_commands2 = __commonJS({
-  "node_modules/mysql2/lib/commands/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/commands/index.js"(exports, module) {
     "use strict";
     var ClientHandshake = require_client_handshake();
     var ServerHandshake = require_server_handshake();
@@ -19856,9 +19856,9 @@ var require_commands2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/tls_secure_context.js
+// ../db-viewer-build/node_modules/mysql2/lib/tls_secure_context.js
 var require_tls_secure_context = __commonJS({
-  "node_modules/mysql2/lib/tls_secure_context.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/tls_secure_context.js"(exports, module) {
     "use strict";
     var Tls = __require("tls");
     var SECURE_CONTEXT_OPTIONS = Object.freeze([
@@ -19909,9 +19909,9 @@ var require_tls_secure_context = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/tls_session_cache.js
+// ../db-viewer-build/node_modules/mysql2/lib/tls_session_cache.js
 var require_tls_session_cache = __commonJS({
-  "node_modules/mysql2/lib/tls_session_cache.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/tls_session_cache.js"(exports, module) {
     "use strict";
     var { createLRU } = require_lib2();
     var {
@@ -19959,9 +19959,9 @@ var require_tls_session_cache = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/statement_cache.js
+// ../db-viewer-build/node_modules/mysql2/lib/statement_cache.js
 var require_statement_cache = __commonJS({
-  "node_modules/mysql2/lib/statement_cache.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/statement_cache.js"(exports, module) {
     "use strict";
     var { createLRU } = require_lib2();
     var INITIAL_CAPACITY = 16;
@@ -19986,9 +19986,9 @@ var require_statement_cache = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/pipelining.js
+// ../db-viewer-build/node_modules/mysql2/lib/pipelining.js
 var require_pipelining = __commonJS({
-  "node_modules/mysql2/lib/pipelining.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/pipelining.js"(exports, module) {
     "use strict";
     var ServerStatus = require_server_status();
     var SESSION_NEUTRAL_STATEMENT = /^\s*(?:SELECT|INSERT|UPDATE|DELETE|REPLACE|WITH|VALUES|TABLE|SHOW|DESCRIBE|DESC|EXPLAIN)\b/i;
@@ -20010,9 +20010,9 @@ var require_pipelining = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/tracing.js
+// ../db-viewer-build/node_modules/mysql2/lib/tracing.js
 var require_tracing = __commonJS({
-  "node_modules/mysql2/lib/tracing.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/tracing.js"(exports, module) {
     "use strict";
     var process10 = __require("process");
     var dc = (() => {
@@ -20069,9 +20069,9 @@ var require_tracing = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/base/connection.js
+// ../db-viewer-build/node_modules/mysql2/lib/base/connection.js
 var require_connection = __commonJS({
-  "node_modules/mysql2/lib/base/connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/base/connection.js"(exports, module) {
     "use strict";
     var Net = __require("net");
     var Tls = __require("tls");
@@ -21256,9 +21256,9 @@ var require_connection = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/promise/capture_local_err.js
+// ../db-viewer-build/node_modules/mysql2/lib/promise/capture_local_err.js
 var require_capture_local_err = __commonJS({
-  "node_modules/mysql2/lib/promise/capture_local_err.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/promise/capture_local_err.js"(exports, module) {
     "use strict";
     function captureStackHolder(constructorOpt) {
       const holder = {};
@@ -21276,9 +21276,9 @@ var require_capture_local_err = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/promise/make_done_cb.js
+// ../db-viewer-build/node_modules/mysql2/lib/promise/make_done_cb.js
 var require_make_done_cb = __commonJS({
-  "node_modules/mysql2/lib/promise/make_done_cb.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/promise/make_done_cb.js"(exports, module) {
     "use strict";
     var { applyCapturedStack } = require_capture_local_err();
     function makeDoneCb(resolve, reject, stackHolder) {
@@ -21295,9 +21295,9 @@ var require_make_done_cb = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/promise/prepared_statement_info.js
+// ../db-viewer-build/node_modules/mysql2/lib/promise/prepared_statement_info.js
 var require_prepared_statement_info = __commonJS({
-  "node_modules/mysql2/lib/promise/prepared_statement_info.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/promise/prepared_statement_info.js"(exports, module) {
     "use strict";
     var { captureStackHolder } = require_capture_local_err();
     var makeDoneCb = require_make_done_cb();
@@ -21329,9 +21329,9 @@ var require_prepared_statement_info = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/promise/inherit_events.js
+// ../db-viewer-build/node_modules/mysql2/lib/promise/inherit_events.js
 var require_inherit_events = __commonJS({
-  "node_modules/mysql2/lib/promise/inherit_events.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/promise/inherit_events.js"(exports, module) {
     "use strict";
     function inheritEvents(source, target, events) {
       const listeners = {};
@@ -21357,9 +21357,9 @@ var require_inherit_events = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/promise/connection.js
+// ../db-viewer-build/node_modules/mysql2/lib/promise/connection.js
 var require_connection2 = __commonJS({
-  "node_modules/mysql2/lib/promise/connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/promise/connection.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events").EventEmitter;
     var PromisePreparedStatementInfo = require_prepared_statement_info();
@@ -21567,9 +21567,9 @@ var require_connection2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/connection.js
+// ../db-viewer-build/node_modules/mysql2/lib/connection.js
 var require_connection3 = __commonJS({
-  "node_modules/mysql2/lib/connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/connection.js"(exports, module) {
     "use strict";
     var BaseConnection = require_connection();
     var Connection2 = class extends BaseConnection {
@@ -21582,9 +21582,9 @@ var require_connection3 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/promise/pool_connection.js
+// ../db-viewer-build/node_modules/mysql2/lib/promise/pool_connection.js
 var require_pool_connection = __commonJS({
-  "node_modules/mysql2/lib/promise/pool_connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/promise/pool_connection.js"(exports, module) {
     "use strict";
     var PromiseConnection = require_connection2();
     var PromisePoolConnection = class extends PromiseConnection {
@@ -21602,9 +21602,9 @@ var require_pool_connection = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/pool_connection.js
+// ../db-viewer-build/node_modules/mysql2/lib/pool_connection.js
 var require_pool_connection2 = __commonJS({
-  "node_modules/mysql2/lib/pool_connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/pool_connection.js"(exports, module) {
     "use strict";
     var Connection2 = require_connection3();
     var PoolConnection = class extends Connection2 {
@@ -21673,9 +21673,9 @@ var require_pool_connection2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/base/pool.js
+// ../db-viewer-build/node_modules/mysql2/lib/base/pool.js
 var require_pool = __commonJS({
-  "node_modules/mysql2/lib/base/pool.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/base/pool.js"(exports, module) {
     "use strict";
     var process10 = __require("process");
     var SqlString = require_lib();
@@ -22025,9 +22025,9 @@ var require_pool = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/promise/pool.js
+// ../db-viewer-build/node_modules/mysql2/lib/promise/pool.js
 var require_pool2 = __commonJS({
-  "node_modules/mysql2/lib/promise/pool.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/promise/pool.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events").EventEmitter;
     var {
@@ -22133,9 +22133,9 @@ var require_pool2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/pool.js
+// ../db-viewer-build/node_modules/mysql2/lib/pool.js
 var require_pool3 = __commonJS({
-  "node_modules/mysql2/lib/pool.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/pool.js"(exports, module) {
     "use strict";
     var BasePool = require_pool();
     var Pool2 = class extends BasePool {
@@ -22148,9 +22148,9 @@ var require_pool3 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/pool_config.js
+// ../db-viewer-build/node_modules/mysql2/lib/pool_config.js
 var require_pool_config = __commonJS({
-  "node_modules/mysql2/lib/pool_config.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/pool_config.js"(exports, module) {
     "use strict";
     var ConnectionConfig = require_connection_config();
     var PoolConfig = class {
@@ -22171,9 +22171,9 @@ var require_pool_config = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/pool_cluster.js
+// ../db-viewer-build/node_modules/mysql2/lib/pool_cluster.js
 var require_pool_cluster = __commonJS({
-  "node_modules/mysql2/lib/pool_cluster.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/pool_cluster.js"(exports, module) {
     "use strict";
     var process10 = __require("process");
     var Pool2 = require_pool3();
@@ -22500,9 +22500,9 @@ var require_pool_cluster = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/create_connection.js
+// ../db-viewer-build/node_modules/mysql2/lib/create_connection.js
 var require_create_connection = __commonJS({
-  "node_modules/mysql2/lib/create_connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/create_connection.js"(exports, module) {
     "use strict";
     var Connection2 = require_connection3();
     var ConnectionConfig = require_connection_config();
@@ -22513,9 +22513,9 @@ var require_create_connection = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/create_pool.js
+// ../db-viewer-build/node_modules/mysql2/lib/create_pool.js
 var require_create_pool = __commonJS({
-  "node_modules/mysql2/lib/create_pool.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/create_pool.js"(exports, module) {
     "use strict";
     var Pool2 = require_pool3();
     var PoolConfig = require_pool_config();
@@ -22526,9 +22526,9 @@ var require_create_pool = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/create_pool_cluster.js
+// ../db-viewer-build/node_modules/mysql2/lib/create_pool_cluster.js
 var require_create_pool_cluster = __commonJS({
-  "node_modules/mysql2/lib/create_pool_cluster.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/create_pool_cluster.js"(exports, module) {
     "use strict";
     var PoolCluster = require_pool_cluster();
     function createPoolCluster(config) {
@@ -22538,9 +22538,9 @@ var require_create_pool_cluster = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/promise/pool_cluster.js
+// ../db-viewer-build/node_modules/mysql2/lib/promise/pool_cluster.js
 var require_pool_cluster2 = __commonJS({
-  "node_modules/mysql2/lib/promise/pool_cluster.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/promise/pool_cluster.js"(exports, module) {
     "use strict";
     var { captureStackHolder } = require_capture_local_err();
     var PromisePoolConnection = require_pool_connection();
@@ -22593,9 +22593,9 @@ var require_pool_cluster2 = __commonJS({
   }
 });
 
-// node_modules/mysql2/lib/expand.js
+// ../db-viewer-build/node_modules/mysql2/lib/expand.js
 var require_expand = __commonJS({
-  "node_modules/mysql2/lib/expand.js"(exports, module) {
+  "../db-viewer-build/node_modules/mysql2/lib/expand.js"(exports, module) {
     "use strict";
     var SqlString = require_lib();
     var expand = (value, columns) => {
@@ -22610,9 +22610,9 @@ var require_expand = __commonJS({
   }
 });
 
-// node_modules/mysql2/promise.js
+// ../db-viewer-build/node_modules/mysql2/promise.js
 var require_promise = __commonJS({
-  "node_modules/mysql2/promise.js"(exports) {
+  "../db-viewer-build/node_modules/mysql2/promise.js"(exports) {
     "use strict";
     var SqlString = require_lib();
     var EventEmitter = __require("events").EventEmitter;
@@ -22759,9 +22759,9 @@ var require_promise = __commonJS({
   }
 });
 
-// node_modules/postgres-array/index.js
+// ../db-viewer-build/node_modules/postgres-array/index.js
 var require_postgres_array = __commonJS({
-  "node_modules/postgres-array/index.js"(exports) {
+  "../db-viewer-build/node_modules/postgres-array/index.js"(exports) {
     "use strict";
     exports.parse = function(source, transform) {
       return new ArrayParser(source, transform).parse();
@@ -22853,9 +22853,9 @@ var require_postgres_array = __commonJS({
   }
 });
 
-// node_modules/pg-types/lib/arrayParser.js
+// ../db-viewer-build/node_modules/pg-types/lib/arrayParser.js
 var require_arrayParser = __commonJS({
-  "node_modules/pg-types/lib/arrayParser.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg-types/lib/arrayParser.js"(exports, module) {
     var array = require_postgres_array();
     module.exports = {
       create: function(source, transform) {
@@ -22869,9 +22869,9 @@ var require_arrayParser = __commonJS({
   }
 });
 
-// node_modules/postgres-date/index.js
+// ../db-viewer-build/node_modules/postgres-date/index.js
 var require_postgres_date = __commonJS({
-  "node_modules/postgres-date/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/postgres-date/index.js"(exports, module) {
     "use strict";
     var DATE_TIME = /(\d{1,})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})(\.\d{1,})?.*?( BC)?$/;
     var DATE = /^(\d{1,})-(\d{2})-(\d{2})( BC)?$/;
@@ -22956,9 +22956,9 @@ var require_postgres_date = __commonJS({
   }
 });
 
-// node_modules/xtend/mutable.js
+// ../db-viewer-build/node_modules/xtend/mutable.js
 var require_mutable = __commonJS({
-  "node_modules/xtend/mutable.js"(exports, module) {
+  "../db-viewer-build/node_modules/xtend/mutable.js"(exports, module) {
     module.exports = extend;
     var hasOwnProperty = Object.prototype.hasOwnProperty;
     function extend(target) {
@@ -22975,9 +22975,9 @@ var require_mutable = __commonJS({
   }
 });
 
-// node_modules/postgres-interval/index.js
+// ../db-viewer-build/node_modules/postgres-interval/index.js
 var require_postgres_interval = __commonJS({
-  "node_modules/postgres-interval/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/postgres-interval/index.js"(exports, module) {
     "use strict";
     var extend = require_mutable();
     module.exports = PostgresInterval;
@@ -22985,7 +22985,7 @@ var require_postgres_interval = __commonJS({
       if (!(this instanceof PostgresInterval)) {
         return new PostgresInterval(raw);
       }
-      extend(this, parse(raw));
+      extend(this, parse2(raw));
     }
     var properties = ["seconds", "minutes", "hours", "days", "months", "years"];
     PostgresInterval.prototype.toPostgres = function() {
@@ -23046,7 +23046,7 @@ var require_postgres_interval = __commonJS({
       var microseconds = fraction + "000000".slice(fraction.length);
       return parseInt(microseconds, 10) / 1e3;
     }
-    function parse(interval) {
+    function parse2(interval) {
       if (!interval) return {};
       var matches = INTERVAL.exec(interval);
       var isNegative = matches[8] === "-";
@@ -23066,9 +23066,9 @@ var require_postgres_interval = __commonJS({
   }
 });
 
-// node_modules/postgres-bytea/index.js
+// ../db-viewer-build/node_modules/postgres-bytea/index.js
 var require_postgres_bytea = __commonJS({
-  "node_modules/postgres-bytea/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/postgres-bytea/index.js"(exports, module) {
     "use strict";
     var bufferFrom = Buffer.from || Buffer;
     module.exports = function parseBytea(input) {
@@ -23102,9 +23102,9 @@ var require_postgres_bytea = __commonJS({
   }
 });
 
-// node_modules/pg-types/lib/textParsers.js
+// ../db-viewer-build/node_modules/pg-types/lib/textParsers.js
 var require_textParsers = __commonJS({
-  "node_modules/pg-types/lib/textParsers.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg-types/lib/textParsers.js"(exports, module) {
     var array = require_postgres_array();
     var arrayParser = require_arrayParser();
     var parseDate = require_postgres_date();
@@ -23302,9 +23302,9 @@ var require_textParsers = __commonJS({
   }
 });
 
-// node_modules/pg-int8/index.js
+// ../db-viewer-build/node_modules/pg-int8/index.js
 var require_pg_int8 = __commonJS({
-  "node_modules/pg-int8/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg-int8/index.js"(exports, module) {
     "use strict";
     var BASE = 1e6;
     function readInt8(buffer) {
@@ -23382,9 +23382,9 @@ var require_pg_int8 = __commonJS({
   }
 });
 
-// node_modules/pg-types/lib/binaryParsers.js
+// ../db-viewer-build/node_modules/pg-types/lib/binaryParsers.js
 var require_binaryParsers = __commonJS({
-  "node_modules/pg-types/lib/binaryParsers.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg-types/lib/binaryParsers.js"(exports, module) {
     var parseInt64 = require_pg_int8();
     var parseBits = function(data, bits, offset, invert, callback) {
       offset = offset || 0;
@@ -23533,13 +23533,13 @@ var require_binaryParsers = __commonJS({
           console.log("ERROR: ElementType not implemented: " + elementType2);
         }
       };
-      var parse = function(dimension, elementType2) {
+      var parse2 = function(dimension, elementType2) {
         var array = [];
         var i2;
         if (dimension.length > 1) {
           var count = dimension.shift();
           for (i2 = 0; i2 < count; i2++) {
-            array[i2] = parse(dimension, elementType2);
+            array[i2] = parse2(dimension, elementType2);
           }
           dimension.unshift(count);
         } else {
@@ -23549,7 +23549,7 @@ var require_binaryParsers = __commonJS({
         }
         return array;
       };
-      return parse(dims, elementType);
+      return parse2(dims, elementType);
     };
     var parseText = function(value) {
       return value.toString("utf8");
@@ -23582,9 +23582,9 @@ var require_binaryParsers = __commonJS({
   }
 });
 
-// node_modules/pg-types/lib/builtins.js
+// ../db-viewer-build/node_modules/pg-types/lib/builtins.js
 var require_builtins = __commonJS({
-  "node_modules/pg-types/lib/builtins.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg-types/lib/builtins.js"(exports, module) {
     module.exports = {
       BOOL: 16,
       BYTEA: 17,
@@ -23650,9 +23650,9 @@ var require_builtins = __commonJS({
   }
 });
 
-// node_modules/pg-types/index.js
+// ../db-viewer-build/node_modules/pg-types/index.js
 var require_pg_types = __commonJS({
-  "node_modules/pg-types/index.js"(exports) {
+  "../db-viewer-build/node_modules/pg-types/index.js"(exports) {
     var textParsers = require_textParsers();
     var binaryParsers = require_binaryParsers();
     var arrayParser = require_arrayParser();
@@ -23691,9 +23691,9 @@ var require_pg_types = __commonJS({
   }
 });
 
-// node_modules/pg/lib/defaults.js
+// ../db-viewer-build/node_modules/pg/lib/defaults.js
 var require_defaults2 = __commonJS({
-  "node_modules/pg/lib/defaults.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/defaults.js"(exports, module) {
     "use strict";
     var user;
     try {
@@ -23760,9 +23760,9 @@ var require_defaults2 = __commonJS({
   }
 });
 
-// node_modules/pg/lib/utils.js
+// ../db-viewer-build/node_modules/pg/lib/utils.js
 var require_utils = __commonJS({
-  "node_modules/pg/lib/utils.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/utils.js"(exports, module) {
     "use strict";
     var defaults2 = require_defaults2();
     var nodeUtils = __require("util");
@@ -23924,9 +23924,9 @@ var require_utils = __commonJS({
   }
 });
 
-// node_modules/pg/lib/crypto/utils.js
+// ../db-viewer-build/node_modules/pg/lib/crypto/utils.js
 var require_utils2 = __commonJS({
-  "node_modules/pg/lib/crypto/utils.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/crypto/utils.js"(exports, module) {
     var nodeCrypto = __require("crypto");
     module.exports = {
       postgresMd5PasswordHash,
@@ -23975,9 +23975,9 @@ var require_utils2 = __commonJS({
   }
 });
 
-// node_modules/pg/lib/crypto/cert-signatures.js
+// ../db-viewer-build/node_modules/pg/lib/crypto/cert-signatures.js
 var require_cert_signatures = __commonJS({
-  "node_modules/pg/lib/crypto/cert-signatures.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/crypto/cert-signatures.js"(exports, module) {
     function x509Error(msg2, cert) {
       return new Error("SASL channel binding: " + msg2 + " when parsing public certificate " + cert.toString("base64"));
     }
@@ -24088,9 +24088,9 @@ var require_cert_signatures = __commonJS({
   }
 });
 
-// node_modules/pg/lib/crypto/sasl.js
+// ../db-viewer-build/node_modules/pg/lib/crypto/sasl.js
 var require_sasl = __commonJS({
-  "node_modules/pg/lib/crypto/sasl.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/crypto/sasl.js"(exports, module) {
     "use strict";
     var crypto = require_utils2();
     var { signatureAlgorithmHashFromCertificate } = require_cert_signatures();
@@ -24273,9 +24273,9 @@ var require_sasl = __commonJS({
   }
 });
 
-// node_modules/pg/lib/type-overrides.js
+// ../db-viewer-build/node_modules/pg/lib/type-overrides.js
 var require_type_overrides = __commonJS({
-  "node_modules/pg/lib/type-overrides.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/type-overrides.js"(exports, module) {
     "use strict";
     var types2 = require_pg_types();
     function TypeOverrides2(userTypes) {
@@ -24308,11 +24308,11 @@ var require_type_overrides = __commonJS({
   }
 });
 
-// node_modules/pg-connection-string/index.js
+// ../db-viewer-build/node_modules/pg-connection-string/index.js
 var require_pg_connection_string = __commonJS({
-  "node_modules/pg-connection-string/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg-connection-string/index.js"(exports, module) {
     "use strict";
-    function parse(str2, options = {}) {
+    function parse2(str2, options = {}) {
       if (str2.charAt(0) === "/") {
         const config2 = str2.split(" ");
         return { host: config2[0], database: config2[1] };
@@ -24474,7 +24474,7 @@ var require_pg_connection_string = __commonJS({
       return poolConfig;
     }
     function parseIntoClientConfig(str2) {
-      return toClientConfig(parse(str2));
+      return toClientConfig(parse2(str2));
     }
     function deprecatedSslModeWarning(sslmode) {
       if (!deprecatedSslModeWarning.warned && typeof process !== "undefined" && process.emitWarning) {
@@ -24489,20 +24489,20 @@ To prepare for this change:
 See https://www.postgresql.org/docs/current/libpq-ssl.html for libpq SSL mode definitions.`);
       }
     }
-    module.exports = parse;
-    parse.parse = parse;
-    parse.toClientConfig = toClientConfig;
-    parse.parseIntoClientConfig = parseIntoClientConfig;
+    module.exports = parse2;
+    parse2.parse = parse2;
+    parse2.toClientConfig = toClientConfig;
+    parse2.parseIntoClientConfig = parseIntoClientConfig;
   }
 });
 
-// node_modules/pg/lib/connection-parameters.js
+// ../db-viewer-build/node_modules/pg/lib/connection-parameters.js
 var require_connection_parameters = __commonJS({
-  "node_modules/pg/lib/connection-parameters.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/connection-parameters.js"(exports, module) {
     "use strict";
     var dns = __require("dns");
     var defaults2 = require_defaults2();
-    var parse = require_pg_connection_string().parse;
+    var parse2 = require_pg_connection_string().parse;
     var val = function(key, config, envVar) {
       if (config[key]) {
         return config[key];
@@ -24540,9 +24540,9 @@ var require_connection_parameters = __commonJS({
     };
     var ConnectionParameters = class {
       constructor(config) {
-        config = typeof config === "string" ? parse(config) : config || {};
+        config = typeof config === "string" ? parse2(config) : config || {};
         if (config.connectionString) {
-          config = Object.assign({}, config, parse(config.connectionString));
+          config = Object.assign({}, config, parse2(config.connectionString));
         }
         this.user = val("user", config);
         this.database = val("database", config);
@@ -24647,9 +24647,9 @@ var require_connection_parameters = __commonJS({
   }
 });
 
-// node_modules/pg/lib/result.js
+// ../db-viewer-build/node_modules/pg/lib/result.js
 var require_result = __commonJS({
-  "node_modules/pg/lib/result.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/result.js"(exports, module) {
     "use strict";
     var types2 = require_pg_types();
     var matchRegexp = /^([A-Za-z]+)(?: (\d+))?(?: (\d+))?/;
@@ -24738,9 +24738,9 @@ var require_result = __commonJS({
   }
 });
 
-// node_modules/pg/lib/query.js
+// ../db-viewer-build/node_modules/pg/lib/query.js
 var require_query3 = __commonJS({
-  "node_modules/pg/lib/query.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/query.js"(exports, module) {
     "use strict";
     var { EventEmitter } = __require("events");
     var Result2 = require_result();
@@ -24940,9 +24940,9 @@ var require_query3 = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/messages.js
+// ../db-viewer-build/node_modules/pg-protocol/dist/messages.js
 var require_messages = __commonJS({
-  "node_modules/pg-protocol/dist/messages.js"(exports) {
+  "../db-viewer-build/node_modules/pg-protocol/dist/messages.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.NoticeMessage = exports.DataRowMessage = exports.CommandCompleteMessage = exports.ReadyForQueryMessage = exports.NotificationResponseMessage = exports.BackendKeyDataMessage = exports.AuthenticationMD5Password = exports.ParameterStatusMessage = exports.ParameterDescriptionMessage = exports.RowDescriptionMessage = exports.Field = exports.CopyResponse = exports.CopyDataMessage = exports.DatabaseError = exports.copyDone = exports.emptyQuery = exports.replicationStart = exports.portalSuspended = exports.noData = exports.closeComplete = exports.bindComplete = exports.parseComplete = void 0;
@@ -25105,9 +25105,9 @@ var require_messages = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/buffer-writer.js
+// ../db-viewer-build/node_modules/pg-protocol/dist/buffer-writer.js
 var require_buffer_writer = __commonJS({
-  "node_modules/pg-protocol/dist/buffer-writer.js"(exports) {
+  "../db-viewer-build/node_modules/pg-protocol/dist/buffer-writer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Writer = void 0;
@@ -25218,9 +25218,9 @@ var require_buffer_writer = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/serializer.js
+// ../db-viewer-build/node_modules/pg-protocol/dist/serializer.js
 var require_serializer = __commonJS({
-  "node_modules/pg-protocol/dist/serializer.js"(exports) {
+  "../db-viewer-build/node_modules/pg-protocol/dist/serializer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.serialize = void 0;
@@ -25268,7 +25268,7 @@ var require_serializer = __commonJS({
       );
     };
     var emptyArray = [];
-    var parse = (query2) => {
+    var parse2 = (query2) => {
       const name = query2.name || "";
       if (name.length > 63) {
         console.error("Warning! Postgres only supports 63 characters for query names.");
@@ -25415,7 +25415,7 @@ var require_serializer = __commonJS({
       sendSASLInitialResponseMessage,
       sendSCRAMClientFinalMessage,
       query,
-      parse,
+      parse: parse2,
       bind,
       execute,
       describe,
@@ -25432,9 +25432,9 @@ var require_serializer = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/buffer-reader.js
+// ../db-viewer-build/node_modules/pg-protocol/dist/buffer-reader.js
 var require_buffer_reader = __commonJS({
-  "node_modules/pg-protocol/dist/buffer-reader.js"(exports) {
+  "../db-viewer-build/node_modules/pg-protocol/dist/buffer-reader.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.BufferReader = void 0;
@@ -25491,9 +25491,9 @@ var require_buffer_reader = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/parser.js
+// ../db-viewer-build/node_modules/pg-protocol/dist/parser.js
 var require_parser = __commonJS({
-  "node_modules/pg-protocol/dist/parser.js"(exports) {
+  "../db-viewer-build/node_modules/pg-protocol/dist/parser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Parser = void 0;
@@ -25798,13 +25798,13 @@ var require_parser = __commonJS({
   }
 });
 
-// node_modules/pg-protocol/dist/index.js
+// ../db-viewer-build/node_modules/pg-protocol/dist/index.js
 var require_dist = __commonJS({
-  "node_modules/pg-protocol/dist/index.js"(exports) {
+  "../db-viewer-build/node_modules/pg-protocol/dist/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.DatabaseError = exports.serialize = void 0;
-    exports.parse = parse;
+    exports.parse = parse2;
     var messages_1 = require_messages();
     Object.defineProperty(exports, "DatabaseError", { enumerable: true, get: function() {
       return messages_1.DatabaseError;
@@ -25814,7 +25814,7 @@ var require_dist = __commonJS({
       return serializer_1.serialize;
     } });
     var parser_1 = require_parser();
-    function parse(stream, callback) {
+    function parse2(stream, callback) {
       const parser = new parser_1.Parser();
       stream.on("data", (buffer) => parser.parse(buffer, callback));
       return new Promise((resolve) => stream.on("end", () => resolve()));
@@ -25822,18 +25822,18 @@ var require_dist = __commonJS({
   }
 });
 
-// node_modules/pg-cloudflare/dist/empty.js
+// ../db-viewer-build/node_modules/pg-cloudflare/dist/empty.js
 var require_empty = __commonJS({
-  "node_modules/pg-cloudflare/dist/empty.js"(exports) {
+  "../db-viewer-build/node_modules/pg-cloudflare/dist/empty.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.default = {};
   }
 });
 
-// node_modules/pg/lib/stream.js
+// ../db-viewer-build/node_modules/pg/lib/stream.js
 var require_stream = __commonJS({
-  "node_modules/pg/lib/stream.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/stream.js"(exports, module) {
     var { getStream, getSecureStream } = getStreamFuncs();
     module.exports = {
       /**
@@ -25897,12 +25897,12 @@ var require_stream = __commonJS({
   }
 });
 
-// node_modules/pg/lib/connection.js
+// ../db-viewer-build/node_modules/pg/lib/connection.js
 var require_connection4 = __commonJS({
-  "node_modules/pg/lib/connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/connection.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events").EventEmitter;
-    var { parse, serialize } = require_dist();
+    var { parse: parse2, serialize } = require_dist();
     var stream = require_stream();
     var { getStream } = stream;
     var flushBuffer = serialize.flush();
@@ -26008,7 +26008,7 @@ var require_connection4 = __commonJS({
         self2.emit("sslconnect");
       }
       attachListeners(stream2) {
-        parse(stream2, (msg2) => {
+        parse2(stream2, (msg2) => {
           const eventName = msg2.name === "error" ? "errorMessage" : msg2.name;
           if (this._emitMessage) {
             this.emit("message", msg2);
@@ -26099,9 +26099,9 @@ var require_connection4 = __commonJS({
   }
 });
 
-// node_modules/split2/index.js
+// ../db-viewer-build/node_modules/split2/index.js
 var require_split2 = __commonJS({
-  "node_modules/split2/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/split2/index.js"(exports, module) {
     "use strict";
     var { Transform } = __require("stream");
     var { StringDecoder } = __require("string_decoder");
@@ -26200,9 +26200,9 @@ var require_split2 = __commonJS({
   }
 });
 
-// node_modules/pgpass/lib/helper.js
+// ../db-viewer-build/node_modules/pgpass/lib/helper.js
 var require_helper = __commonJS({
-  "node_modules/pgpass/lib/helper.js"(exports, module) {
+  "../db-viewer-build/node_modules/pgpass/lib/helper.js"(exports, module) {
     "use strict";
     var path3 = __require("path");
     var Stream = __require("stream").Stream;
@@ -26371,9 +26371,9 @@ var require_helper = __commonJS({
   }
 });
 
-// node_modules/pgpass/lib/index.js
+// ../db-viewer-build/node_modules/pgpass/lib/index.js
 var require_lib5 = __commonJS({
-  "node_modules/pgpass/lib/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/pgpass/lib/index.js"(exports, module) {
     "use strict";
     var path3 = __require("path");
     var fs6 = __require("fs");
@@ -26392,9 +26392,9 @@ var require_lib5 = __commonJS({
   }
 });
 
-// node_modules/pg/lib/client.js
+// ../db-viewer-build/node_modules/pg/lib/client.js
 var require_client2 = __commonJS({
-  "node_modules/pg/lib/client.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/client.js"(exports, module) {
     var EventEmitter = __require("events").EventEmitter;
     var utils = require_utils();
     var nodeUtils = __require("util");
@@ -27089,9 +27089,9 @@ var require_client2 = __commonJS({
   }
 });
 
-// node_modules/pg-pool/index.js
+// ../db-viewer-build/node_modules/pg-pool/index.js
 var require_pg_pool = __commonJS({
-  "node_modules/pg-pool/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg-pool/index.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events").EventEmitter;
     var NOOP = function() {
@@ -27515,9 +27515,9 @@ var require_pg_pool = __commonJS({
   }
 });
 
-// node_modules/pg/lib/native/query.js
+// ../db-viewer-build/node_modules/pg/lib/native/query.js
 var require_query4 = __commonJS({
-  "node_modules/pg/lib/native/query.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/native/query.js"(exports, module) {
     "use strict";
     var EventEmitter = __require("events").EventEmitter;
     var util = __require("util");
@@ -27658,9 +27658,9 @@ var require_query4 = __commonJS({
   }
 });
 
-// node_modules/pg/lib/native/client.js
+// ../db-viewer-build/node_modules/pg/lib/native/client.js
 var require_client3 = __commonJS({
-  "node_modules/pg/lib/native/client.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/native/client.js"(exports, module) {
     var nodeUtils = __require("util");
     var Native;
     try {
@@ -27996,17 +27996,17 @@ var require_client3 = __commonJS({
   }
 });
 
-// node_modules/pg/lib/native/index.js
+// ../db-viewer-build/node_modules/pg/lib/native/index.js
 var require_native = __commonJS({
-  "node_modules/pg/lib/native/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/native/index.js"(exports, module) {
     "use strict";
     module.exports = require_client3();
   }
 });
 
-// node_modules/pg/lib/index.js
+// ../db-viewer-build/node_modules/pg/lib/index.js
 var require_lib6 = __commonJS({
-  "node_modules/pg/lib/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg/lib/index.js"(exports, module) {
     "use strict";
     var Client2 = require_client2();
     var defaults2 = require_defaults2();
@@ -28070,9 +28070,9 @@ var require_lib6 = __commonJS({
   }
 });
 
-// node_modules/pg-cursor/index.js
+// ../db-viewer-build/node_modules/pg-cursor/index.js
 var require_pg_cursor = __commonJS({
-  "node_modules/pg-cursor/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/pg-cursor/index.js"(exports, module) {
     "use strict";
     var Result2 = require_result();
     var prepare = require_utils().prepareValue;
@@ -28284,9 +28284,9 @@ var require_pg_cursor = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/version.js
+// ../db-viewer-build/node_modules/oracledb/lib/version.js
 var require_version = __commonJS({
-  "node_modules/oracledb/lib/version.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/version.js"(exports, module) {
     module.exports = {
       VERSION_MAJOR: 6,
       VERSION_MINOR: 10,
@@ -28296,9 +28296,9 @@ var require_version = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/constants.js
+// ../db-viewer-build/node_modules/oracledb/lib/constants.js
 var require_constants = __commonJS({
-  "node_modules/oracledb/lib/constants.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/constants.js"(exports, module) {
     "use strict";
     var version = require_version();
     var VERSION_STRING = version.VERSION_MAJOR + "." + version.VERSION_MINOR + "." + version.VERSION_PATCH + version.VERSION_SUFFIX;
@@ -28444,9 +28444,9 @@ var require_constants = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/types.js
+// ../db-viewer-build/node_modules/oracledb/lib/types.js
 var require_types2 = __commonJS({
-  "node_modules/oracledb/lib/types.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/types.js"(exports, module) {
     "use strict";
     var constants = require_constants();
     var errors = require_errors2();
@@ -29022,9 +29022,9 @@ var require_types2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/datahandlers/constants.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/datahandlers/constants.js
 var require_constants2 = __commonJS({
-  "node_modules/oracledb/lib/impl/datahandlers/constants.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/datahandlers/constants.js"(exports, module) {
     "use strict";
     var constants = require_constants();
     module.exports = {
@@ -29103,9 +29103,9 @@ var require_constants2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/datahandlers/buffer.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/datahandlers/buffer.js
 var require_buffer = __commonJS({
-  "node_modules/oracledb/lib/impl/datahandlers/buffer.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/datahandlers/buffer.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants2();
@@ -30178,9 +30178,9 @@ var require_buffer = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/datahandlers/vector.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/datahandlers/vector.js
 var require_vector = __commonJS({
-  "node_modules/oracledb/lib/impl/datahandlers/vector.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/datahandlers/vector.js"(exports, module) {
     "use strict";
     var { BaseBuffer, GrowableBuffer } = require_buffer();
     var { Buffer: Buffer3 } = __require("buffer");
@@ -30322,9 +30322,9 @@ var require_vector = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/settings.js
+// ../db-viewer-build/node_modules/oracledb/lib/settings.js
 var require_settings = __commonJS({
-  "node_modules/oracledb/lib/settings.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/settings.js"(exports, module) {
     "use strict";
     var constants = require_constants();
     var errors = require_errors2();
@@ -30503,9 +30503,9 @@ var require_settings = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/errors.js
+// ../db-viewer-build/node_modules/oracledb/lib/errors.js
 var require_errors2 = __commonJS({
-  "node_modules/oracledb/lib/errors.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/errors.js"(exports, module) {
     "use strict";
     var util = __require("util");
     var ERR_PREFIX = "NJS";
@@ -31930,9 +31930,9 @@ Help: https://docs.oracle.com/error-help/db/ora-${err.errorNum.toString().padSta
   }
 });
 
-// node_modules/oracledb/lib/traceHandler.js
+// ../db-viewer-build/node_modules/oracledb/lib/traceHandler.js
 var require_traceHandler = __commonJS({
-  "node_modules/oracledb/lib/traceHandler.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/traceHandler.js"(exports, module) {
     "use strict";
     var TraceHandlerBase = class {
       constructor() {
@@ -31990,9 +31990,9 @@ var require_traceHandler = __commonJS({
   }
 });
 
-// node_modules/oracledb/package.json
+// ../db-viewer-build/node_modules/oracledb/package.json
 var require_package2 = __commonJS({
-  "node_modules/oracledb/package.json"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/package.json"(exports, module) {
     module.exports = {
       name: "oracledb",
       version: "6.10.0",
@@ -32044,9 +32044,9 @@ var require_package2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/util.js
+// ../db-viewer-build/node_modules/oracledb/lib/util.js
 var require_util = __commonJS({
-  "node_modules/oracledb/lib/util.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/util.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var errors = require_errors2();
@@ -32570,9 +32570,9 @@ var require_util = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/aqDeqOptions.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/aqDeqOptions.js
 var require_aqDeqOptions = __commonJS({
-  "node_modules/oracledb/lib/impl/aqDeqOptions.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/aqDeqOptions.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var AqDeqOptionsImpl = class {
@@ -32733,9 +32733,9 @@ var require_aqDeqOptions = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/aqEnqOptions.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/aqEnqOptions.js
 var require_aqEnqOptions = __commonJS({
-  "node_modules/oracledb/lib/impl/aqEnqOptions.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/aqEnqOptions.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var AqEnqOptionsImpl = class {
@@ -32792,9 +32792,9 @@ var require_aqEnqOptions = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/aqMessage.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/aqMessage.js
 var require_aqMessage = __commonJS({
-  "node_modules/oracledb/lib/impl/aqMessage.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/aqMessage.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var AqMessageImpl = class {
@@ -32891,9 +32891,9 @@ var require_aqMessage = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/base.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/base.js
 var require_base = __commonJS({
-  "node_modules/oracledb/lib/impl/base.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/base.js"(exports, module) {
     "use strict";
     var BaseImpl = class {
       //---------------------------------------------------------------------------
@@ -32912,9 +32912,9 @@ var require_base = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/aqQueue.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/aqQueue.js
 var require_aqQueue = __commonJS({
-  "node_modules/oracledb/lib/impl/aqQueue.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/aqQueue.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var BaseImpl = require_base();
@@ -32965,9 +32965,9 @@ var require_aqQueue = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/dbObject.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/dbObject.js
 var require_dbObject = __commonJS({
-  "node_modules/oracledb/lib/impl/dbObject.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/dbObject.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var DbObjectImpl = class {
@@ -33083,9 +33083,9 @@ var require_dbObject = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/connection.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/connection.js
 var require_connection5 = __commonJS({
-  "node_modules/oracledb/lib/impl/connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/connection.js"(exports, module) {
     "use strict";
     var settings2 = require_settings();
     var errors = require_errors2();
@@ -33659,9 +33659,9 @@ var require_connection5 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/lob.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/lob.js
 var require_lob = __commonJS({
-  "node_modules/oracledb/lib/impl/lob.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/lob.js"(exports, module) {
     "use strict";
     var ConnectionImpl = require_connection5();
     var errors = require_errors2();
@@ -33740,9 +33740,9 @@ var require_lob = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/pool.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/pool.js
 var require_pool4 = __commonJS({
-  "node_modules/oracledb/lib/impl/pool.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/pool.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var nodbUtil = require_util();
@@ -33926,9 +33926,9 @@ var require_pool4 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/future.js
+// ../db-viewer-build/node_modules/oracledb/lib/future.js
 var require_future = __commonJS({
-  "node_modules/oracledb/lib/future.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/future.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var Future = class {
@@ -33951,9 +33951,9 @@ var require_future = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/lob.js
+// ../db-viewer-build/node_modules/oracledb/lib/lob.js
 var require_lob2 = __commonJS({
-  "node_modules/oracledb/lib/lob.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/lob.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var { Duplex } = __require("stream");
@@ -34219,9 +34219,9 @@ var require_lob2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/datahandlers/oson.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/datahandlers/oson.js
 var require_oson = __commonJS({
-  "node_modules/oracledb/lib/impl/datahandlers/oson.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/datahandlers/oson.js"(exports, module) {
     "use strict";
     var { BaseBuffer, GrowableBuffer } = require_buffer();
     var { Buffer: Buffer3 } = __require("buffer");
@@ -34895,9 +34895,9 @@ var require_oson = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/resultset.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/resultset.js
 var require_resultset = __commonJS({
-  "node_modules/oracledb/lib/impl/resultset.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/resultset.js"(exports, module) {
     "use strict";
     var constants = require_constants();
     var errors = require_errors2();
@@ -35134,9 +35134,9 @@ var require_resultset = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/sodaCollection.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/sodaCollection.js
 var require_sodaCollection = __commonJS({
-  "node_modules/oracledb/lib/impl/sodaCollection.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/sodaCollection.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var BaseImpl = require_base();
@@ -35270,9 +35270,9 @@ var require_sodaCollection = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/sodaDatabase.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/sodaDatabase.js
 var require_sodaDatabase = __commonJS({
-  "node_modules/oracledb/lib/impl/sodaDatabase.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/sodaDatabase.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var BaseImpl = require_base();
@@ -35323,9 +35323,9 @@ var require_sodaDatabase = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/sodaDocCursor.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/sodaDocCursor.js
 var require_sodaDocCursor = __commonJS({
-  "node_modules/oracledb/lib/impl/sodaDocCursor.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/sodaDocCursor.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var BaseImpl = require_base();
@@ -35360,9 +35360,9 @@ var require_sodaDocCursor = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/sodaDocument.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/sodaDocument.js
 var require_sodaDocument = __commonJS({
-  "node_modules/oracledb/lib/impl/sodaDocument.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/sodaDocument.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var SodaDocumentImpl = class {
@@ -35419,9 +35419,9 @@ var require_sodaDocument = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/sodaOperation.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/sodaOperation.js
 var require_sodaOperation = __commonJS({
-  "node_modules/oracledb/lib/impl/sodaOperation.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/sodaOperation.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var BaseImpl = require_base();
@@ -35497,9 +35497,9 @@ var require_sodaOperation = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/impl/index.js
+// ../db-viewer-build/node_modules/oracledb/lib/impl/index.js
 var require_impl = __commonJS({
-  "node_modules/oracledb/lib/impl/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/impl/index.js"(exports, module) {
     "use strict";
     var AqDeqOptionsImpl = require_aqDeqOptions();
     var AqEnqOptionsImpl = require_aqEnqOptions();
@@ -35534,9 +35534,9 @@ var require_impl = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/aqDeqOptions.js
+// ../db-viewer-build/node_modules/oracledb/lib/aqDeqOptions.js
 var require_aqDeqOptions2 = __commonJS({
-  "node_modules/oracledb/lib/aqDeqOptions.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/aqDeqOptions.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants();
@@ -35670,9 +35670,9 @@ var require_aqDeqOptions2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/aqEnqOptions.js
+// ../db-viewer-build/node_modules/oracledb/lib/aqEnqOptions.js
 var require_aqEnqOptions2 = __commonJS({
-  "node_modules/oracledb/lib/aqEnqOptions.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/aqEnqOptions.js"(exports, module) {
     "use strict";
     var constants = require_constants();
     var errors = require_errors2();
@@ -35718,9 +35718,9 @@ var require_aqEnqOptions2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/aqMessage.js
+// ../db-viewer-build/node_modules/oracledb/lib/aqMessage.js
 var require_aqMessage2 = __commonJS({
-  "node_modules/oracledb/lib/aqMessage.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/aqMessage.js"(exports, module) {
     "use strict";
     var DbObjectImpl = require_dbObject();
     var AqMessage = class {
@@ -35831,9 +35831,9 @@ var require_aqMessage2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/constants.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/constants.js
 var require_constants3 = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/constants.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/constants.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants();
@@ -36617,9 +36617,9 @@ var require_constants3 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/utils.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/utils.js
 var require_utils3 = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/utils.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/utils.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants3();
@@ -36670,9 +36670,9 @@ var require_utils3 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/queryStream.js
+// ../db-viewer-build/node_modules/oracledb/lib/queryStream.js
 var require_queryStream = __commonJS({
-  "node_modules/oracledb/lib/queryStream.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/queryStream.js"(exports, module) {
     "use strict";
     var process10 = __require("process");
     var { Readable } = __require("stream");
@@ -36745,9 +36745,9 @@ var require_queryStream = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/resultset.js
+// ../db-viewer-build/node_modules/oracledb/lib/resultset.js
 var require_resultset2 = __commonJS({
-  "node_modules/oracledb/lib/resultset.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/resultset.js"(exports, module) {
     "use strict";
     var QueryStream = require_queryStream();
     var BaseDbObject = require_dbObject2();
@@ -37040,9 +37040,9 @@ var require_resultset2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/transformer.js
+// ../db-viewer-build/node_modules/oracledb/lib/transformer.js
 var require_transformer = __commonJS({
-  "node_modules/oracledb/lib/transformer.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/transformer.js"(exports, module) {
     "use strict";
     var BaseDbObject = require_dbObject2();
     var { Buffer: Buffer3 } = __require("buffer");
@@ -37252,9 +37252,9 @@ var require_transformer = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/dbObject.js
+// ../db-viewer-build/node_modules/oracledb/lib/dbObject.js
 var require_dbObject2 = __commonJS({
-  "node_modules/oracledb/lib/dbObject.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/dbObject.js"(exports, module) {
     "use strict";
     var Lob = require_lob2();
     var impl = require_impl();
@@ -37789,9 +37789,9 @@ var require_dbObject2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/aqQueue.js
+// ../db-viewer-build/node_modules/oracledb/lib/aqQueue.js
 var require_aqQueue2 = __commonJS({
-  "node_modules/oracledb/lib/aqQueue.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/aqQueue.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var errors = require_errors2();
@@ -38052,9 +38052,9 @@ var require_aqQueue2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/sodaDocument.js
+// ../db-viewer-build/node_modules/oracledb/lib/sodaDocument.js
 var require_sodaDocument2 = __commonJS({
-  "node_modules/oracledb/lib/sodaDocument.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/sodaDocument.js"(exports, module) {
     "use strict";
     var SodaDocument = class {
       //---------------------------------------------------------------------------
@@ -38141,9 +38141,9 @@ var require_sodaDocument2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/sodaDocCursor.js
+// ../db-viewer-build/node_modules/oracledb/lib/sodaDocCursor.js
 var require_sodaDocCursor2 = __commonJS({
-  "node_modules/oracledb/lib/sodaDocCursor.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/sodaDocCursor.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var nodbUtil = require_util();
@@ -38197,9 +38197,9 @@ var require_sodaDocCursor2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/sodaOperation.js
+// ../db-viewer-build/node_modules/oracledb/lib/sodaOperation.js
 var require_sodaOperation2 = __commonJS({
-  "node_modules/oracledb/lib/sodaOperation.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/sodaOperation.js"(exports, module) {
     "use strict";
     var SodaDocCursor = require_sodaDocCursor2();
     var SodaDocument = require_sodaDocument2();
@@ -38389,9 +38389,9 @@ var require_sodaOperation2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/sodaCollection.js
+// ../db-viewer-build/node_modules/oracledb/lib/sodaCollection.js
 var require_sodaCollection2 = __commonJS({
-  "node_modules/oracledb/lib/sodaCollection.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/sodaCollection.js"(exports, module) {
     "use strict";
     var SodaDocument = require_sodaDocument2();
     var SodaOperation = require_sodaOperation2();
@@ -38623,9 +38623,9 @@ var require_sodaCollection2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/sodaDatabase.js
+// ../db-viewer-build/node_modules/oracledb/lib/sodaDatabase.js
 var require_sodaDatabase2 = __commonJS({
-  "node_modules/oracledb/lib/sodaDatabase.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/sodaDatabase.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var SodaCollection = require_sodaCollection2();
@@ -38767,9 +38767,9 @@ var require_sodaDatabase2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/connection.js
+// ../db-viewer-build/node_modules/oracledb/lib/connection.js
 var require_connection6 = __commonJS({
-  "node_modules/oracledb/lib/connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/connection.js"(exports, module) {
     "use strict";
     var AqQueue = require_aqQueue2();
     var BaseDbObject = require_dbObject2();
@@ -40351,9 +40351,9 @@ var require_connection6 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/poolStatistics.js
+// ../db-viewer-build/node_modules/oracledb/lib/poolStatistics.js
 var require_poolStatistics = __commonJS({
-  "node_modules/oracledb/lib/poolStatistics.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/poolStatistics.js"(exports, module) {
     "use strict";
     var process10 = __require("process");
     var settings2 = require_settings();
@@ -40469,9 +40469,9 @@ var require_poolStatistics = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/pool.js
+// ../db-viewer-build/node_modules/oracledb/lib/pool.js
 var require_pool5 = __commonJS({
-  "node_modules/oracledb/lib/pool.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/pool.js"(exports, module) {
     "use strict";
     var Connection2 = require_connection6();
     var EventEmitter = __require("events");
@@ -41196,9 +41196,9 @@ var require_pool5 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/base.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/base.js
 var require_base2 = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/base.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/base.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants3();
@@ -41681,9 +41681,9 @@ var require_base2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/lobOp.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/lobOp.js
 var require_lobOp = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/lobOp.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/lobOp.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants3();
@@ -41823,9 +41823,9 @@ var require_lobOp = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/lob.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/lob.js
 var require_lob3 = __commonJS({
-  "node_modules/oracledb/lib/thin/lob.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/lob.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var LobImpl = require_lob();
@@ -42152,9 +42152,9 @@ var require_lob3 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/dbObject.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/dbObject.js
 var require_dbObject3 = __commonJS({
-  "node_modules/oracledb/lib/thin/dbObject.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/dbObject.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants3();
@@ -42839,9 +42839,9 @@ var require_dbObject3 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/withData.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/withData.js
 var require_withData = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/withData.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/withData.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var utils = require_utils3();
@@ -43640,9 +43640,9 @@ var require_withData = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/transactionSwitch.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/transactionSwitch.js
 var require_transactionSwitch = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/transactionSwitch.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/transactionSwitch.js"(exports, module) {
     "use strict";
     var Message = require_base2();
     var constants = require_constants3();
@@ -43741,9 +43741,9 @@ var require_transactionSwitch = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/execute.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/execute.js
 var require_execute3 = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/execute.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/execute.js"(exports, module) {
     "use strict";
     var MessageWithData = require_withData();
     var constants = require_constants3();
@@ -44033,9 +44033,9 @@ var require_execute3 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/fetch.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/fetch.js
 var require_fetch = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/fetch.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/fetch.js"(exports, module) {
     "use strict";
     var constants = require_constants3();
     var MessageWithData = require_withData();
@@ -44065,9 +44065,9 @@ var require_fetch = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/resultSet.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/resultSet.js
 var require_resultSet = __commonJS({
-  "node_modules/oracledb/lib/thin/resultSet.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/resultSet.js"(exports, module) {
     "use strict";
     var ResultSetImpl = require_resultset();
     var ExecuteMessage = require_execute3();
@@ -44157,9 +44157,9 @@ var require_resultSet = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/capabilities.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/capabilities.js
 var require_capabilities = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/capabilities.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/capabilities.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants3();
@@ -44237,9 +44237,9 @@ var require_capabilities = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/packet.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/packet.js
 var require_packet2 = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/packet.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/packet.js"(exports, module) {
     "use strict";
     var { BaseBuffer } = require_buffer();
     var { Buffer: Buffer3 } = __require("buffer");
@@ -44742,9 +44742,9 @@ var require_packet2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/protocol.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/protocol.js
 var require_protocol = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/protocol.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/protocol.js"(exports, module) {
     "use strict";
     var constants = require_constants3();
     var Capabilities = require_capabilities();
@@ -44930,9 +44930,9 @@ var require_protocol = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/constants.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/constants.js
 var require_constants4 = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/constants.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/constants.js"(exports, module) {
     module.exports = {
       // TNS packet types
       NSPTCN: 1,
@@ -45238,9 +45238,9 @@ var require_constants4 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/packet.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/packet.js
 var require_packet3 = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/packet.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/packet.js"(exports, module) {
     "use strict";
     var Buffer3 = __require("buffer").Buffer;
     var constants = require_constants4();
@@ -45520,9 +45520,9 @@ var require_packet3 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/nvStrToNvPair.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/nvStrToNvPair.js
 var require_nvStrToNvPair = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/nvStrToNvPair.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/nvStrToNvPair.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var RHS_NONE = 0;
@@ -46060,9 +46060,9 @@ var require_nvStrToNvPair = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/ntTcp.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/ntTcp.js
 var require_ntTcp = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/ntTcp.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/ntTcp.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var net = __require("net");
@@ -46591,9 +46591,9 @@ ${packetDump}
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/ANO.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/ANO.js
 var require_ANO = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/ANO.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/ANO.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var constants = require_constants4();
@@ -46929,9 +46929,9 @@ var require_ANO = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/sessionAtts.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/sessionAtts.js
 var require_sessionAtts = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/sessionAtts.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/sessionAtts.js"(exports, module) {
     "use strict";
     var crypto = __require("crypto");
     var path3 = __require("path");
@@ -47086,9 +47086,9 @@ var require_sessionAtts = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/util.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/util.js
 var require_util2 = __commonJS({
-  "node_modules/oracledb/lib/thin/util.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/util.js"(exports, module) {
     "use strict";
     var constants = require_constants();
     var errors = require_errors2();
@@ -47254,9 +47254,9 @@ var require_util2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/navNodes.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/navNodes.js
 var require_navNodes = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/navNodes.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/navNodes.js"(exports, module) {
     "use strict";
     var { findNVPairRecurse, createNVPair } = require_nvStrToNvPair();
     var errors = require_errors2();
@@ -47987,9 +47987,9 @@ var require_navNodes = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/connStrategy.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/connStrategy.js
 var require_connStrategy = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/connStrategy.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/connStrategy.js"(exports, module) {
     "use strict";
     var { NavAddress, NavAddressList, NavDescription, NavDescriptionList } = require_navNodes();
     var { createNVPair } = require_nvStrToNvPair();
@@ -48216,9 +48216,9 @@ var require_connStrategy = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/ezConnectResolver.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/ezConnectResolver.js
 var require_ezConnectResolver = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/ezConnectResolver.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/ezConnectResolver.js"(exports, module) {
     "use strict";
     var errors = require_errors2();
     var HOSTNAMES_PATTERN = new RegExp("((?=(?<hostnames>(((\\[[A-z0-9:]+\\])|([A-z0-9][A-z0-9._-]+))[,]?)+)))\\k<hostnames>(:(?<port>\\d+)?)?", "g");
@@ -48605,9 +48605,9 @@ var require_ezConnectResolver = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/paramParser.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/paramParser.js
 var require_paramParser = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/paramParser.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/paramParser.js"(exports, module) {
     "use strict";
     var { createNVPair } = require_nvStrToNvPair();
     var fs6 = __require("fs");
@@ -48794,9 +48794,9 @@ var require_paramParser = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/sqlnet/networkSession.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/networkSession.js
 var require_networkSession = __commonJS({
-  "node_modules/oracledb/lib/thin/sqlnet/networkSession.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/sqlnet/networkSession.js"(exports, module) {
     "use strict";
     var zlib = __require("zlib");
     var Packet = require_packet3();
@@ -49397,9 +49397,9 @@ var require_networkSession = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/statement.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/statement.js
 var require_statement = __commonJS({
-  "node_modules/oracledb/lib/thin/statement.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/statement.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants();
@@ -49526,30 +49526,30 @@ var require_statement = __commonJS({
       _parseQstring() {
         let exitingQstring = false;
         let inQstring = false;
-        let sep;
+        let sep3;
         let ch;
         this.pos += 1;
         while (this.pos <= this.maxPos) {
           ch = this.sqlData[this.pos];
           if (!inQstring) {
             if (ch === "[") {
-              sep = "]";
+              sep3 = "]";
             } else if (ch === "{") {
-              sep = "}";
+              sep3 = "}";
             } else if (ch === "(") {
-              sep = ")";
+              sep3 = ")";
             } else if (ch === "<") {
-              sep = ">";
+              sep3 = ">";
             } else {
-              sep = ch;
+              sep3 = ch;
             }
             inQstring = true;
-          } else if (!exitingQstring && ch === sep) {
+          } else if (!exitingQstring && ch === sep3) {
             exitingQstring = true;
           } else if (exitingQstring) {
             if (ch === "'") {
               break;
-            } else if (ch !== sep) {
+            } else if (ch !== sep3) {
               exitingQstring = false;
             }
           }
@@ -49560,12 +49560,12 @@ var require_statement = __commonJS({
        * Parses a quoted string with the given separator. All characters until
        * the separate is detected are discarded.
        */
-      _parseQuotedString(sep) {
+      _parseQuotedString(sep3) {
         let ch;
         this.pos += 1;
         while (this.pos <= this.maxPos) {
           ch = this.sqlData[this.pos];
-          if (ch === sep) {
+          if (ch === sep3) {
             break;
           }
           this.pos += 1;
@@ -49892,9 +49892,9 @@ var require_statement = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/encryptDecrypt.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/encryptDecrypt.js
 var require_encryptDecrypt = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/encryptDecrypt.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/encryptDecrypt.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var crypto = __require("crypto");
@@ -50049,9 +50049,9 @@ var require_encryptDecrypt = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/auth.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/auth.js
 var require_auth = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/auth.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/auth.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var constants = require_constants3();
@@ -50372,9 +50372,9 @@ var require_auth = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/commit.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/commit.js
 var require_commit = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/commit.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/commit.js"(exports, module) {
     "use strict";
     var Message = require_base2();
     var constants = require_constants3();
@@ -50396,9 +50396,9 @@ var require_commit = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/dataType.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/dataType.js
 var require_dataType = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/dataType.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/dataType.js"(exports, module) {
     "use strict";
     var constants = require_constants3();
     var Message = require_base2();
@@ -50780,9 +50780,9 @@ var require_dataType = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/logOff.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/logOff.js
 var require_logOff = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/logOff.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/logOff.js"(exports, module) {
     "use strict";
     var Message = require_base2();
     var constants = require_constants3();
@@ -50799,9 +50799,9 @@ var require_logOff = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/ping.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/ping.js
 var require_ping2 = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/ping.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/ping.js"(exports, module) {
     "use strict";
     var Message = require_base2();
     var constants = require_constants3();
@@ -50823,9 +50823,9 @@ var require_ping2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/protocol.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/protocol.js
 var require_protocol2 = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/protocol.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/protocol.js"(exports, module) {
     "use strict";
     var constants = require_constants3();
     var Message = require_base2();
@@ -50885,9 +50885,9 @@ var require_protocol2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/rollback.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/rollback.js
 var require_rollback = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/rollback.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/rollback.js"(exports, module) {
     "use strict";
     var Message = require_base2();
     var constants = require_constants3();
@@ -50909,9 +50909,9 @@ var require_rollback = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/sessionRelease.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/sessionRelease.js
 var require_sessionRelease = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/sessionRelease.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/sessionRelease.js"(exports, module) {
     "use strict";
     var Message = require_base2();
     var constants = require_constants3();
@@ -50935,9 +50935,9 @@ var require_sessionRelease = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/fastAuth.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/fastAuth.js
 var require_fastAuth = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/fastAuth.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/fastAuth.js"(exports, module) {
     "use strict";
     var constants = require_constants3();
     var Message = require_base2();
@@ -50983,9 +50983,9 @@ var require_fastAuth = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/transactionChangeState.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/transactionChangeState.js
 var require_transactionChangeState = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/transactionChangeState.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/transactionChangeState.js"(exports, module) {
     "use strict";
     var Message = require_base2();
     var constants = require_constants3();
@@ -51045,9 +51045,9 @@ var require_transactionChangeState = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/index.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/index.js
 var require_messages2 = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/index.js"(exports, module) {
     "use strict";
     var AuthMessage = require_auth();
     var CommitMessage = require_commit();
@@ -51082,9 +51082,9 @@ var require_messages2 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/statementCache.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/statementCache.js
 var require_statementCache = __commonJS({
-  "node_modules/oracledb/lib/thin/statementCache.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/statementCache.js"(exports, module) {
     var errors = require_errors2();
     var { Statement } = require_statement();
     var StatementCache = class {
@@ -51245,9 +51245,9 @@ var require_statementCache = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/aqBase.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/aqBase.js
 var require_aqBase = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/aqBase.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/aqBase.js"(exports, module) {
     "use strict";
     var constants = require_constants3();
     var errors = require_errors2();
@@ -51521,9 +51521,9 @@ var require_aqBase = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/aqEnq.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/aqEnq.js
 var require_aqEnq = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/aqEnq.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/aqEnq.js"(exports, module) {
     "use strict";
     var AqBaseMessage = require_aqBase();
     var constants = require_constants3();
@@ -51619,9 +51619,9 @@ var require_aqEnq = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/aqDeq.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/aqDeq.js
 var require_aqDeq = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/aqDeq.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/aqDeq.js"(exports, module) {
     "use strict";
     var AqBaseMessage = require_aqBase();
     var constants = require_constants3();
@@ -51743,9 +51743,9 @@ var require_aqDeq = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/protocol/messages/aqArray.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/aqArray.js
 var require_aqArray = __commonJS({
-  "node_modules/oracledb/lib/thin/protocol/messages/aqArray.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/protocol/messages/aqArray.js"(exports, module) {
     "use strict";
     var AqBaseMessage = require_aqBase();
     var constants = require_constants3();
@@ -51938,9 +51938,9 @@ var require_aqArray = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/aq.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/aq.js
 var require_aq = __commonJS({
-  "node_modules/oracledb/lib/thin/aq.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/aq.js"(exports, module) {
     "use strict";
     var AqEnqMessage = require_aqEnq();
     var AqDeqMessage = require_aqDeq();
@@ -52321,9 +52321,9 @@ var require_aq = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/connection.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/connection.js
 var require_connection7 = __commonJS({
-  "node_modules/oracledb/lib/thin/connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/connection.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var ConnectionImpl = require_connection5();
@@ -53647,9 +53647,9 @@ var require_connection7 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/pool.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/pool.js
 var require_pool6 = __commonJS({
-  "node_modules/oracledb/lib/thin/pool.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/pool.js"(exports, module) {
     "use strict";
     var PoolImpl = require_pool4();
     var ThinConnectionImpl = require_connection7();
@@ -54215,9 +54215,9 @@ var require_pool6 = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/thin/index.js
+// ../db-viewer-build/node_modules/oracledb/lib/thin/index.js
 var require_thin = __commonJS({
-  "node_modules/oracledb/lib/thin/index.js"() {
+  "../db-viewer-build/node_modules/oracledb/lib/thin/index.js"() {
     "use strict";
     var ThinConnectionImpl = require_connection7();
     var ThinResultSetImpl = require_resultSet();
@@ -54233,9 +54233,9 @@ var require_thin = __commonJS({
   }
 });
 
-// node_modules/oracledb/lib/oracledb.js
+// ../db-viewer-build/node_modules/oracledb/lib/oracledb.js
 var require_oracledb = __commonJS({
-  "node_modules/oracledb/lib/oracledb.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/lib/oracledb.js"(exports, module) {
     "use strict";
     var constants = require_constants();
     var nodbUtil = require_util();
@@ -55623,16 +55623,16 @@ var require_oracledb = __commonJS({
   }
 });
 
-// node_modules/oracledb/index.js
+// ../db-viewer-build/node_modules/oracledb/index.js
 var require_oracledb2 = __commonJS({
-  "node_modules/oracledb/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/oracledb/index.js"(exports, module) {
     module.exports = require_oracledb();
   }
 });
 
-// node_modules/ms/index.js
+// ../db-viewer-build/node_modules/ms/index.js
 var require_ms = __commonJS({
-  "node_modules/ms/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/ms/index.js"(exports, module) {
     var s = 1e3;
     var m = s * 60;
     var h = m * 60;
@@ -55643,7 +55643,7 @@ var require_ms = __commonJS({
       options = options || {};
       var type = typeof val;
       if (type === "string" && val.length > 0) {
-        return parse(val);
+        return parse2(val);
       } else if (type === "number" && isFinite(val)) {
         return options.long ? fmtLong(val) : fmtShort(val);
       }
@@ -55651,7 +55651,7 @@ var require_ms = __commonJS({
         "val is not a non-empty string or a valid number. val=" + JSON.stringify(val)
       );
     };
-    function parse(str2) {
+    function parse2(str2) {
       str2 = String(str2);
       if (str2.length > 100) {
         return;
@@ -55746,9 +55746,9 @@ var require_ms = __commonJS({
   }
 });
 
-// node_modules/debug/src/common.js
+// ../db-viewer-build/node_modules/debug/src/common.js
 var require_common = __commonJS({
-  "node_modules/debug/src/common.js"(exports, module) {
+  "../db-viewer-build/node_modules/debug/src/common.js"(exports, module) {
     function setup(env) {
       createDebug.debug = createDebug;
       createDebug.default = createDebug;
@@ -55923,9 +55923,9 @@ var require_common = __commonJS({
   }
 });
 
-// node_modules/debug/src/browser.js
+// ../db-viewer-build/node_modules/debug/src/browser.js
 var require_browser = __commonJS({
-  "node_modules/debug/src/browser.js"(exports, module) {
+  "../db-viewer-build/node_modules/debug/src/browser.js"(exports, module) {
     exports.formatArgs = formatArgs;
     exports.save = save;
     exports.load = load;
@@ -56093,9 +56093,9 @@ var require_browser = __commonJS({
   }
 });
 
-// node_modules/debug/src/node.js
+// ../db-viewer-build/node_modules/debug/src/node.js
 var require_node = __commonJS({
-  "node_modules/debug/src/node.js"(exports, module) {
+  "../db-viewer-build/node_modules/debug/src/node.js"(exports, module) {
     var tty = __require("tty");
     var util = __require("util");
     exports.init = init;
@@ -56267,9 +56267,9 @@ var require_node = __commonJS({
   }
 });
 
-// node_modules/debug/src/index.js
+// ../db-viewer-build/node_modules/debug/src/index.js
 var require_src = __commonJS({
-  "node_modules/debug/src/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/debug/src/index.js"(exports, module) {
     if (typeof process === "undefined" || process.type === "renderer" || process.browser === true || process.__nwjs) {
       module.exports = require_browser();
     } else {
@@ -56278,9 +56278,9 @@ var require_src = __commonJS({
   }
 });
 
-// node_modules/@tediousjs/connection-string/lib/parser/connection-string.js
+// ../db-viewer-build/node_modules/@tediousjs/connection-string/lib/parser/connection-string.js
 var require_connection_string = __commonJS({
-  "node_modules/@tediousjs/connection-string/lib/parser/connection-string.js"(exports) {
+  "../db-viewer-build/node_modules/@tediousjs/connection-string/lib/parser/connection-string.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var CollectionMode;
@@ -56409,9 +56409,9 @@ var require_connection_string = __commonJS({
   }
 });
 
-// node_modules/@tediousjs/connection-string/lib/parser/sql-connection-string.js
+// ../db-viewer-build/node_modules/@tediousjs/connection-string/lib/parser/sql-connection-string.js
 var require_sql_connection_string = __commonJS({
-  "node_modules/@tediousjs/connection-string/lib/parser/sql-connection-string.js"(exports) {
+  "../db-viewer-build/node_modules/@tediousjs/connection-string/lib/parser/sql-connection-string.js"(exports) {
     "use strict";
     var __importDefault2 = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -56702,9 +56702,9 @@ var require_sql_connection_string = __commonJS({
   }
 });
 
-// node_modules/@tediousjs/connection-string/lib/builder/index.js
+// ../db-viewer-build/node_modules/@tediousjs/connection-string/lib/builder/index.js
 var require_builder = __commonJS({
-  "node_modules/@tediousjs/connection-string/lib/builder/index.js"(exports) {
+  "../db-viewer-build/node_modules/@tediousjs/connection-string/lib/builder/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.buildConnectionString = void 0;
@@ -56754,9 +56754,9 @@ var require_builder = __commonJS({
   }
 });
 
-// node_modules/@tediousjs/connection-string/lib/index.js
+// ../db-viewer-build/node_modules/@tediousjs/connection-string/lib/index.js
 var require_lib7 = __commonJS({
-  "node_modules/@tediousjs/connection-string/lib/index.js"(exports) {
+  "../db-viewer-build/node_modules/@tediousjs/connection-string/lib/index.js"(exports) {
     "use strict";
     var __createBinding2 = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -56787,9 +56787,9 @@ var require_lib7 = __commonJS({
   }
 });
 
-// node_modules/tarn/dist/TimeoutError.js
+// ../db-viewer-build/node_modules/tarn/dist/TimeoutError.js
 var require_TimeoutError = __commonJS({
-  "node_modules/tarn/dist/TimeoutError.js"(exports) {
+  "../db-viewer-build/node_modules/tarn/dist/TimeoutError.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.TimeoutError = void 0;
@@ -56799,9 +56799,9 @@ var require_TimeoutError = __commonJS({
   }
 });
 
-// node_modules/tarn/dist/PromiseInspection.js
+// ../db-viewer-build/node_modules/tarn/dist/PromiseInspection.js
 var require_PromiseInspection = __commonJS({
-  "node_modules/tarn/dist/PromiseInspection.js"(exports) {
+  "../db-viewer-build/node_modules/tarn/dist/PromiseInspection.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.PromiseInspection = void 0;
@@ -56827,9 +56827,9 @@ var require_PromiseInspection = __commonJS({
   }
 });
 
-// node_modules/tarn/dist/utils.js
+// ../db-viewer-build/node_modules/tarn/dist/utils.js
 var require_utils4 = __commonJS({
-  "node_modules/tarn/dist/utils.js"(exports) {
+  "../db-viewer-build/node_modules/tarn/dist/utils.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.defer = defer;
@@ -56890,9 +56890,9 @@ var require_utils4 = __commonJS({
   }
 });
 
-// node_modules/tarn/dist/PendingOperation.js
+// ../db-viewer-build/node_modules/tarn/dist/PendingOperation.js
 var require_PendingOperation = __commonJS({
-  "node_modules/tarn/dist/PendingOperation.js"(exports) {
+  "../db-viewer-build/node_modules/tarn/dist/PendingOperation.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.PendingOperation = void 0;
@@ -56943,9 +56943,9 @@ var require_PendingOperation = __commonJS({
   }
 });
 
-// node_modules/tarn/dist/Resource.js
+// ../db-viewer-build/node_modules/tarn/dist/Resource.js
 var require_Resource = __commonJS({
-  "node_modules/tarn/dist/Resource.js"(exports) {
+  "../db-viewer-build/node_modules/tarn/dist/Resource.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Resource = void 0;
@@ -56972,9 +56972,9 @@ var require_Resource = __commonJS({
   }
 });
 
-// node_modules/tarn/dist/Pool.js
+// ../db-viewer-build/node_modules/tarn/dist/Pool.js
 var require_Pool = __commonJS({
-  "node_modules/tarn/dist/Pool.js"(exports) {
+  "../db-viewer-build/node_modules/tarn/dist/Pool.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Pool = void 0;
@@ -57413,9 +57413,9 @@ var require_Pool = __commonJS({
   }
 });
 
-// node_modules/tarn/dist/tarn.js
+// ../db-viewer-build/node_modules/tarn/dist/tarn.js
 var require_tarn = __commonJS({
-  "node_modules/tarn/dist/tarn.js"(exports, module) {
+  "../db-viewer-build/node_modules/tarn/dist/tarn.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.TimeoutError = exports.Pool = void 0;
@@ -57434,9 +57434,9 @@ var require_tarn = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/error/mssql-error.js
+// ../db-viewer-build/node_modules/mssql/lib/error/mssql-error.js
 var require_mssql_error = __commonJS({
-  "node_modules/mssql/lib/error/mssql-error.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/error/mssql-error.js"(exports, module) {
     "use strict";
     var MSSQLError = class extends Error {
       /**
@@ -57462,9 +57462,9 @@ var require_mssql_error = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/utils.js
+// ../db-viewer-build/node_modules/mssql/lib/utils.js
 var require_utils5 = __commonJS({
-  "node_modules/mssql/lib/utils.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/utils.js"(exports, module) {
     var MSSQLError = require_mssql_error();
     var IDS = /* @__PURE__ */ new WeakMap();
     var INCREMENT = {
@@ -57552,9 +57552,9 @@ var require_utils5 = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/error/connection-error.js
+// ../db-viewer-build/node_modules/mssql/lib/error/connection-error.js
 var require_connection_error = __commonJS({
-  "node_modules/mssql/lib/error/connection-error.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/error/connection-error.js"(exports, module) {
     "use strict";
     var MSSQLError = require_mssql_error();
     var ConnectionError = class extends MSSQLError {
@@ -57573,9 +57573,9 @@ var require_connection_error = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/datatypes.js
+// ../db-viewer-build/node_modules/mssql/lib/datatypes.js
 var require_datatypes = __commonJS({
-  "node_modules/mssql/lib/datatypes.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/datatypes.js"(exports, module) {
     "use strict";
     var { objectHasProperty: objectHasProperty2, assertSafeTypeName, assertSafeTypeDeclaration, assertSafeTypeSize } = require_utils5();
     var inspect = Symbol.for("nodejs.util.inspect.custom");
@@ -57773,9 +57773,9 @@ var require_datatypes = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/table.js
+// ../db-viewer-build/node_modules/mssql/lib/table.js
 var require_table = __commonJS({
-  "node_modules/mssql/lib/table.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/table.js"(exports, module) {
     "use strict";
     var TYPES = require_datatypes().TYPES;
     var declareType = require_datatypes().declare;
@@ -57978,9 +57978,9 @@ var require_table = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/shared.js
+// ../db-viewer-build/node_modules/mssql/lib/shared.js
 var require_shared = __commonJS({
-  "node_modules/mssql/lib/shared.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/shared.js"(exports, module) {
     "use strict";
     var TYPES = require_datatypes().TYPES;
     var Table = require_table();
@@ -58075,9 +58075,9 @@ var require_shared = __commonJS({
   }
 });
 
-// node_modules/rfdc/index.js
+// ../db-viewer-build/node_modules/rfdc/index.js
 var require_rfdc = __commonJS({
-  "node_modules/rfdc/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/rfdc/index.js"(exports, module) {
     "use strict";
     module.exports = rfdc;
     function copyBuffer(cur) {
@@ -58264,17 +58264,17 @@ var require_rfdc = __commonJS({
   }
 });
 
-// node_modules/rfdc/default.js
+// ../db-viewer-build/node_modules/rfdc/default.js
 var require_default = __commonJS({
-  "node_modules/rfdc/default.js"(exports, module) {
+  "../db-viewer-build/node_modules/rfdc/default.js"(exports, module) {
     "use strict";
     module.exports = require_rfdc()();
   }
 });
 
-// node_modules/mssql/lib/error/prepared-statement-error.js
+// ../db-viewer-build/node_modules/mssql/lib/error/prepared-statement-error.js
 var require_prepared_statement_error = __commonJS({
-  "node_modules/mssql/lib/error/prepared-statement-error.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/error/prepared-statement-error.js"(exports, module) {
     "use strict";
     var MSSQLError = require_mssql_error();
     var PreparedStatementError = class extends MSSQLError {
@@ -58293,9 +58293,9 @@ var require_prepared_statement_error = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/error/request-error.js
+// ../db-viewer-build/node_modules/mssql/lib/error/request-error.js
 var require_request_error = __commonJS({
-  "node_modules/mssql/lib/error/request-error.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/error/request-error.js"(exports, module) {
     "use strict";
     var MSSQLError = require_mssql_error();
     var RequestError = class extends MSSQLError {
@@ -58335,9 +58335,9 @@ var require_request_error = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/error/transaction-error.js
+// ../db-viewer-build/node_modules/mssql/lib/error/transaction-error.js
 var require_transaction_error = __commonJS({
-  "node_modules/mssql/lib/error/transaction-error.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/error/transaction-error.js"(exports, module) {
     "use strict";
     var MSSQLError = require_mssql_error();
     var TransactionError = class extends MSSQLError {
@@ -58356,9 +58356,9 @@ var require_transaction_error = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/error/index.js
+// ../db-viewer-build/node_modules/mssql/lib/error/index.js
 var require_error = __commonJS({
-  "node_modules/mssql/lib/error/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/error/index.js"(exports, module) {
     "use strict";
     var ConnectionError = require_connection_error();
     var MSSQLError = require_mssql_error();
@@ -58375,9 +58375,9 @@ var require_error = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/base/connection-pool.js
+// ../db-viewer-build/node_modules/mssql/lib/base/connection-pool.js
 var require_connection_pool = __commonJS({
-  "node_modules/mssql/lib/base/connection-pool.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/base/connection-pool.js"(exports, module) {
     "use strict";
     var { EventEmitter } = __require("node:events");
     var debug = require_src()("mssql:base");
@@ -58943,9 +58943,9 @@ var require_connection_pool = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/global-connection.js
+// ../db-viewer-build/node_modules/mssql/lib/global-connection.js
 var require_global_connection = __commonJS({
-  "node_modules/mssql/lib/global-connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/global-connection.js"(exports, module) {
     "use strict";
     var shared = require_shared();
     var globalConnection = null;
@@ -59054,9 +59054,9 @@ var require_global_connection = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/base/prepared-statement.js
+// ../db-viewer-build/node_modules/mssql/lib/base/prepared-statement.js
 var require_prepared_statement = __commonJS({
-  "node_modules/mssql/lib/base/prepared-statement.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/base/prepared-statement.js"(exports, module) {
     "use strict";
     var debug = require_src()("mssql:base");
     var { EventEmitter } = __require("node:events");
@@ -59371,9 +59371,9 @@ var require_prepared_statement = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/base/request.js
+// ../db-viewer-build/node_modules/mssql/lib/base/request.js
 var require_request = __commonJS({
-  "node_modules/mssql/lib/base/request.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/base/request.js"(exports, module) {
     "use strict";
     var debug = require_src()("mssql:base");
     var { EventEmitter } = __require("node:events");
@@ -59909,9 +59909,9 @@ var require_request = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/isolationlevel.js
+// ../db-viewer-build/node_modules/mssql/lib/isolationlevel.js
 var require_isolationlevel = __commonJS({
-  "node_modules/mssql/lib/isolationlevel.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/isolationlevel.js"(exports, module) {
     "use strict";
     module.exports = {
       READ_UNCOMMITTED: 1,
@@ -59923,9 +59923,9 @@ var require_isolationlevel = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/base/transaction.js
+// ../db-viewer-build/node_modules/mssql/lib/base/transaction.js
 var require_transaction = __commonJS({
-  "node_modules/mssql/lib/base/transaction.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/base/transaction.js"(exports, module) {
     "use strict";
     var debug = require_src()("mssql:base");
     var { EventEmitter } = __require("node:events");
@@ -60135,9 +60135,9 @@ var require_transaction = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/base/index.js
+// ../db-viewer-build/node_modules/mssql/lib/base/index.js
 var require_base3 = __commonJS({
-  "node_modules/mssql/lib/base/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/base/index.js"(exports, module) {
     "use strict";
     var ConnectionPool = require_connection_pool();
     var PreparedStatement = require_prepared_statement();
@@ -60205,9 +60205,9 @@ var require_base3 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/tracking-buffer/writable-tracking-buffer.js
+// ../db-viewer-build/node_modules/tedious/lib/tracking-buffer/writable-tracking-buffer.js
 var require_writable_tracking_buffer = __commonJS({
-  "node_modules/tedious/lib/tracking-buffer/writable-tracking-buffer.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/tracking-buffer/writable-tracking-buffer.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -60438,9 +60438,9 @@ var require_writable_tracking_buffer = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/token.js
+// ../db-viewer-build/node_modules/tedious/lib/token/token.js
 var require_token = __commonJS({
-  "node_modules/tedious/lib/token/token.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/token/token.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -60769,9 +60769,9 @@ var require_token = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/bulk-load.js
+// ../db-viewer-build/node_modules/tedious/lib/bulk-load.js
 var require_bulk_load = __commonJS({
-  "node_modules/tedious/lib/bulk-load.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/bulk-load.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -61229,9 +61229,9 @@ var require_bulk_load = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/constants.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/constants.js
 var require_constants5 = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/constants.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/constants.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -61282,9 +61282,9 @@ var require_constants5 = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/msal/nodeFlows/msalPlugins.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/msal/nodeFlows/msalPlugins.js
 var require_msalPlugins = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/msal/nodeFlows/msalPlugins.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/msal/nodeFlows/msalPlugins.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -61432,9 +61432,9 @@ var require_msalPlugins = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/plugins/consumer.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/plugins/consumer.js
 var require_consumer = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/plugins/consumer.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/plugins/consumer.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -61469,9 +61469,9 @@ var require_consumer = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/errors.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/errors.js
 var require_errors3 = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/errors.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/errors.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -61606,9 +61606,9 @@ ${errorDetail}`);
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/log.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/log.js
 var require_log = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/log.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/log.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -61641,18 +61641,18 @@ var require_log = __commonJS({
       log: () => log
     });
     module.exports = __toCommonJS2(log_exports);
-    var import_node_os3 = __require("node:os");
+    var import_node_os5 = __require("node:os");
     var import_node_util7 = __toESM2(__require("node:util"));
     var import_node_process9 = __toESM2(__require("node:process"));
     function log(message, ...args) {
-      import_node_process9.default.stderr.write(`${import_node_util7.default.format(message, ...args)}${import_node_os3.EOL}`);
+      import_node_process9.default.stderr.write(`${import_node_util7.default.format(message, ...args)}${import_node_os5.EOL}`);
     }
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/env.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/env.js
 var require_env = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/env.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/env.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -61710,9 +61710,9 @@ var require_env = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/debug.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/debug.js
 var require_debug = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/debug.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/debug.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -61899,9 +61899,9 @@ var require_debug = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/logger.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/logger.js
 var require_logger = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/logger.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/logger.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -62041,9 +62041,9 @@ var require_logger = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/internal.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/internal.js
 var require_internal2 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/internal.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/logger/internal.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -62070,9 +62070,9 @@ var require_internal2 = __commonJS({
   }
 });
 
-// node_modules/@azure/logger/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@azure/logger/dist/commonjs/index.js
 var require_commonjs = __commonJS({
-  "node_modules/@azure/logger/dist/commonjs/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/logger/dist/commonjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -62116,9 +62116,9 @@ var require_commonjs = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/logging.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/logging.js
 var require_logging = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/logging.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/logging.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -62212,9 +62212,9 @@ var require_logging = __commonJS({
   }
 });
 
-// node_modules/@azure/core-tracing/dist/commonjs/tracingContext.js
+// ../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/tracingContext.js
 var require_tracingContext = __commonJS({
-  "node_modules/@azure/core-tracing/dist/commonjs/tracingContext.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/tracingContext.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.TracingContextImpl = exports.knownContextKeys = void 0;
@@ -62256,9 +62256,9 @@ var require_tracingContext = __commonJS({
   }
 });
 
-// node_modules/@azure/core-tracing/dist/commonjs/state-cjs.js
+// ../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/state-cjs.js
 var require_state_cjs = __commonJS({
-  "node_modules/@azure/core-tracing/dist/commonjs/state-cjs.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/state-cjs.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.state = void 0;
@@ -62268,9 +62268,9 @@ var require_state_cjs = __commonJS({
   }
 });
 
-// node_modules/@azure/core-tracing/dist/commonjs/instrumenter.js
+// ../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/instrumenter.js
 var require_instrumenter = __commonJS({
-  "node_modules/@azure/core-tracing/dist/commonjs/instrumenter.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/instrumenter.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createDefaultTracingSpan = createDefaultTracingSpan;
@@ -62325,9 +62325,9 @@ var require_instrumenter = __commonJS({
   }
 });
 
-// node_modules/@azure/core-tracing/dist/commonjs/tracingClient.js
+// ../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/tracingClient.js
 var require_tracingClient = __commonJS({
-  "node_modules/@azure/core-tracing/dist/commonjs/tracingClient.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/tracingClient.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createTracingClient = createTracingClient;
@@ -62389,9 +62389,9 @@ var require_tracingClient = __commonJS({
   }
 });
 
-// node_modules/@azure/core-tracing/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/index.js
 var require_commonjs2 = __commonJS({
-  "node_modules/@azure/core-tracing/dist/commonjs/index.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-tracing/dist/commonjs/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createTracingClient = exports.useInstrumenter = void 0;
@@ -62406,9 +62406,9 @@ var require_commonjs2 = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/tracing.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/tracing.js
 var require_tracing2 = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/tracing.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/tracing.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -62441,9 +62441,9 @@ var require_tracing2 = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/chainedTokenCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/chainedTokenCredential.js
 var require_chainedTokenCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/chainedTokenCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/chainedTokenCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -62494,8 +62494,8 @@ var require_chainedTokenCredential = __commonJS({
        * const credentialChain = new ChainedTokenCredential(firstCredential, secondCredential);
        * ```
        */
-      constructor(...sources) {
-        this._sources = sources;
+      constructor(...sources2) {
+        this._sources = sources2;
       }
       /**
        * Returns the first access token returned by one of the chained
@@ -62557,9 +62557,9 @@ var require_chainedTokenCredential = __commonJS({
   }
 });
 
-// node_modules/safe-buffer/index.js
+// ../db-viewer-build/node_modules/safe-buffer/index.js
 var require_safe_buffer = __commonJS({
-  "node_modules/safe-buffer/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/safe-buffer/index.js"(exports, module) {
     var buffer = __require("buffer");
     var Buffer3 = buffer.Buffer;
     function copyProps(src, dst) {
@@ -62615,9 +62615,9 @@ var require_safe_buffer = __commonJS({
   }
 });
 
-// node_modules/jws/lib/data-stream.js
+// ../db-viewer-build/node_modules/jws/lib/data-stream.js
 var require_data_stream = __commonJS({
-  "node_modules/jws/lib/data-stream.js"(exports, module) {
+  "../db-viewer-build/node_modules/jws/lib/data-stream.js"(exports, module) {
     var Buffer3 = require_safe_buffer().Buffer;
     var Stream = __require("stream");
     var util = __require("util");
@@ -62663,9 +62663,9 @@ var require_data_stream = __commonJS({
   }
 });
 
-// node_modules/ecdsa-sig-formatter/src/param-bytes-for-alg.js
+// ../db-viewer-build/node_modules/ecdsa-sig-formatter/src/param-bytes-for-alg.js
 var require_param_bytes_for_alg = __commonJS({
-  "node_modules/ecdsa-sig-formatter/src/param-bytes-for-alg.js"(exports, module) {
+  "../db-viewer-build/node_modules/ecdsa-sig-formatter/src/param-bytes-for-alg.js"(exports, module) {
     "use strict";
     function getParamSize(keySize) {
       var result = (keySize / 8 | 0) + (keySize % 8 === 0 ? 0 : 1);
@@ -62687,9 +62687,9 @@ var require_param_bytes_for_alg = __commonJS({
   }
 });
 
-// node_modules/ecdsa-sig-formatter/src/ecdsa-sig-formatter.js
+// ../db-viewer-build/node_modules/ecdsa-sig-formatter/src/ecdsa-sig-formatter.js
 var require_ecdsa_sig_formatter = __commonJS({
-  "node_modules/ecdsa-sig-formatter/src/ecdsa-sig-formatter.js"(exports, module) {
+  "../db-viewer-build/node_modules/ecdsa-sig-formatter/src/ecdsa-sig-formatter.js"(exports, module) {
     "use strict";
     var Buffer3 = require_safe_buffer().Buffer;
     var getParamBytesForAlg = require_param_bytes_for_alg();
@@ -62827,9 +62827,9 @@ var require_ecdsa_sig_formatter = __commonJS({
   }
 });
 
-// node_modules/buffer-equal-constant-time/index.js
+// ../db-viewer-build/node_modules/buffer-equal-constant-time/index.js
 var require_buffer_equal_constant_time = __commonJS({
-  "node_modules/buffer-equal-constant-time/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/buffer-equal-constant-time/index.js"(exports, module) {
     "use strict";
     var Buffer3 = __require("buffer").Buffer;
     var SlowBuffer = __require("buffer").SlowBuffer;
@@ -62861,9 +62861,9 @@ var require_buffer_equal_constant_time = __commonJS({
   }
 });
 
-// node_modules/jwa/index.js
+// ../db-viewer-build/node_modules/jwa/index.js
 var require_jwa = __commonJS({
-  "node_modules/jwa/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/jwa/index.js"(exports, module) {
     var Buffer3 = require_safe_buffer().Buffer;
     var crypto = __require("crypto");
     var formatEcdsa = require_ecdsa_sig_formatter();
@@ -63085,9 +63085,9 @@ var require_jwa = __commonJS({
   }
 });
 
-// node_modules/jws/lib/tostring.js
+// ../db-viewer-build/node_modules/jws/lib/tostring.js
 var require_tostring = __commonJS({
-  "node_modules/jws/lib/tostring.js"(exports, module) {
+  "../db-viewer-build/node_modules/jws/lib/tostring.js"(exports, module) {
     var Buffer3 = __require("buffer").Buffer;
     module.exports = function toString(obj) {
       if (typeof obj === "string")
@@ -63099,9 +63099,9 @@ var require_tostring = __commonJS({
   }
 });
 
-// node_modules/jws/lib/sign-stream.js
+// ../db-viewer-build/node_modules/jws/lib/sign-stream.js
 var require_sign_stream = __commonJS({
-  "node_modules/jws/lib/sign-stream.js"(exports, module) {
+  "../db-viewer-build/node_modules/jws/lib/sign-stream.js"(exports, module) {
     var Buffer3 = require_safe_buffer().Buffer;
     var DataStream = require_data_stream();
     var jwa = require_jwa();
@@ -63174,9 +63174,9 @@ var require_sign_stream = __commonJS({
   }
 });
 
-// node_modules/jws/lib/verify-stream.js
+// ../db-viewer-build/node_modules/jws/lib/verify-stream.js
 var require_verify_stream = __commonJS({
-  "node_modules/jws/lib/verify-stream.js"(exports, module) {
+  "../db-viewer-build/node_modules/jws/lib/verify-stream.js"(exports, module) {
     var Buffer3 = require_safe_buffer().Buffer;
     var DataStream = require_data_stream();
     var jwa = require_jwa();
@@ -63289,9 +63289,9 @@ var require_verify_stream = __commonJS({
   }
 });
 
-// node_modules/jws/index.js
+// ../db-viewer-build/node_modules/jws/index.js
 var require_jws = __commonJS({
-  "node_modules/jws/index.js"(exports) {
+  "../db-viewer-build/node_modules/jws/index.js"(exports) {
     var SignStream = require_sign_stream();
     var VerifyStream = require_verify_stream();
     var ALGORITHMS = [
@@ -63322,9 +63322,9 @@ var require_jws = __commonJS({
   }
 });
 
-// node_modules/jsonwebtoken/decode.js
+// ../db-viewer-build/node_modules/jsonwebtoken/decode.js
 var require_decode = __commonJS({
-  "node_modules/jsonwebtoken/decode.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/decode.js"(exports, module) {
     var jws = require_jws();
     module.exports = function(jwt, options) {
       options = options || {};
@@ -63354,9 +63354,9 @@ var require_decode = __commonJS({
   }
 });
 
-// node_modules/jsonwebtoken/lib/JsonWebTokenError.js
+// ../db-viewer-build/node_modules/jsonwebtoken/lib/JsonWebTokenError.js
 var require_JsonWebTokenError = __commonJS({
-  "node_modules/jsonwebtoken/lib/JsonWebTokenError.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/lib/JsonWebTokenError.js"(exports, module) {
     var JsonWebTokenError = function(message, error) {
       Error.call(this, message);
       if (Error.captureStackTrace) {
@@ -63372,9 +63372,9 @@ var require_JsonWebTokenError = __commonJS({
   }
 });
 
-// node_modules/jsonwebtoken/lib/NotBeforeError.js
+// ../db-viewer-build/node_modules/jsonwebtoken/lib/NotBeforeError.js
 var require_NotBeforeError = __commonJS({
-  "node_modules/jsonwebtoken/lib/NotBeforeError.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/lib/NotBeforeError.js"(exports, module) {
     var JsonWebTokenError = require_JsonWebTokenError();
     var NotBeforeError = function(message, date) {
       JsonWebTokenError.call(this, message);
@@ -63387,9 +63387,9 @@ var require_NotBeforeError = __commonJS({
   }
 });
 
-// node_modules/jsonwebtoken/lib/TokenExpiredError.js
+// ../db-viewer-build/node_modules/jsonwebtoken/lib/TokenExpiredError.js
 var require_TokenExpiredError = __commonJS({
-  "node_modules/jsonwebtoken/lib/TokenExpiredError.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/lib/TokenExpiredError.js"(exports, module) {
     var JsonWebTokenError = require_JsonWebTokenError();
     var TokenExpiredError = function(message, expiredAt) {
       JsonWebTokenError.call(this, message);
@@ -63402,9 +63402,9 @@ var require_TokenExpiredError = __commonJS({
   }
 });
 
-// node_modules/jsonwebtoken/lib/timespan.js
+// ../db-viewer-build/node_modules/jsonwebtoken/lib/timespan.js
 var require_timespan = __commonJS({
-  "node_modules/jsonwebtoken/lib/timespan.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/lib/timespan.js"(exports, module) {
     var ms = require_ms();
     module.exports = function(time, iat) {
       var timestamp = iat || Math.floor(Date.now() / 1e3);
@@ -63423,9 +63423,9 @@ var require_timespan = __commonJS({
   }
 });
 
-// node_modules/semver/internal/constants.js
+// ../db-viewer-build/node_modules/semver/internal/constants.js
 var require_constants6 = __commonJS({
-  "node_modules/semver/internal/constants.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/internal/constants.js"(exports, module) {
     "use strict";
     var SEMVER_SPEC_VERSION = "2.0.0";
     var MAX_LENGTH = 256;
@@ -63483,9 +63483,9 @@ var require_constants6 = __commonJS({
   }
 });
 
-// node_modules/semver/internal/debug.js
+// ../db-viewer-build/node_modules/semver/internal/debug.js
 var require_debug2 = __commonJS({
-  "node_modules/semver/internal/debug.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/internal/debug.js"(exports, module) {
     "use strict";
     var debug = typeof process === "object" && process.env && process.env.NODE_DEBUG && /\bsemver\b/i.test(process.env.NODE_DEBUG) ? (...args) => console.error("SEMVER", ...args) : () => {
     };
@@ -63493,9 +63493,9 @@ var require_debug2 = __commonJS({
   }
 });
 
-// node_modules/semver/internal/re.js
+// ../db-viewer-build/node_modules/semver/internal/re.js
 var require_re = __commonJS({
-  "node_modules/semver/internal/re.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/internal/re.js"(exports, module) {
     "use strict";
     var {
       MAX_SAFE_COMPONENT_LENGTH,
@@ -63581,9 +63581,9 @@ var require_re = __commonJS({
   }
 });
 
-// node_modules/semver/internal/parse-options.js
+// ../db-viewer-build/node_modules/semver/internal/parse-options.js
 var require_parse_options = __commonJS({
-  "node_modules/semver/internal/parse-options.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/internal/parse-options.js"(exports, module) {
     "use strict";
     var looseOption = Object.freeze({ loose: true });
     var emptyOpts = Object.freeze({});
@@ -63600,9 +63600,9 @@ var require_parse_options = __commonJS({
   }
 });
 
-// node_modules/semver/internal/identifiers.js
+// ../db-viewer-build/node_modules/semver/internal/identifiers.js
 var require_identifiers = __commonJS({
-  "node_modules/semver/internal/identifiers.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/internal/identifiers.js"(exports, module) {
     "use strict";
     var numeric = /^[0-9]+$/;
     var compareIdentifiers = (a, b) => {
@@ -63625,9 +63625,9 @@ var require_identifiers = __commonJS({
   }
 });
 
-// node_modules/semver/classes/semver.js
+// ../db-viewer-build/node_modules/semver/classes/semver.js
 var require_semver = __commonJS({
-  "node_modules/semver/classes/semver.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/classes/semver.js"(exports, module) {
     "use strict";
     var debug = require_debug2();
     var { MAX_LENGTH, MAX_SAFE_INTEGER } = require_constants6();
@@ -63917,12 +63917,12 @@ var require_semver = __commonJS({
   }
 });
 
-// node_modules/semver/functions/parse.js
+// ../db-viewer-build/node_modules/semver/functions/parse.js
 var require_parse = __commonJS({
-  "node_modules/semver/functions/parse.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/parse.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
-    var parse = (version, options, throwErrors = false) => {
+    var parse2 = (version, options, throwErrors = false) => {
       if (version instanceof SemVer) {
         return version;
       }
@@ -63935,39 +63935,39 @@ var require_parse = __commonJS({
         throw er;
       }
     };
-    module.exports = parse;
+    module.exports = parse2;
   }
 });
 
-// node_modules/semver/functions/valid.js
+// ../db-viewer-build/node_modules/semver/functions/valid.js
 var require_valid = __commonJS({
-  "node_modules/semver/functions/valid.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/valid.js"(exports, module) {
     "use strict";
-    var parse = require_parse();
+    var parse2 = require_parse();
     var valid = (version, options) => {
-      const v = parse(version, options);
+      const v = parse2(version, options);
       return v ? v.version : null;
     };
     module.exports = valid;
   }
 });
 
-// node_modules/semver/functions/clean.js
+// ../db-viewer-build/node_modules/semver/functions/clean.js
 var require_clean = __commonJS({
-  "node_modules/semver/functions/clean.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/clean.js"(exports, module) {
     "use strict";
-    var parse = require_parse();
+    var parse2 = require_parse();
     var clean = (version, options) => {
-      const s = parse(version.trim().replace(/^[=v]+/, ""), options);
+      const s = parse2(version.trim().replace(/^[=v]+/, ""), options);
       return s ? s.version : null;
     };
     module.exports = clean;
   }
 });
 
-// node_modules/semver/functions/inc.js
+// ../db-viewer-build/node_modules/semver/functions/inc.js
 var require_inc = __commonJS({
-  "node_modules/semver/functions/inc.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/inc.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var inc = (version, release, options, identifier, identifierBase) => {
@@ -63989,14 +63989,14 @@ var require_inc = __commonJS({
   }
 });
 
-// node_modules/semver/functions/diff.js
+// ../db-viewer-build/node_modules/semver/functions/diff.js
 var require_diff = __commonJS({
-  "node_modules/semver/functions/diff.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/diff.js"(exports, module) {
     "use strict";
-    var parse = require_parse();
+    var parse2 = require_parse();
     var diff = (version1, version2) => {
-      const v1 = parse(version1, null, true);
-      const v2 = parse(version2, null, true);
+      const v1 = parse2(version1, null, true);
+      const v2 = parse2(version2, null, true);
       const comparison = v1.compare(v2);
       if (comparison === 0) {
         return null;
@@ -64033,9 +64033,9 @@ var require_diff = __commonJS({
   }
 });
 
-// node_modules/semver/functions/major.js
+// ../db-viewer-build/node_modules/semver/functions/major.js
 var require_major = __commonJS({
-  "node_modules/semver/functions/major.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/major.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var major = (a, loose) => new SemVer(a, loose).major;
@@ -64043,9 +64043,9 @@ var require_major = __commonJS({
   }
 });
 
-// node_modules/semver/functions/minor.js
+// ../db-viewer-build/node_modules/semver/functions/minor.js
 var require_minor = __commonJS({
-  "node_modules/semver/functions/minor.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/minor.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var minor = (a, loose) => new SemVer(a, loose).minor;
@@ -64053,9 +64053,9 @@ var require_minor = __commonJS({
   }
 });
 
-// node_modules/semver/functions/patch.js
+// ../db-viewer-build/node_modules/semver/functions/patch.js
 var require_patch = __commonJS({
-  "node_modules/semver/functions/patch.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/patch.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var patch = (a, loose) => new SemVer(a, loose).patch;
@@ -64063,22 +64063,22 @@ var require_patch = __commonJS({
   }
 });
 
-// node_modules/semver/functions/prerelease.js
+// ../db-viewer-build/node_modules/semver/functions/prerelease.js
 var require_prerelease = __commonJS({
-  "node_modules/semver/functions/prerelease.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/prerelease.js"(exports, module) {
     "use strict";
-    var parse = require_parse();
+    var parse2 = require_parse();
     var prerelease = (version, options) => {
-      const parsed = parse(version, options);
+      const parsed = parse2(version, options);
       return parsed && parsed.prerelease.length ? parsed.prerelease : null;
     };
     module.exports = prerelease;
   }
 });
 
-// node_modules/semver/functions/compare.js
+// ../db-viewer-build/node_modules/semver/functions/compare.js
 var require_compare = __commonJS({
-  "node_modules/semver/functions/compare.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/compare.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var compare = (a, b, loose) => new SemVer(a, loose).compare(new SemVer(b, loose));
@@ -64086,9 +64086,9 @@ var require_compare = __commonJS({
   }
 });
 
-// node_modules/semver/functions/rcompare.js
+// ../db-viewer-build/node_modules/semver/functions/rcompare.js
 var require_rcompare = __commonJS({
-  "node_modules/semver/functions/rcompare.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/rcompare.js"(exports, module) {
     "use strict";
     var compare = require_compare();
     var rcompare = (a, b, loose) => compare(b, a, loose);
@@ -64096,9 +64096,9 @@ var require_rcompare = __commonJS({
   }
 });
 
-// node_modules/semver/functions/compare-loose.js
+// ../db-viewer-build/node_modules/semver/functions/compare-loose.js
 var require_compare_loose = __commonJS({
-  "node_modules/semver/functions/compare-loose.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/compare-loose.js"(exports, module) {
     "use strict";
     var compare = require_compare();
     var compareLoose = (a, b) => compare(a, b, true);
@@ -64106,9 +64106,9 @@ var require_compare_loose = __commonJS({
   }
 });
 
-// node_modules/semver/functions/compare-build.js
+// ../db-viewer-build/node_modules/semver/functions/compare-build.js
 var require_compare_build = __commonJS({
-  "node_modules/semver/functions/compare-build.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/compare-build.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var compareBuild = (a, b, loose) => {
@@ -64120,9 +64120,9 @@ var require_compare_build = __commonJS({
   }
 });
 
-// node_modules/semver/functions/sort.js
+// ../db-viewer-build/node_modules/semver/functions/sort.js
 var require_sort = __commonJS({
-  "node_modules/semver/functions/sort.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/sort.js"(exports, module) {
     "use strict";
     var compareBuild = require_compare_build();
     var sort = (list, loose) => list.sort((a, b) => compareBuild(a, b, loose));
@@ -64130,9 +64130,9 @@ var require_sort = __commonJS({
   }
 });
 
-// node_modules/semver/functions/rsort.js
+// ../db-viewer-build/node_modules/semver/functions/rsort.js
 var require_rsort = __commonJS({
-  "node_modules/semver/functions/rsort.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/rsort.js"(exports, module) {
     "use strict";
     var compareBuild = require_compare_build();
     var rsort = (list, loose) => list.sort((a, b) => compareBuild(b, a, loose));
@@ -64140,9 +64140,9 @@ var require_rsort = __commonJS({
   }
 });
 
-// node_modules/semver/functions/gt.js
+// ../db-viewer-build/node_modules/semver/functions/gt.js
 var require_gt = __commonJS({
-  "node_modules/semver/functions/gt.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/gt.js"(exports, module) {
     "use strict";
     var compare = require_compare();
     var gt = (a, b, loose) => compare(a, b, loose) > 0;
@@ -64150,9 +64150,9 @@ var require_gt = __commonJS({
   }
 });
 
-// node_modules/semver/functions/lt.js
+// ../db-viewer-build/node_modules/semver/functions/lt.js
 var require_lt = __commonJS({
-  "node_modules/semver/functions/lt.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/lt.js"(exports, module) {
     "use strict";
     var compare = require_compare();
     var lt = (a, b, loose) => compare(a, b, loose) < 0;
@@ -64160,19 +64160,19 @@ var require_lt = __commonJS({
   }
 });
 
-// node_modules/semver/functions/eq.js
+// ../db-viewer-build/node_modules/semver/functions/eq.js
 var require_eq = __commonJS({
-  "node_modules/semver/functions/eq.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/eq.js"(exports, module) {
     "use strict";
     var compare = require_compare();
-    var eq = (a, b, loose) => compare(a, b, loose) === 0;
-    module.exports = eq;
+    var eq2 = (a, b, loose) => compare(a, b, loose) === 0;
+    module.exports = eq2;
   }
 });
 
-// node_modules/semver/functions/neq.js
+// ../db-viewer-build/node_modules/semver/functions/neq.js
 var require_neq = __commonJS({
-  "node_modules/semver/functions/neq.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/neq.js"(exports, module) {
     "use strict";
     var compare = require_compare();
     var neq = (a, b, loose) => compare(a, b, loose) !== 0;
@@ -64180,9 +64180,9 @@ var require_neq = __commonJS({
   }
 });
 
-// node_modules/semver/functions/gte.js
+// ../db-viewer-build/node_modules/semver/functions/gte.js
 var require_gte = __commonJS({
-  "node_modules/semver/functions/gte.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/gte.js"(exports, module) {
     "use strict";
     var compare = require_compare();
     var gte = (a, b, loose) => compare(a, b, loose) >= 0;
@@ -64190,9 +64190,9 @@ var require_gte = __commonJS({
   }
 });
 
-// node_modules/semver/functions/lte.js
+// ../db-viewer-build/node_modules/semver/functions/lte.js
 var require_lte = __commonJS({
-  "node_modules/semver/functions/lte.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/lte.js"(exports, module) {
     "use strict";
     var compare = require_compare();
     var lte = (a, b, loose) => compare(a, b, loose) <= 0;
@@ -64200,17 +64200,17 @@ var require_lte = __commonJS({
   }
 });
 
-// node_modules/semver/functions/cmp.js
+// ../db-viewer-build/node_modules/semver/functions/cmp.js
 var require_cmp = __commonJS({
-  "node_modules/semver/functions/cmp.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/cmp.js"(exports, module) {
     "use strict";
-    var eq = require_eq();
+    var eq2 = require_eq();
     var neq = require_neq();
     var gt = require_gt();
     var gte = require_gte();
     var lt = require_lt();
     var lte = require_lte();
-    var cmp = (a, op, b, loose) => {
+    var cmp2 = (a, op, b, loose) => {
       switch (op) {
         case "===":
           if (typeof a === "object") {
@@ -64231,7 +64231,7 @@ var require_cmp = __commonJS({
         case "":
         case "=":
         case "==":
-          return eq(a, b, loose);
+          return eq2(a, b, loose);
         case "!=":
           return neq(a, b, loose);
         case ">":
@@ -64246,16 +64246,16 @@ var require_cmp = __commonJS({
           throw new TypeError(`Invalid operator: ${op}`);
       }
     };
-    module.exports = cmp;
+    module.exports = cmp2;
   }
 });
 
-// node_modules/semver/functions/coerce.js
+// ../db-viewer-build/node_modules/semver/functions/coerce.js
 var require_coerce = __commonJS({
-  "node_modules/semver/functions/coerce.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/coerce.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
-    var parse = require_parse();
+    var parse2 = require_parse();
     var { safeRe: re, t } = require_re();
     var coerce = (version, options) => {
       if (version instanceof SemVer) {
@@ -64290,17 +64290,17 @@ var require_coerce = __commonJS({
       const patch = match[4] || "0";
       const prerelease = options.includePrerelease && match[5] ? `-${match[5]}` : "";
       const build = options.includePrerelease && match[6] ? `+${match[6]}` : "";
-      return parse(`${major}.${minor}.${patch}${prerelease}${build}`, options);
+      return parse2(`${major}.${minor}.${patch}${prerelease}${build}`, options);
     };
     module.exports = coerce;
   }
 });
 
-// node_modules/semver/functions/truncate.js
+// ../db-viewer-build/node_modules/semver/functions/truncate.js
 var require_truncate = __commonJS({
-  "node_modules/semver/functions/truncate.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/truncate.js"(exports, module) {
     "use strict";
-    var parse = require_parse();
+    var parse2 = require_parse();
     var constants = require_constants6();
     var SemVer = require_semver();
     var truncate = (version, truncation, options) => {
@@ -64312,7 +64312,7 @@ var require_truncate = __commonJS({
     };
     var cloneInputVersion = (version, options) => {
       const versionStringToParse = version instanceof SemVer ? version.version : version;
-      return parse(versionStringToParse, options);
+      return parse2(versionStringToParse, options);
     };
     var doTruncation = (version, truncation) => {
       if (isPrerelease(truncation)) {
@@ -64337,9 +64337,9 @@ var require_truncate = __commonJS({
   }
 });
 
-// node_modules/semver/internal/lrucache.js
+// ../db-viewer-build/node_modules/semver/internal/lrucache.js
 var require_lrucache = __commonJS({
-  "node_modules/semver/internal/lrucache.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/internal/lrucache.js"(exports, module) {
     "use strict";
     var LRUCache = class {
       constructor() {
@@ -64375,9 +64375,9 @@ var require_lrucache = __commonJS({
   }
 });
 
-// node_modules/semver/internal/trim-comparator-whitespace.js
+// ../db-viewer-build/node_modules/semver/internal/trim-comparator-whitespace.js
 var require_trim_comparator_whitespace = __commonJS({
-  "node_modules/semver/internal/trim-comparator-whitespace.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/internal/trim-comparator-whitespace.js"(exports, module) {
     "use strict";
     var {
       MAX_LENGTH,
@@ -64566,9 +64566,9 @@ var require_trim_comparator_whitespace = __commonJS({
   }
 });
 
-// node_modules/semver/classes/range.js
+// ../db-viewer-build/node_modules/semver/classes/range.js
 var require_range = __commonJS({
-  "node_modules/semver/classes/range.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/classes/range.js"(exports, module) {
     "use strict";
     var SPACE_CHARACTERS = /\s+/g;
     var Range = class _Range {
@@ -64938,8 +64938,8 @@ var require_range = __commonJS({
             continue;
           }
           if (set[i].semver.prerelease.length > 0) {
-            const allowed = set[i].semver;
-            if (allowed.major === version.major && allowed.minor === version.minor && allowed.patch === version.patch) {
+            const allowed2 = set[i].semver;
+            if (allowed2.major === version.major && allowed2.minor === version.minor && allowed2.patch === version.patch) {
               return true;
             }
           }
@@ -64951,9 +64951,9 @@ var require_range = __commonJS({
   }
 });
 
-// node_modules/semver/classes/comparator.js
+// ../db-viewer-build/node_modules/semver/classes/comparator.js
 var require_comparator = __commonJS({
-  "node_modules/semver/classes/comparator.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/classes/comparator.js"(exports, module) {
     "use strict";
     var ANY = Symbol("SemVer ANY");
     var Comparator = class _Comparator {
@@ -65012,7 +65012,7 @@ var require_comparator = __commonJS({
             return false;
           }
         }
-        return cmp(version, this.operator, this.semver, this.options);
+        return cmp2(version, this.operator, this.semver, this.options);
       }
       intersects(comp, options) {
         if (!(comp instanceof _Comparator)) {
@@ -65045,10 +65045,10 @@ var require_comparator = __commonJS({
         if (this.semver.version === comp.semver.version && this.operator.includes("=") && comp.operator.includes("=")) {
           return true;
         }
-        if (cmp(this.semver, "<", comp.semver, options) && this.operator.startsWith(">") && comp.operator.startsWith("<")) {
+        if (cmp2(this.semver, "<", comp.semver, options) && this.operator.startsWith(">") && comp.operator.startsWith("<")) {
           return true;
         }
-        if (cmp(this.semver, ">", comp.semver, options) && this.operator.startsWith("<") && comp.operator.startsWith(">")) {
+        if (cmp2(this.semver, ">", comp.semver, options) && this.operator.startsWith("<") && comp.operator.startsWith(">")) {
           return true;
         }
         return false;
@@ -65057,16 +65057,16 @@ var require_comparator = __commonJS({
     module.exports = Comparator;
     var parseOptions = require_parse_options();
     var { safeRe: re, t } = require_re();
-    var cmp = require_cmp();
+    var cmp2 = require_cmp();
     var debug = require_debug2();
     var SemVer = require_semver();
     var Range = require_range();
   }
 });
 
-// node_modules/semver/functions/satisfies.js
+// ../db-viewer-build/node_modules/semver/functions/satisfies.js
 var require_satisfies = __commonJS({
-  "node_modules/semver/functions/satisfies.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/functions/satisfies.js"(exports, module) {
     "use strict";
     var Range = require_range();
     var satisfies = (version, range, options) => {
@@ -65081,9 +65081,9 @@ var require_satisfies = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/to-comparators.js
+// ../db-viewer-build/node_modules/semver/ranges/to-comparators.js
 var require_to_comparators = __commonJS({
-  "node_modules/semver/ranges/to-comparators.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/to-comparators.js"(exports, module) {
     "use strict";
     var Range = require_range();
     var toComparators = (range, options) => new Range(range, options).set.map((comp) => comp.map((c) => c.value).join(" ").trim().split(" "));
@@ -65091,9 +65091,9 @@ var require_to_comparators = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/max-satisfying.js
+// ../db-viewer-build/node_modules/semver/ranges/max-satisfying.js
 var require_max_satisfying = __commonJS({
-  "node_modules/semver/ranges/max-satisfying.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/max-satisfying.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var Range = require_range();
@@ -65120,9 +65120,9 @@ var require_max_satisfying = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/min-satisfying.js
+// ../db-viewer-build/node_modules/semver/ranges/min-satisfying.js
 var require_min_satisfying = __commonJS({
-  "node_modules/semver/ranges/min-satisfying.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/min-satisfying.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var Range = require_range();
@@ -65149,9 +65149,9 @@ var require_min_satisfying = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/min-version.js
+// ../db-viewer-build/node_modules/semver/ranges/min-version.js
 var require_min_version = __commonJS({
-  "node_modules/semver/ranges/min-version.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/min-version.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var Range = require_range();
@@ -65208,9 +65208,9 @@ var require_min_version = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/valid.js
+// ../db-viewer-build/node_modules/semver/ranges/valid.js
 var require_valid2 = __commonJS({
-  "node_modules/semver/ranges/valid.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/valid.js"(exports, module) {
     "use strict";
     var Range = require_range();
     var validRange = (range, options) => {
@@ -65224,9 +65224,9 @@ var require_valid2 = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/outside.js
+// ../db-viewer-build/node_modules/semver/ranges/outside.js
 var require_outside = __commonJS({
-  "node_modules/semver/ranges/outside.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/outside.js"(exports, module) {
     "use strict";
     var SemVer = require_semver();
     var Comparator = require_comparator();
@@ -65293,9 +65293,9 @@ var require_outside = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/gtr.js
+// ../db-viewer-build/node_modules/semver/ranges/gtr.js
 var require_gtr = __commonJS({
-  "node_modules/semver/ranges/gtr.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/gtr.js"(exports, module) {
     "use strict";
     var outside = require_outside();
     var gtr = (version, range, options) => outside(version, range, ">", options);
@@ -65303,9 +65303,9 @@ var require_gtr = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/ltr.js
+// ../db-viewer-build/node_modules/semver/ranges/ltr.js
 var require_ltr = __commonJS({
-  "node_modules/semver/ranges/ltr.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/ltr.js"(exports, module) {
     "use strict";
     var outside = require_outside();
     var ltr = (version, range, options) => outside(version, range, "<", options);
@@ -65313,9 +65313,9 @@ var require_ltr = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/intersects.js
+// ../db-viewer-build/node_modules/semver/ranges/intersects.js
 var require_intersects = __commonJS({
-  "node_modules/semver/ranges/intersects.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/intersects.js"(exports, module) {
     "use strict";
     var Range = require_range();
     var intersects = (r1, r2, options) => {
@@ -65327,9 +65327,9 @@ var require_intersects = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/simplify.js
+// ../db-viewer-build/node_modules/semver/ranges/simplify.js
 var require_simplify = __commonJS({
-  "node_modules/semver/ranges/simplify.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/simplify.js"(exports, module) {
     "use strict";
     var satisfies = require_satisfies();
     var compare = require_compare();
@@ -65377,9 +65377,9 @@ var require_simplify = __commonJS({
   }
 });
 
-// node_modules/semver/ranges/subset.js
+// ../db-viewer-build/node_modules/semver/ranges/subset.js
 var require_subset = __commonJS({
-  "node_modules/semver/ranges/subset.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/ranges/subset.js"(exports, module) {
     "use strict";
     var Range = require_range();
     var Comparator = require_comparator();
@@ -65452,15 +65452,15 @@ var require_subset = __commonJS({
           return null;
         }
       }
-      for (const eq of eqSet) {
-        if (gt && !satisfies(eq, String(gt), options)) {
+      for (const eq2 of eqSet) {
+        if (gt && !satisfies(eq2, String(gt), options)) {
           return null;
         }
-        if (lt && !satisfies(eq, String(lt), options)) {
+        if (lt && !satisfies(eq2, String(lt), options)) {
           return null;
         }
         for (const c of dom) {
-          if (!satisfies(eq, String(c), options)) {
+          if (!satisfies(eq2, String(c), options)) {
             return false;
           }
         }
@@ -65539,15 +65539,15 @@ var require_subset = __commonJS({
   }
 });
 
-// node_modules/semver/index.js
+// ../db-viewer-build/node_modules/semver/index.js
 var require_semver2 = __commonJS({
-  "node_modules/semver/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/semver/index.js"(exports, module) {
     "use strict";
     var internalRe = require_re();
     var constants = require_constants6();
     var SemVer = require_semver();
     var identifiers = require_identifiers();
-    var parse = require_parse();
+    var parse2 = require_parse();
     var valid = require_valid();
     var clean = require_clean();
     var inc = require_inc();
@@ -65564,11 +65564,11 @@ var require_semver2 = __commonJS({
     var rsort = require_rsort();
     var gt = require_gt();
     var lt = require_lt();
-    var eq = require_eq();
+    var eq2 = require_eq();
     var neq = require_neq();
     var gte = require_gte();
     var lte = require_lte();
-    var cmp = require_cmp();
+    var cmp2 = require_cmp();
     var coerce = require_coerce();
     var truncate = require_truncate();
     var Comparator = require_comparator();
@@ -65586,7 +65586,7 @@ var require_semver2 = __commonJS({
     var simplifyRange = require_simplify();
     var subset = require_subset();
     module.exports = {
-      parse,
+      parse: parse2,
       valid,
       clean,
       inc,
@@ -65603,11 +65603,11 @@ var require_semver2 = __commonJS({
       rsort,
       gt,
       lt,
-      eq,
+      eq: eq2,
       neq,
       gte,
       lte,
-      cmp,
+      cmp: cmp2,
       coerce,
       truncate,
       Comparator,
@@ -65636,25 +65636,25 @@ var require_semver2 = __commonJS({
   }
 });
 
-// node_modules/jsonwebtoken/lib/asymmetricKeyDetailsSupported.js
+// ../db-viewer-build/node_modules/jsonwebtoken/lib/asymmetricKeyDetailsSupported.js
 var require_asymmetricKeyDetailsSupported = __commonJS({
-  "node_modules/jsonwebtoken/lib/asymmetricKeyDetailsSupported.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/lib/asymmetricKeyDetailsSupported.js"(exports, module) {
     var semver = require_semver2();
     module.exports = semver.satisfies(process.version, ">=15.7.0");
   }
 });
 
-// node_modules/jsonwebtoken/lib/rsaPssKeyDetailsSupported.js
+// ../db-viewer-build/node_modules/jsonwebtoken/lib/rsaPssKeyDetailsSupported.js
 var require_rsaPssKeyDetailsSupported = __commonJS({
-  "node_modules/jsonwebtoken/lib/rsaPssKeyDetailsSupported.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/lib/rsaPssKeyDetailsSupported.js"(exports, module) {
     var semver = require_semver2();
     module.exports = semver.satisfies(process.version, ">=16.9.0");
   }
 });
 
-// node_modules/jsonwebtoken/lib/validateAsymmetricKey.js
+// ../db-viewer-build/node_modules/jsonwebtoken/lib/validateAsymmetricKey.js
 var require_validateAsymmetricKey = __commonJS({
-  "node_modules/jsonwebtoken/lib/validateAsymmetricKey.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/lib/validateAsymmetricKey.js"(exports, module) {
     var ASYMMETRIC_KEY_DETAILS_SUPPORTED = require_asymmetricKeyDetailsSupported();
     var RSA_PSS_KEY_DETAILS_SUPPORTED = require_rsaPssKeyDetailsSupported();
     var allowedAlgorithmsForKeys = {
@@ -65705,21 +65705,21 @@ var require_validateAsymmetricKey = __commonJS({
   }
 });
 
-// node_modules/jsonwebtoken/lib/psSupported.js
+// ../db-viewer-build/node_modules/jsonwebtoken/lib/psSupported.js
 var require_psSupported = __commonJS({
-  "node_modules/jsonwebtoken/lib/psSupported.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/lib/psSupported.js"(exports, module) {
     var semver = require_semver2();
     module.exports = semver.satisfies(process.version, "^6.12.0 || >=8.0.0");
   }
 });
 
-// node_modules/jsonwebtoken/verify.js
+// ../db-viewer-build/node_modules/jsonwebtoken/verify.js
 var require_verify = __commonJS({
-  "node_modules/jsonwebtoken/verify.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/verify.js"(exports, module) {
     var JsonWebTokenError = require_JsonWebTokenError();
     var NotBeforeError = require_NotBeforeError();
     var TokenExpiredError = require_TokenExpiredError();
-    var decode = require_decode();
+    var decode2 = require_decode();
     var timespan = require_timespan();
     var validateAsymmetricKey = require_validateAsymmetricKey();
     var PS_SUPPORTED = require_psSupported();
@@ -65773,7 +65773,7 @@ var require_verify = __commonJS({
       }
       let decodedToken;
       try {
-        decodedToken = decode(jwtString, { complete: true });
+        decodedToken = decode2(jwtString, { complete: true });
       } catch (err) {
         return done(err);
       }
@@ -65928,9 +65928,9 @@ var require_verify = __commonJS({
   }
 });
 
-// node_modules/lodash.includes/index.js
+// ../db-viewer-build/node_modules/lodash.includes/index.js
 var require_lodash = __commonJS({
-  "node_modules/lodash.includes/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/lodash.includes/index.js"(exports, module) {
     var INFINITY = 1 / 0;
     var MAX_SAFE_INTEGER = 9007199254740991;
     var MAX_INTEGER = 17976931348623157e292;
@@ -66112,9 +66112,9 @@ var require_lodash = __commonJS({
   }
 });
 
-// node_modules/lodash.isboolean/index.js
+// ../db-viewer-build/node_modules/lodash.isboolean/index.js
 var require_lodash2 = __commonJS({
-  "node_modules/lodash.isboolean/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/lodash.isboolean/index.js"(exports, module) {
     var boolTag = "[object Boolean]";
     var objectProto = Object.prototype;
     var objectToString = objectProto.toString;
@@ -66128,9 +66128,9 @@ var require_lodash2 = __commonJS({
   }
 });
 
-// node_modules/lodash.isinteger/index.js
+// ../db-viewer-build/node_modules/lodash.isinteger/index.js
 var require_lodash3 = __commonJS({
-  "node_modules/lodash.isinteger/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/lodash.isinteger/index.js"(exports, module) {
     var INFINITY = 1 / 0;
     var MAX_INTEGER = 17976931348623157e292;
     var NAN = 0 / 0;
@@ -66192,9 +66192,9 @@ var require_lodash3 = __commonJS({
   }
 });
 
-// node_modules/lodash.isnumber/index.js
+// ../db-viewer-build/node_modules/lodash.isnumber/index.js
 var require_lodash4 = __commonJS({
-  "node_modules/lodash.isnumber/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/lodash.isnumber/index.js"(exports, module) {
     var numberTag = "[object Number]";
     var objectProto = Object.prototype;
     var objectToString = objectProto.toString;
@@ -66208,9 +66208,9 @@ var require_lodash4 = __commonJS({
   }
 });
 
-// node_modules/lodash.isplainobject/index.js
+// ../db-viewer-build/node_modules/lodash.isplainobject/index.js
 var require_lodash5 = __commonJS({
-  "node_modules/lodash.isplainobject/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/lodash.isplainobject/index.js"(exports, module) {
     var objectTag = "[object Object]";
     function isHostObject(value) {
       var result = false;
@@ -66252,9 +66252,9 @@ var require_lodash5 = __commonJS({
   }
 });
 
-// node_modules/lodash.isstring/index.js
+// ../db-viewer-build/node_modules/lodash.isstring/index.js
 var require_lodash6 = __commonJS({
-  "node_modules/lodash.isstring/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/lodash.isstring/index.js"(exports, module) {
     var stringTag = "[object String]";
     var objectProto = Object.prototype;
     var objectToString = objectProto.toString;
@@ -66269,9 +66269,9 @@ var require_lodash6 = __commonJS({
   }
 });
 
-// node_modules/lodash.once/index.js
+// ../db-viewer-build/node_modules/lodash.once/index.js
 var require_lodash7 = __commonJS({
-  "node_modules/lodash.once/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/lodash.once/index.js"(exports, module) {
     var FUNC_ERROR_TEXT = "Expected a function";
     var INFINITY = 1 / 0;
     var MAX_INTEGER = 17976931348623157e292;
@@ -66350,9 +66350,9 @@ var require_lodash7 = __commonJS({
   }
 });
 
-// node_modules/jsonwebtoken/sign.js
+// ../db-viewer-build/node_modules/jsonwebtoken/sign.js
 var require_sign = __commonJS({
-  "node_modules/jsonwebtoken/sign.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/sign.js"(exports, module) {
     var timespan = require_timespan();
     var PS_SUPPORTED = require_psSupported();
     var validateAsymmetricKey = require_validateAsymmetricKey();
@@ -66575,9 +66575,9 @@ var require_sign = __commonJS({
   }
 });
 
-// node_modules/jsonwebtoken/index.js
+// ../db-viewer-build/node_modules/jsonwebtoken/index.js
 var require_jsonwebtoken = __commonJS({
-  "node_modules/jsonwebtoken/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/jsonwebtoken/index.js"(exports, module) {
     module.exports = {
       decode: require_decode(),
       verify: require_verify(),
@@ -66589,9 +66589,9 @@ var require_jsonwebtoken = __commonJS({
   }
 });
 
-// node_modules/@azure/msal-node/lib/msal-node.cjs
+// ../db-viewer-build/node_modules/@azure/msal-node/lib/msal-node.cjs
 var require_msal_node = __commonJS({
-  "node_modules/@azure/msal-node/lib/msal-node.cjs"(exports) {
+  "../db-viewer-build/node_modules/@azure/msal-node/lib/msal-node.cjs"(exports) {
     "use strict";
     var node_crypto = __require("node:crypto");
     var crypto = __require("crypto");
@@ -67431,12 +67431,12 @@ var require_msal_node = __commonJS({
       static queryStringToObject(query) {
         const obj = {};
         const params = query.split("&");
-        const decode = (s) => decodeURIComponent(s.replace(/\+/g, " "));
+        const decode2 = (s) => decodeURIComponent(s.replace(/\+/g, " "));
         params.forEach((pair) => {
           if (pair.trim()) {
             const [key, value] = pair.split(/=(.+)/g, 2);
             if (key && value) {
-              obj[decode(key)] = decode(value);
+              obj[decode2(key)] = decode2(value);
             }
           }
         });
@@ -77518,9 +77518,9 @@ ${serverError}`, correlationId);
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/random.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/random.js
 var require_random = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/random.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/random.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -77552,9 +77552,9 @@ var require_random = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/delay.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/delay.js
 var require_delay = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/delay.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/delay.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -77587,9 +77587,9 @@ var require_delay = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/object.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/object.js
 var require_object = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/object.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/object.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -77618,9 +77618,9 @@ var require_object = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/error.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/error.js
 var require_error2 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/error.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/error.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -77655,9 +77655,9 @@ var require_error2 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/sha256.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/sha256.js
 var require_sha256 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/sha256.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/sha256.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -77692,9 +77692,9 @@ var require_sha256 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/uuidUtils.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/uuidUtils.js
 var require_uuidUtils = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/uuidUtils.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/uuidUtils.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -77723,9 +77723,9 @@ var require_uuidUtils = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/bytesEncoding.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/bytesEncoding.js
 var require_bytesEncoding = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/bytesEncoding.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/bytesEncoding.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -77758,9 +77758,9 @@ var require_bytesEncoding = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/sanitizer.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/sanitizer.js
 var require_sanitizer = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/sanitizer.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/sanitizer.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -77929,9 +77929,9 @@ var require_sanitizer = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/log.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/log.js
 var require_log2 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/log.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/log.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -77959,9 +77959,9 @@ var require_log2 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/responseBody.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/responseBody.js
 var require_responseBody = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/responseBody.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/responseBody.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78107,9 +78107,9 @@ var require_responseBody = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/internal.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/internal.js
 var require_internal3 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/internal.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/internal.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78164,9 +78164,9 @@ var require_internal3 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-util/dist/commonjs/aborterUtils.js
+// ../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/aborterUtils.js
 var require_aborterUtils = __commonJS({
-  "node_modules/@azure/core-util/dist/commonjs/aborterUtils.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/aborterUtils.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78207,9 +78207,9 @@ var require_aborterUtils = __commonJS({
   }
 });
 
-// node_modules/@azure/abort-controller/dist/commonjs/AbortError.js
+// ../db-viewer-build/node_modules/@azure/abort-controller/dist/commonjs/AbortError.js
 var require_AbortError = __commonJS({
-  "node_modules/@azure/abort-controller/dist/commonjs/AbortError.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/abort-controller/dist/commonjs/AbortError.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78241,9 +78241,9 @@ var require_AbortError = __commonJS({
   }
 });
 
-// node_modules/@azure/abort-controller/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@azure/abort-controller/dist/commonjs/index.js
 var require_commonjs3 = __commonJS({
-  "node_modules/@azure/abort-controller/dist/commonjs/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/abort-controller/dist/commonjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78270,9 +78270,9 @@ var require_commonjs3 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-util/dist/commonjs/createAbortablePromise.js
+// ../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/createAbortablePromise.js
 var require_createAbortablePromise = __commonJS({
-  "node_modules/@azure/core-util/dist/commonjs/createAbortablePromise.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/createAbortablePromise.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78333,9 +78333,9 @@ var require_createAbortablePromise = __commonJS({
   }
 });
 
-// node_modules/@azure/core-util/dist/commonjs/delay.js
+// ../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/delay.js
 var require_delay2 = __commonJS({
-  "node_modules/@azure/core-util/dist/commonjs/delay.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/delay.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78377,9 +78377,9 @@ var require_delay2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-util/dist/commonjs/error.js
+// ../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/error.js
 var require_error3 = __commonJS({
-  "node_modules/@azure/core-util/dist/commonjs/error.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/error.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78423,9 +78423,9 @@ var require_error3 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-util/dist/commonjs/typeGuards.js
+// ../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/typeGuards.js
 var require_typeGuards = __commonJS({
-  "node_modules/@azure/core-util/dist/commonjs/typeGuards.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/typeGuards.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78470,9 +78470,9 @@ var require_typeGuards = __commonJS({
   }
 });
 
-// node_modules/@azure/core-util/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/index.js
 var require_commonjs4 = __commonJS({
-  "node_modules/@azure/core-util/dist/commonjs/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-util/dist/commonjs/index.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -78572,9 +78572,9 @@ var require_commonjs4 = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/msal/msal.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/msal/msal.js
 var require_msal = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/msal/msal.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/msal/msal.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78602,9 +78602,9 @@ var require_msal = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/msal/utils.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/msal/utils.js
 var require_utils6 = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/msal/utils.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/msal/utils.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -78683,22 +78683,22 @@ var require_utils6 = __commonJS({
       }
       return [];
     }
-    var defaultLoggerCallback = (credLogger, platform2 = import_core_util.isNodeLike ? "Node" : "Browser") => (level, message, containsPii) => {
+    var defaultLoggerCallback = (credLogger, platform4 = import_core_util.isNodeLike ? "Node" : "Browser") => (level, message, containsPii) => {
       if (containsPii) {
         return;
       }
       switch (level) {
         case import_msal.LogLevel.Error:
-          credLogger.info(`MSAL ${platform2} V2 error: ${message}`);
+          credLogger.info(`MSAL ${platform4} V2 error: ${message}`);
           return;
         case import_msal.LogLevel.Info:
-          credLogger.info(`MSAL ${platform2} V2 info message: ${message}`);
+          credLogger.info(`MSAL ${platform4} V2 info message: ${message}`);
           return;
         case import_msal.LogLevel.Verbose:
-          credLogger.info(`MSAL ${platform2} V2 verbose message: ${message}`);
+          credLogger.info(`MSAL ${platform4} V2 verbose message: ${message}`);
           return;
         case import_msal.LogLevel.Warning:
-          credLogger.info(`MSAL ${platform2} V2 warning: ${message}`);
+          credLogger.info(`MSAL ${platform4} V2 warning: ${message}`);
           return;
       }
     };
@@ -78792,7 +78792,7 @@ var require_utils6 = __commonJS({
   }
 });
 
-// node_modules/tslib/tslib.es6.mjs
+// ../db-viewer-build/node_modules/tslib/tslib.es6.mjs
 var tslib_es6_exports = {};
 __export(tslib_es6_exports, {
   __addDisposableResource: () => __addDisposableResource,
@@ -79240,7 +79240,7 @@ function __rewriteRelativeImportExtension(path3, preserveJsx, extraExtensions, i
 }
 var extendStatics, __assign, __createBinding, __setModuleDefault, ownKeys, _SuppressedError, tslib_es6_default;
 var init_tslib_es6 = __esm({
-  "node_modules/tslib/tslib.es6.mjs"() {
+  "../db-viewer-build/node_modules/tslib/tslib.es6.mjs"() {
     extendStatics = function(d, b) {
       extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
         d2.__proto__ = b2;
@@ -79326,9 +79326,9 @@ var init_tslib_es6 = __esm({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/base64.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/base64.js
 var require_base64 = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/base64.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/base64.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.encodeString = encodeString;
@@ -79351,9 +79351,9 @@ var require_base64 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/interfaces.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/interfaces.js
 var require_interfaces = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/interfaces.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/interfaces.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.XML_CHARKEY = exports.XML_ATTRKEY = void 0;
@@ -79362,9 +79362,9 @@ var require_interfaces = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/utils.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/utils.js
 var require_utils7 = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/utils.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/utils.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.isPrimitiveBody = isPrimitiveBody;
@@ -79440,9 +79440,9 @@ var require_utils7 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/serializer.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/serializer.js
 var require_serializer2 = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/serializer.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/serializer.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.MapperTypeNames = void 0;
@@ -80226,9 +80226,9 @@ var require_serializer2 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/abort-controller/AbortError.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/abort-controller/AbortError.js
 var require_AbortError2 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/abort-controller/AbortError.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/abort-controller/AbortError.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -80260,9 +80260,9 @@ var require_AbortError2 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/httpHeaders.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/httpHeaders.js
 var require_httpHeaders = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/httpHeaders.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/httpHeaders.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -80372,9 +80372,9 @@ var require_httpHeaders = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/pipelineRequest.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/pipelineRequest.js
 var require_pipelineRequest = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/pipelineRequest.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/pipelineRequest.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -80447,9 +80447,9 @@ var require_pipelineRequest = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/pipeline.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/pipeline.js
 var require_pipeline = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/pipeline.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/pipeline.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -80657,9 +80657,9 @@ var require_pipeline = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/inspect.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/inspect.js
 var require_inspect = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/inspect.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/inspect.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -80687,9 +80687,9 @@ var require_inspect = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/restError.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/restError.js
 var require_restError = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/restError.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/restError.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -80785,9 +80785,9 @@ var require_restError = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/requestBodyHeaders.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/requestBodyHeaders.js
 var require_requestBodyHeaders = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/requestBodyHeaders.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/requestBodyHeaders.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -80895,9 +80895,9 @@ var require_requestBodyHeaders = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/nodeExpectContinue.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/nodeExpectContinue.js
 var require_nodeExpectContinue = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/nodeExpectContinue.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/nodeExpectContinue.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -81109,9 +81109,9 @@ var require_nodeExpectContinue = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/nodeHttpClient.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/nodeHttpClient.js
 var require_nodeHttpClient = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/nodeHttpClient.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/nodeHttpClient.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -81147,7 +81147,7 @@ var require_nodeHttpClient = __commonJS({
     module.exports = __toCommonJS2(nodeHttpClient_exports);
     var import_node_http = __toESM2(__require("node:http"));
     var import_node_https = __toESM2(__require("node:https"));
-    var import_node_zlib = __toESM2(__require("node:zlib"));
+    var import_node_zlib2 = __toESM2(__require("node:zlib"));
     var import_node_stream = __require("node:stream");
     var import_node_util7 = __require("node:util");
     var import_AbortError = require_AbortError2();
@@ -81544,9 +81544,9 @@ var require_nodeHttpClient = __commonJS({
     function getDecodedResponseStream(stream, headers, abortSignal2) {
       const contentEncoding = headers.get("Content-Encoding");
       if (contentEncoding === "gzip") {
-        return pipeResponseStream(stream, import_node_zlib.default.createGunzip(), abortSignal2);
+        return pipeResponseStream(stream, import_node_zlib2.default.createGunzip(), abortSignal2);
       } else if (contentEncoding === "deflate") {
-        return pipeResponseStream(stream, import_node_zlib.default.createInflate(), abortSignal2);
+        return pipeResponseStream(stream, import_node_zlib2.default.createInflate(), abortSignal2);
       }
       return stream;
     }
@@ -81641,9 +81641,9 @@ var require_nodeHttpClient = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/defaultHttpClient.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/defaultHttpClient.js
 var require_defaultHttpClient = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/defaultHttpClient.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/defaultHttpClient.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -81673,9 +81673,9 @@ var require_defaultHttpClient = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/logPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/logPolicy.js
 var require_logPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/logPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/logPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -81725,9 +81725,9 @@ var require_logPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/userAgentPlatform.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/userAgentPlatform.js
 var require_userAgentPlatform = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/userAgentPlatform.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/userAgentPlatform.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -81761,14 +81761,14 @@ var require_userAgentPlatform = __commonJS({
       setPlatformSpecificData: () => setPlatformSpecificData2
     });
     module.exports = __toCommonJS2(userAgentPlatform_exports);
-    var import_node_os3 = __toESM2(__require("node:os"));
+    var import_node_os5 = __toESM2(__require("node:os"));
     var import_node_process9 = __toESM2(__require("node:process"));
     function getHeaderName() {
       return "User-Agent";
     }
     async function setPlatformSpecificData2(map) {
       if (import_node_process9.default && import_node_process9.default.versions) {
-        const osInfo = `${import_node_os3.default.type()} ${import_node_os3.default.release()}; ${import_node_os3.default.arch()}`;
+        const osInfo = `${import_node_os5.default.type()} ${import_node_os5.default.release()}; ${import_node_os5.default.arch()}`;
         if (import_node_process9.default.versions.bun) {
           map.set("Bun", `${import_node_process9.default.versions.bun} (${osInfo})`);
         } else if (import_node_process9.default.versions.deno) {
@@ -81781,9 +81781,9 @@ var require_userAgentPlatform = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/constants.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/constants.js
 var require_constants7 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/constants.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/constants.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -81812,9 +81812,9 @@ var require_constants7 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/userAgent.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/userAgent.js
 var require_userAgent = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/userAgent.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/userAgent.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -81863,9 +81863,9 @@ var require_userAgent = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/userAgentPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/userAgentPolicy.js
 var require_userAgentPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/userAgentPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/userAgentPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -81907,9 +81907,9 @@ var require_userAgentPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/helpers.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/helpers.js
 var require_helpers2 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/helpers.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/helpers.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -81978,9 +81978,9 @@ var require_helpers2 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/retryStrategies/throttlingRetryStrategy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/retryStrategies/throttlingRetryStrategy.js
 var require_throttlingRetryStrategy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/retryStrategies/throttlingRetryStrategy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/retryStrategies/throttlingRetryStrategy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -82046,9 +82046,9 @@ var require_throttlingRetryStrategy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/retryStrategies/exponentialRetryStrategy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/retryStrategies/exponentialRetryStrategy.js
 var require_exponentialRetryStrategy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/retryStrategies/exponentialRetryStrategy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/retryStrategies/exponentialRetryStrategy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -82115,9 +82115,9 @@ var require_exponentialRetryStrategy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/retryPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/retryPolicy.js
 var require_retryPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/retryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/retryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -82249,9 +82249,9 @@ var require_retryPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/defaultRetryPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/defaultRetryPolicy.js
 var require_defaultRetryPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/defaultRetryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/defaultRetryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -82291,9 +82291,9 @@ var require_defaultRetryPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/formData.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/formData.js
 var require_formData = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/formData.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/formData.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -82334,9 +82334,9 @@ var require_formData = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/formDataPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/formDataPolicy.js
 var require_formDataPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/formDataPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/formDataPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -82439,9 +82439,9 @@ var require_formDataPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/agentPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/agentPolicy.js
 var require_agentPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/agentPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/agentPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -82480,9 +82480,9 @@ var require_agentPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/tlsPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/tlsPolicy.js
 var require_tlsPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/tlsPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/tlsPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -82521,9 +82521,9 @@ var require_tlsPolicy = __commonJS({
   }
 });
 
-// node_modules/agent-base/dist/helpers.js
+// ../db-viewer-build/node_modules/agent-base/dist/helpers.js
 var require_helpers3 = __commonJS({
-  "node_modules/agent-base/dist/helpers.js"(exports) {
+  "../db-viewer-build/node_modules/agent-base/dist/helpers.js"(exports) {
     "use strict";
     var __createBinding2 = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -82591,9 +82591,9 @@ var require_helpers3 = __commonJS({
   }
 });
 
-// node_modules/agent-base/dist/index.js
+// ../db-viewer-build/node_modules/agent-base/dist/index.js
 var require_dist2 = __commonJS({
-  "node_modules/agent-base/dist/index.js"(exports) {
+  "../db-viewer-build/node_modules/agent-base/dist/index.js"(exports) {
     "use strict";
     var __createBinding2 = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -82747,9 +82747,9 @@ var require_dist2 = __commonJS({
   }
 });
 
-// node_modules/https-proxy-agent/dist/parse-proxy-response.js
+// ../db-viewer-build/node_modules/https-proxy-agent/dist/parse-proxy-response.js
 var require_parse_proxy_response = __commonJS({
-  "node_modules/https-proxy-agent/dist/parse-proxy-response.js"(exports) {
+  "../db-viewer-build/node_modules/https-proxy-agent/dist/parse-proxy-response.js"(exports) {
     "use strict";
     var __importDefault2 = exports && exports.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -82843,9 +82843,9 @@ var require_parse_proxy_response = __commonJS({
   }
 });
 
-// node_modules/https-proxy-agent/dist/index.js
+// ../db-viewer-build/node_modules/https-proxy-agent/dist/index.js
 var require_dist3 = __commonJS({
-  "node_modules/https-proxy-agent/dist/index.js"(exports) {
+  "../db-viewer-build/node_modules/https-proxy-agent/dist/index.js"(exports) {
     "use strict";
     var __createBinding2 = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -82993,9 +82993,9 @@ var require_dist3 = __commonJS({
   }
 });
 
-// node_modules/http-proxy-agent/dist/index.js
+// ../db-viewer-build/node_modules/http-proxy-agent/dist/index.js
 var require_dist4 = __commonJS({
-  "node_modules/http-proxy-agent/dist/index.js"(exports) {
+  "../db-viewer-build/node_modules/http-proxy-agent/dist/index.js"(exports) {
     "use strict";
     var __createBinding2 = exports && exports.__createBinding || (Object.create ? function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
@@ -83123,9 +83123,9 @@ var require_dist4 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/proxyPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/proxyPolicy.js
 var require_proxyPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/proxyPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/proxyPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83305,9 +83305,9 @@ var require_proxyPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/decompressResponsePolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/decompressResponsePolicy.js
 var require_decompressResponsePolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/decompressResponsePolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/decompressResponsePolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83346,9 +83346,9 @@ var require_decompressResponsePolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/redirectPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/redirectPolicy.js
 var require_redirectPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/redirectPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/redirectPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83420,9 +83420,9 @@ var require_redirectPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/platformPolicies.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/platformPolicies.js
 var require_platformPolicies = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/platformPolicies.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/platformPolicies.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83464,9 +83464,9 @@ var require_platformPolicies = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/typeGuards-node.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/typeGuards-node.js
 var require_typeGuards_node = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/typeGuards-node.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/typeGuards-node.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83500,9 +83500,9 @@ var require_typeGuards_node = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/typeGuards.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/typeGuards.js
 var require_typeGuards2 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/typeGuards.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/typeGuards.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83542,9 +83542,9 @@ var require_typeGuards2 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/util/concat.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/concat.js
 var require_concat = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/util/concat.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/util/concat.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83608,9 +83608,9 @@ var require_concat = __commonJS({
         return ensureNodeStream(source);
       }
     }
-    async function concat(sources) {
+    async function concat(sources2) {
       return function() {
-        const streams = sources.map((x) => typeof x === "function" ? x() : x).map(toStream);
+        const streams = sources2.map((x) => typeof x === "function" ? x() : x).map(toStream);
         return import_stream.Readable.from(
           async function* () {
             for (const stream of streams) {
@@ -83625,9 +83625,9 @@ var require_concat = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/multipartPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/multipartPolicy.js
 var require_multipartPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/multipartPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/multipartPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83675,9 +83675,9 @@ var require_multipartPolicy = __commonJS({
         return void 0;
       }
     }
-    function getTotalLength(sources) {
+    function getTotalLength(sources2) {
       let total = 0;
-      for (const source of sources) {
+      for (const source of sources2) {
         const partLength = getLength(source);
         if (partLength === void 0) {
           return void 0;
@@ -83688,7 +83688,7 @@ var require_multipartPolicy = __commonJS({
       return total;
     }
     async function buildRequestBody(request, parts, boundary) {
-      const sources = [
+      const sources2 = [
         (0, import_bytesEncoding.stringToUint8Array)(`--${boundary}`, "utf-8"),
         ...parts.flatMap((part) => [
           (0, import_bytesEncoding.stringToUint8Array)("\r\n", "utf-8"),
@@ -83700,11 +83700,11 @@ var require_multipartPolicy = __commonJS({
         ]),
         (0, import_bytesEncoding.stringToUint8Array)("--\r\n\r\n", "utf-8")
       ];
-      const contentLength = getTotalLength(sources);
+      const contentLength = getTotalLength(sources2);
       if (contentLength) {
         request.headers.set("Content-Length", contentLength);
       }
-      request.body = await (0, import_concat.concat)(sources);
+      request.body = await (0, import_concat.concat)(sources2);
     }
     var multipartPolicyName2 = "multipartPolicy";
     var maxBoundaryLength = 70;
@@ -83759,9 +83759,9 @@ var require_multipartPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/createPipelineFromOptions.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/createPipelineFromOptions.js
 var require_createPipelineFromOptions = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/createPipelineFromOptions.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/createPipelineFromOptions.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83804,9 +83804,9 @@ var require_createPipelineFromOptions = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/client/apiVersionPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/apiVersionPolicy.js
 var require_apiVersionPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/client/apiVersionPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/apiVersionPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83846,9 +83846,9 @@ var require_apiVersionPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/auth/credentials.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/auth/credentials.js
 var require_credentials = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/auth/credentials.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/auth/credentials.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83889,9 +83889,9 @@ var require_credentials = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/checkInsecureConnection.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/checkInsecureConnection.js
 var require_checkInsecureConnection = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/checkInsecureConnection.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/checkInsecureConnection.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83948,9 +83948,9 @@ var require_checkInsecureConnection = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/apiKeyAuthenticationPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/apiKeyAuthenticationPolicy.js
 var require_apiKeyAuthenticationPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/apiKeyAuthenticationPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/apiKeyAuthenticationPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -83996,9 +83996,9 @@ var require_apiKeyAuthenticationPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/basicAuthenticationPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/basicAuthenticationPolicy.js
 var require_basicAuthenticationPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/basicAuthenticationPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/basicAuthenticationPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -84049,9 +84049,9 @@ var require_basicAuthenticationPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/bearerAuthenticationPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/bearerAuthenticationPolicy.js
 var require_bearerAuthenticationPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/bearerAuthenticationPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/bearerAuthenticationPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -84099,9 +84099,9 @@ var require_bearerAuthenticationPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/oauth2AuthenticationPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/oauth2AuthenticationPolicy.js
 var require_oauth2AuthenticationPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/oauth2AuthenticationPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/auth/oauth2AuthenticationPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -84147,9 +84147,9 @@ var require_oauth2AuthenticationPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/client/clientHelpers.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/clientHelpers.js
 var require_clientHelpers = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/client/clientHelpers.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/clientHelpers.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -84216,9 +84216,9 @@ var require_clientHelpers = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/client/multipart.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/multipart.js
 var require_multipart = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/client/multipart.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/multipart.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -84350,9 +84350,9 @@ var require_multipart = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/client/sendRequest.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/sendRequest.js
 var require_sendRequest = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/client/sendRequest.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/sendRequest.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -84544,9 +84544,9 @@ var require_sendRequest = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/client/urlHelpers.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/urlHelpers.js
 var require_urlHelpers = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/client/urlHelpers.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/urlHelpers.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -84769,9 +84769,9 @@ var require_urlHelpers = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/client/getClient.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/getClient.js
 var require_getClient = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/client/getClient.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/getClient.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -84957,9 +84957,9 @@ var require_getClient = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/client/operationOptionHelpers.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/operationOptionHelpers.js
 var require_operationOptionHelpers = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/client/operationOptionHelpers.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/operationOptionHelpers.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -84997,9 +84997,9 @@ var require_operationOptionHelpers = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/client/restError.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/restError.js
 var require_restError2 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/client/restError.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/client/restError.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85050,9 +85050,9 @@ var require_restError2 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/index.js
 var require_commonjs5 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85104,9 +85104,9 @@ var require_commonjs5 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/pipeline.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/pipeline.js
 var require_pipeline2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/pipeline.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/pipeline.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85136,9 +85136,9 @@ var require_pipeline2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/log.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/log.js
 var require_log3 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/log.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/log.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85166,9 +85166,9 @@ var require_log3 = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/exponentialRetryPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/exponentialRetryPolicy.js
 var require_exponentialRetryPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/exponentialRetryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/exponentialRetryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85212,9 +85212,9 @@ var require_exponentialRetryPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/systemErrorRetryPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/systemErrorRetryPolicy.js
 var require_systemErrorRetryPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/systemErrorRetryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/systemErrorRetryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85261,9 +85261,9 @@ var require_systemErrorRetryPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/throttlingRetryPolicy.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/throttlingRetryPolicy.js
 var require_throttlingRetryPolicy = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/throttlingRetryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/throttlingRetryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85302,9 +85302,9 @@ var require_throttlingRetryPolicy = __commonJS({
   }
 });
 
-// node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/internal.js
+// ../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/internal.js
 var require_internal4 = __commonJS({
-  "node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/internal.js"(exports, module) {
+  "../db-viewer-build/node_modules/@typespec/ts-http-runtime/dist/commonjs/policies/internal.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85371,9 +85371,9 @@ var require_internal4 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/logPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/logPolicy.js
 var require_logPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/logPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/logPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85409,9 +85409,9 @@ var require_logPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/redirectPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/redirectPolicy.js
 var require_redirectPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/redirectPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/redirectPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85443,9 +85443,9 @@ var require_redirectPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/util/userAgentPlatform.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/userAgentPlatform.js
 var require_userAgentPlatform2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/util/userAgentPlatform.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/userAgentPlatform.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -85479,14 +85479,14 @@ var require_userAgentPlatform2 = __commonJS({
       setPlatformSpecificData: () => setPlatformSpecificData2
     });
     module.exports = __toCommonJS2(userAgentPlatform_exports);
-    var import_node_os3 = __toESM2(__require("node:os"));
+    var import_node_os5 = __toESM2(__require("node:os"));
     var import_node_process9 = __toESM2(__require("node:process"));
     function getHeaderName() {
       return "User-Agent";
     }
     async function setPlatformSpecificData2(map) {
       if (import_node_process9.default && import_node_process9.default.versions) {
-        const osInfo = `${import_node_os3.default.type()} ${import_node_os3.default.release()}; ${import_node_os3.default.arch()}`;
+        const osInfo = `${import_node_os5.default.type()} ${import_node_os5.default.release()}; ${import_node_os5.default.arch()}`;
         if (import_node_process9.default.versions.bun) {
           map.set("Bun", `${import_node_process9.default.versions.bun} (${osInfo})`);
         } else if (import_node_process9.default.versions.deno) {
@@ -85499,9 +85499,9 @@ var require_userAgentPlatform2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/constants.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/constants.js
 var require_constants8 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/constants.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/constants.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85530,9 +85530,9 @@ var require_constants8 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/util/userAgent.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/userAgent.js
 var require_userAgent2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/util/userAgent.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/userAgent.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85580,9 +85580,9 @@ var require_userAgent2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/userAgentPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/userAgentPolicy.js
 var require_userAgentPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/userAgentPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/userAgentPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85624,9 +85624,9 @@ var require_userAgentPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/util/createFile.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/createFile.js
 var require_createFile = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/util/createFile.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/createFile.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85656,9 +85656,9 @@ var require_createFile = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/util/file.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/file.js
 var require_file = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/util/file.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/file.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85762,9 +85762,9 @@ var require_file = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/multipartPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/multipartPolicy.js
 var require_multipartPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/multipartPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/multipartPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85810,9 +85810,9 @@ var require_multipartPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/decompressResponsePolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/decompressResponsePolicy.js
 var require_decompressResponsePolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/decompressResponsePolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/decompressResponsePolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85844,9 +85844,9 @@ var require_decompressResponsePolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/defaultRetryPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/defaultRetryPolicy.js
 var require_defaultRetryPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/defaultRetryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/defaultRetryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85878,9 +85878,9 @@ var require_defaultRetryPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/formDataPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/formDataPolicy.js
 var require_formDataPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/formDataPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/formDataPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85912,9 +85912,9 @@ var require_formDataPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/proxyPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/proxyPolicy.js
 var require_proxyPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/proxyPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/proxyPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85950,9 +85950,9 @@ var require_proxyPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/setClientRequestIdPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/setClientRequestIdPolicy.js
 var require_setClientRequestIdPolicy = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/setClientRequestIdPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/setClientRequestIdPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -85991,9 +85991,9 @@ var require_setClientRequestIdPolicy = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/agentPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/agentPolicy.js
 var require_agentPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/agentPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/agentPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86025,9 +86025,9 @@ var require_agentPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/tlsPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/tlsPolicy.js
 var require_tlsPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/tlsPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/tlsPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86059,9 +86059,9 @@ var require_tlsPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/restError.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/restError.js
 var require_restError3 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/restError.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/restError.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86093,9 +86093,9 @@ var require_restError3 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/tracingPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/tracingPolicy.js
 var require_tracingPolicy = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/tracingPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/tracingPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86236,9 +86236,9 @@ var require_tracingPolicy = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/util/wrapAbortSignal.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/wrapAbortSignal.js
 var require_wrapAbortSignal = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/util/wrapAbortSignal.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/wrapAbortSignal.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86290,9 +86290,9 @@ var require_wrapAbortSignal = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/util/cleanupOnCompletion.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/cleanupOnCompletion.js
 var require_cleanupOnCompletion = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/util/cleanupOnCompletion.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/cleanupOnCompletion.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86369,9 +86369,9 @@ var require_cleanupOnCompletion = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/wrapAbortSignalLikePolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/wrapAbortSignalLikePolicy.js
 var require_wrapAbortSignalLikePolicy = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/wrapAbortSignalLikePolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/wrapAbortSignalLikePolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86424,9 +86424,9 @@ var require_wrapAbortSignalLikePolicy = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/createPipelineFromOptions.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/createPipelineFromOptions.js
 var require_createPipelineFromOptions2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/createPipelineFromOptions.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/createPipelineFromOptions.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86494,9 +86494,9 @@ var require_createPipelineFromOptions2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/defaultHttpClient.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/defaultHttpClient.js
 var require_defaultHttpClient2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/defaultHttpClient.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/defaultHttpClient.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86545,9 +86545,9 @@ var require_defaultHttpClient2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/httpHeaders.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/httpHeaders.js
 var require_httpHeaders2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/httpHeaders.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/httpHeaders.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86577,9 +86577,9 @@ var require_httpHeaders2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/pipelineRequest.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/pipelineRequest.js
 var require_pipelineRequest2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/pipelineRequest.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/pipelineRequest.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86609,9 +86609,9 @@ var require_pipelineRequest2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/exponentialRetryPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/exponentialRetryPolicy.js
 var require_exponentialRetryPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/exponentialRetryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/exponentialRetryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86643,9 +86643,9 @@ var require_exponentialRetryPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/systemErrorRetryPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/systemErrorRetryPolicy.js
 var require_systemErrorRetryPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/systemErrorRetryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/systemErrorRetryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86677,9 +86677,9 @@ var require_systemErrorRetryPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/throttlingRetryPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/throttlingRetryPolicy.js
 var require_throttlingRetryPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/throttlingRetryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/throttlingRetryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86711,9 +86711,9 @@ var require_throttlingRetryPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/retryPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/retryPolicy.js
 var require_retryPolicy2 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/retryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/retryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86749,9 +86749,9 @@ var require_retryPolicy2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/util/tokenCycler.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/tokenCycler.js
 var require_tokenCycler = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/util/tokenCycler.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/util/tokenCycler.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -86887,9 +86887,9 @@ var require_tokenCycler = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/bearerTokenAuthenticationPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/bearerTokenAuthenticationPolicy.js
 var require_bearerTokenAuthenticationPolicy = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/bearerTokenAuthenticationPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/bearerTokenAuthenticationPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -87107,9 +87107,9 @@ var require_bearerTokenAuthenticationPolicy = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/ndJsonPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/ndJsonPolicy.js
 var require_ndJsonPolicy = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/ndJsonPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/ndJsonPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -87149,9 +87149,9 @@ var require_ndJsonPolicy = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/auxiliaryAuthenticationHeaderPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/auxiliaryAuthenticationHeaderPolicy.js
 var require_auxiliaryAuthenticationHeaderPolicy = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/auxiliaryAuthenticationHeaderPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/policies/auxiliaryAuthenticationHeaderPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -87239,9 +87239,9 @@ var require_auxiliaryAuthenticationHeaderPolicy = __commonJS({
   }
 });
 
-// node_modules/@azure/core-rest-pipeline/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/index.js
 var require_commonjs6 = __commonJS({
-  "node_modules/@azure/core-rest-pipeline/dist/commonjs/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-rest-pipeline/dist/commonjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -87338,9 +87338,9 @@ var require_commonjs6 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/state-cjs.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/state-cjs.js
 var require_state_cjs2 = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/state-cjs.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/state-cjs.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.state = void 0;
@@ -87350,9 +87350,9 @@ var require_state_cjs2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/operationHelpers.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/operationHelpers.js
 var require_operationHelpers = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/operationHelpers.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/operationHelpers.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getOperationArgumentValueFromParameter = getOperationArgumentValueFromParameter;
@@ -87441,9 +87441,9 @@ var require_operationHelpers = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/deserializationPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/deserializationPolicy.js
 var require_deserializationPolicy = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/deserializationPolicy.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/deserializationPolicy.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.deserializationPolicyName = void 0;
@@ -87504,7 +87504,7 @@ var require_deserializationPolicy = __commonJS({
       return result;
     }
     async function deserializeResponseBody(jsonContentTypes, xmlContentTypes, response, options, parseXML) {
-      const parsedResponse = await parse(jsonContentTypes, xmlContentTypes, response, options, parseXML);
+      const parsedResponse = await parse2(jsonContentTypes, xmlContentTypes, response, options, parseXML);
       if (!shouldDeserializeResponse(parsedResponse)) {
         return parsedResponse;
       }
@@ -87605,7 +87605,7 @@ var require_deserializationPolicy = __commonJS({
       }
       return { error, shouldReturnResponse: false };
     }
-    async function parse(jsonContentTypes, xmlContentTypes, operationResponse, opts, parseXML) {
+    async function parse2(jsonContentTypes, xmlContentTypes, operationResponse, opts, parseXML) {
       if (!operationResponse.request.streamResponseStatusCodes?.has(operationResponse.status) && operationResponse.bodyAsText) {
         const text = operationResponse.bodyAsText;
         const contentType = operationResponse.headers.get("Content-Type") || "";
@@ -87639,9 +87639,9 @@ var require_deserializationPolicy = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/interfaceHelpers.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/interfaceHelpers.js
 var require_interfaceHelpers = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/interfaceHelpers.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/interfaceHelpers.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getStreamingResponseStatusCodes = getStreamingResponseStatusCodes;
@@ -87671,9 +87671,9 @@ var require_interfaceHelpers = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/serializationPolicy.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/serializationPolicy.js
 var require_serializationPolicy = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/serializationPolicy.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/serializationPolicy.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.serializationPolicyName = void 0;
@@ -87801,9 +87801,9 @@ var require_serializationPolicy = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/pipeline.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/pipeline.js
 var require_pipeline3 = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/pipeline.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/pipeline.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createClientPipeline = createClientPipeline;
@@ -87827,9 +87827,9 @@ var require_pipeline3 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/httpClientCache.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/httpClientCache.js
 var require_httpClientCache = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/httpClientCache.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/httpClientCache.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getCachedDefaultHttpClient = getCachedDefaultHttpClient;
@@ -87844,9 +87844,9 @@ var require_httpClientCache = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/urlHelpers.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/urlHelpers.js
 var require_urlHelpers2 = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/urlHelpers.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/urlHelpers.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.getRequestUrl = getRequestUrl;
@@ -88046,9 +88046,9 @@ var require_urlHelpers2 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/log.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/log.js
 var require_log4 = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/log.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/log.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.logger = void 0;
@@ -88057,9 +88057,9 @@ var require_log4 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/serviceClient.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/serviceClient.js
 var require_serviceClient = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/serviceClient.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/serviceClient.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.ServiceClient = void 0;
@@ -88225,9 +88225,9 @@ var require_serviceClient = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/authorizeRequestOnClaimChallenge.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/authorizeRequestOnClaimChallenge.js
 var require_authorizeRequestOnClaimChallenge = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/authorizeRequestOnClaimChallenge.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/authorizeRequestOnClaimChallenge.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.parseCAEChallenge = parseCAEChallenge;
@@ -88268,9 +88268,9 @@ var require_authorizeRequestOnClaimChallenge = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/authorizeRequestOnTenantChallenge.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/authorizeRequestOnTenantChallenge.js
 var require_authorizeRequestOnTenantChallenge = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/authorizeRequestOnTenantChallenge.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/authorizeRequestOnTenantChallenge.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.authorizeRequestOnTenantChallenge = void 0;
@@ -88357,9 +88357,9 @@ var require_authorizeRequestOnTenantChallenge = __commonJS({
   }
 });
 
-// node_modules/@azure/core-client/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/index.js
 var require_commonjs7 = __commonJS({
-  "node_modules/@azure/core-client/dist/commonjs/index.js"(exports) {
+  "../db-viewer-build/node_modules/@azure/core-client/dist/commonjs/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.authorizeRequestOnTenantChallenge = exports.authorizeRequestOnClaimChallenge = exports.serializationPolicyName = exports.serializationPolicy = exports.deserializationPolicyName = exports.deserializationPolicy = exports.XML_CHARKEY = exports.XML_ATTRKEY = exports.createClientPipeline = exports.ServiceClient = exports.MapperTypeNames = exports.createSerializer = void 0;
@@ -88410,9 +88410,9 @@ var require_commonjs7 = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/identityTokenEndpoint.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/identityTokenEndpoint.js
 var require_identityTokenEndpoint = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/identityTokenEndpoint.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/identityTokenEndpoint.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -88445,9 +88445,9 @@ var require_identityTokenEndpoint = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/utils.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/utils.js
 var require_utils8 = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/utils.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/utils.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -88534,9 +88534,9 @@ var require_utils8 = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/authorityHost.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/authorityHost.js
 var require_authorityHost = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/authorityHost.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/authorityHost.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -88571,9 +88571,9 @@ var require_authorityHost = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/client/identityClient.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/client/identityClient.js
 var require_identityClient = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/client/identityClient.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/client/identityClient.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -88881,9 +88881,9 @@ var require_identityClient = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/regionalAuthority.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/regionalAuthority.js
 var require_regionalAuthority = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/regionalAuthority.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/regionalAuthority.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -88976,9 +88976,9 @@ var require_regionalAuthority = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/processMultiTenantRequest.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/processMultiTenantRequest.js
 var require_processMultiTenantRequest = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/processMultiTenantRequest.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/processMultiTenantRequest.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -89024,9 +89024,9 @@ var require_processMultiTenantRequest = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/tenantIdUtils.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/tenantIdUtils.js
 var require_tenantIdUtils = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/tenantIdUtils.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/tenantIdUtils.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -89089,7 +89089,7 @@ var require_tenantIdUtils = __commonJS({
   }
 });
 
-// node_modules/is-docker/index.js
+// ../db-viewer-build/node_modules/is-docker/index.js
 import fs from "node:fs";
 function hasDockerEnv() {
   try {
@@ -89114,11 +89114,11 @@ function isDocker() {
 }
 var isDockerCached;
 var init_is_docker = __esm({
-  "node_modules/is-docker/index.js"() {
+  "../db-viewer-build/node_modules/is-docker/index.js"() {
   }
 });
 
-// node_modules/is-inside-container/index.js
+// ../db-viewer-build/node_modules/is-inside-container/index.js
 import fs2 from "node:fs";
 function isInsideContainer() {
   if (cachedResult === void 0) {
@@ -89128,7 +89128,7 @@ function isInsideContainer() {
 }
 var cachedResult, hasContainerEnv;
 var init_is_inside_container = __esm({
-  "node_modules/is-inside-container/index.js"() {
+  "../db-viewer-build/node_modules/is-inside-container/index.js"() {
     init_is_docker();
     hasContainerEnv = () => {
       try {
@@ -89141,13 +89141,13 @@ var init_is_inside_container = __esm({
   }
 });
 
-// node_modules/is-wsl/index.js
+// ../db-viewer-build/node_modules/is-wsl/index.js
 import process2 from "node:process";
 import os from "node:os";
 import fs3 from "node:fs";
 var isWsl, is_wsl_default;
 var init_is_wsl = __esm({
-  "node_modules/is-wsl/index.js"() {
+  "../db-viewer-build/node_modules/is-wsl/index.js"() {
     init_is_inside_container();
     isWsl = () => {
       if (process2.platform !== "linux") {
@@ -89174,14 +89174,14 @@ var init_is_wsl = __esm({
   }
 });
 
-// node_modules/powershell-utils/index.js
+// ../db-viewer-build/node_modules/powershell-utils/index.js
 import process3 from "node:process";
 import { Buffer as Buffer2 } from "node:buffer";
 import { promisify } from "node:util";
 import childProcess from "node:child_process";
 var execFile2, powerShellPath, argumentsPrefix, encodeCommand, escapeArgument, createArguments, createExecFileOptions, executePowerShell;
 var init_powershell_utils = __esm({
-  "node_modules/powershell-utils/index.js"() {
+  "../db-viewer-build/node_modules/powershell-utils/index.js"() {
     execFile2 = promisify(childProcess.execFile);
     powerShellPath = () => `${process3.env.SYSTEMROOT || process3.env.windir || String.raw`C:\Windows`}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`;
     argumentsPrefix = [
@@ -89217,7 +89217,7 @@ var init_powershell_utils = __esm({
   }
 });
 
-// node_modules/wsl-utils/utilities.js
+// ../db-viewer-build/node_modules/wsl-utils/utilities.js
 function parseMountPointFromConfig(content) {
   for (const line of content.split("\n")) {
     if (/^\s*#/.test(line)) {
@@ -89231,18 +89231,18 @@ function parseMountPointFromConfig(content) {
   }
 }
 var init_utilities = __esm({
-  "node_modules/wsl-utils/utilities.js"() {
+  "../db-viewer-build/node_modules/wsl-utils/utilities.js"() {
   }
 });
 
-// node_modules/wsl-utils/index.js
+// ../db-viewer-build/node_modules/wsl-utils/index.js
 import path from "node:path";
 import { promisify as promisify2 } from "node:util";
 import childProcess2 from "node:child_process";
 import fs4, { constants as fsConstants } from "node:fs/promises";
 var execFile3, wslDrivesMountPoint, powerShellPathFromWsl, powerShellPath2, canAccessPowerShellPromise, canAccessPowerShell, wslDefaultBrowser, isUrl, convertPath, convertWslPathToWindows;
 var init_wsl_utils = __esm({
-  "node_modules/wsl-utils/index.js"() {
+  "../db-viewer-build/node_modules/wsl-utils/index.js"() {
     init_is_wsl();
     init_powershell_utils();
     init_utilities();
@@ -89320,7 +89320,7 @@ var init_wsl_utils = __esm({
   }
 });
 
-// node_modules/define-lazy-prop/index.js
+// ../db-viewer-build/node_modules/define-lazy-prop/index.js
 function defineLazyProperty(object, propertyName, valueGetter) {
   const define2 = (value) => Object.defineProperty(object, propertyName, { value, enumerable: true, writable: true });
   Object.defineProperty(object, propertyName, {
@@ -89338,11 +89338,11 @@ function defineLazyProperty(object, propertyName, valueGetter) {
   return object;
 }
 var init_define_lazy_prop = __esm({
-  "node_modules/define-lazy-prop/index.js"() {
+  "../db-viewer-build/node_modules/define-lazy-prop/index.js"() {
   }
 });
 
-// node_modules/default-browser-id/index.js
+// ../db-viewer-build/node_modules/default-browser-id/index.js
 import { promisify as promisify3 } from "node:util";
 import process4 from "node:process";
 import { execFile as execFile4 } from "node:child_process";
@@ -89360,12 +89360,12 @@ async function defaultBrowserId() {
 }
 var execFileAsync;
 var init_default_browser_id = __esm({
-  "node_modules/default-browser-id/index.js"() {
+  "../db-viewer-build/node_modules/default-browser-id/index.js"() {
     execFileAsync = promisify3(execFile4);
   }
 });
 
-// node_modules/run-applescript/index.js
+// ../db-viewer-build/node_modules/run-applescript/index.js
 import process5 from "node:process";
 import { promisify as promisify4 } from "node:util";
 import { execFile as execFile5, execFileSync } from "node:child_process";
@@ -89383,12 +89383,12 @@ async function runAppleScript(script, { humanReadableOutput = true, signal } = {
 }
 var execFileAsync2;
 var init_run_applescript = __esm({
-  "node_modules/run-applescript/index.js"() {
+  "../db-viewer-build/node_modules/run-applescript/index.js"() {
     execFileAsync2 = promisify4(execFile5);
   }
 });
 
-// node_modules/bundle-name/index.js
+// ../db-viewer-build/node_modules/bundle-name/index.js
 async function bundleName(bundleId) {
   if (typeof bundleId !== "string") {
     throw new TypeError("Expected a string bundle identifier");
@@ -89401,13 +89401,13 @@ tell application "System Events" to get value of property list item "CFBundleNam
 }
 var bundleIdentifierPattern;
 var init_bundle_name = __esm({
-  "node_modules/bundle-name/index.js"() {
+  "../db-viewer-build/node_modules/bundle-name/index.js"() {
     init_run_applescript();
     bundleIdentifierPattern = /^[^\n\r"\\]+$/u;
   }
 });
 
-// node_modules/default-browser/windows.js
+// ../db-viewer-build/node_modules/default-browser/windows.js
 import process6 from "node:process";
 import { promisify as promisify5 } from "node:util";
 import { execFile as execFile6 } from "node:child_process";
@@ -89432,7 +89432,7 @@ async function defaultBrowser(_execFileAsync = execFileAsync3) {
 }
 var execFileAsync3, windowsBrowserProgIds, _windowsBrowserProgIdMap, UnknownBrowserError;
 var init_windows = __esm({
-  "node_modules/default-browser/windows.js"() {
+  "../db-viewer-build/node_modules/default-browser/windows.js"() {
     execFileAsync3 = promisify5(execFile6);
     windowsBrowserProgIds = {
       MSEdgeHTM: { name: "Edge", id: "com.microsoft.edge" },
@@ -89459,7 +89459,7 @@ var init_windows = __esm({
   }
 });
 
-// node_modules/default-browser/index.js
+// ../db-viewer-build/node_modules/default-browser/index.js
 import { promisify as promisify6 } from "node:util";
 import process7 from "node:process";
 import { execFile as execFile7 } from "node:child_process";
@@ -89482,7 +89482,7 @@ async function defaultBrowser2() {
 }
 var execFileAsync4, titleize;
 var init_default_browser = __esm({
-  "node_modules/default-browser/index.js"() {
+  "../db-viewer-build/node_modules/default-browser/index.js"() {
     init_default_browser_id();
     init_bundle_name();
     init_windows();
@@ -89492,17 +89492,17 @@ var init_default_browser = __esm({
   }
 });
 
-// node_modules/is-in-ssh/index.js
+// ../db-viewer-build/node_modules/is-in-ssh/index.js
 import process8 from "node:process";
 var isInSsh, is_in_ssh_default;
 var init_is_in_ssh = __esm({
-  "node_modules/is-in-ssh/index.js"() {
+  "../db-viewer-build/node_modules/is-in-ssh/index.js"() {
     isInSsh = Boolean(process8.env.SSH_CONNECTION || process8.env.SSH_CLIENT || process8.env.SSH_TTY);
     is_in_ssh_default = isInSsh;
   }
 });
 
-// node_modules/open/index.js
+// ../db-viewer-build/node_modules/open/index.js
 var open_exports = {};
 __export(open_exports, {
   apps: () => apps,
@@ -89535,7 +89535,7 @@ function detectPlatformBinary({ [platform]: platformBinary }, { wsl } = {}) {
 }
 var fallbackAttemptSymbol, __dirname2, localXdgOpenPath, platform, arch, tryEachApp, baseOpen, open, openApp, apps, open_default;
 var init_open = __esm({
-  "node_modules/open/index.js"() {
+  "../db-viewer-build/node_modules/open/index.js"() {
     init_wsl_utils();
     init_powershell_utils();
     init_define_lazy_prop();
@@ -89826,9 +89826,9 @@ var init_open = __esm({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/msal/nodeFlows/msalClient.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/msal/nodeFlows/msalClient.js
 var require_msalClient = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/msal/nodeFlows/msalClient.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/msal/nodeFlows/msalClient.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -90302,9 +90302,9 @@ var require_msalClient = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/certificatesUtils.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/certificatesUtils.js
 var require_certificatesUtils = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/certificatesUtils.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/certificatesUtils.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -90362,9 +90362,9 @@ ${pemContent}
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/clientCertificateCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/clientCertificateCredential.js
 var require_clientCertificateCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/clientCertificateCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/clientCertificateCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -90499,9 +90499,9 @@ var require_clientCertificateCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/scopeUtils.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/scopeUtils.js
 var require_scopeUtils = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/scopeUtils.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/scopeUtils.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -90543,9 +90543,9 @@ var require_scopeUtils = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/clientSecretCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/clientSecretCredential.js
 var require_clientSecretCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/clientSecretCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/clientSecretCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -90644,9 +90644,9 @@ var require_clientSecretCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/usernamePasswordCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/usernamePasswordCredential.js
 var require_usernamePasswordCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/usernamePasswordCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/usernamePasswordCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -90761,9 +90761,9 @@ var require_usernamePasswordCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/environmentCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/environmentCredential.js
 var require_environmentCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/environmentCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/environmentCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -90931,9 +90931,9 @@ var require_environmentCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/imdsRetryPolicy.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/imdsRetryPolicy.js
 var require_imdsRetryPolicy = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/imdsRetryPolicy.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/imdsRetryPolicy.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -90985,9 +90985,9 @@ var require_imdsRetryPolicy = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/imdsMsi.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/imdsMsi.js
 var require_imdsMsi = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/imdsMsi.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/imdsMsi.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -91087,9 +91087,9 @@ var require_imdsMsi = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/clientAssertionCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/clientAssertionCredential.js
 var require_clientAssertionCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/clientAssertionCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/clientAssertionCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -91193,9 +91193,9 @@ var require_clientAssertionCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/workloadIdentityCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/workloadIdentityCredential.js
 var require_workloadIdentityCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/workloadIdentityCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/workloadIdentityCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -91227,7 +91227,7 @@ var require_workloadIdentityCredential = __commonJS({
     var import_promises3 = __require("node:fs/promises");
     var import_core_rest_pipeline = require_commonjs6();
     var import_certificatesUtils = require_certificatesUtils();
-    var import_node_fs6 = __require("node:fs");
+    var import_node_fs9 = __require("node:fs");
     var credentialName = "WorkloadIdentityCredential";
     var SupportedWorkloadEnvironmentVariables = [
       "AZURE_TENANT_ID",
@@ -91427,7 +91427,7 @@ var require_workloadIdentityCredential = __commonJS({
         }
         let fileContent;
         try {
-          fileContent = (0, import_node_fs6.readFileSync)(this.caFile);
+          fileContent = (0, import_node_fs9.readFileSync)(this.caFile);
         } catch (error) {
           throw new import_errors.CredentialUnavailableError(
             `${credentialName}: is unavailable. ${ErrorMessages.FAILED_TO_READ_CA_FILE(this.caFile, error)}`
@@ -91500,9 +91500,9 @@ var require_workloadIdentityCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/tokenExchangeMsi.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/tokenExchangeMsi.js
 var require_tokenExchangeMsi = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/tokenExchangeMsi.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/tokenExchangeMsi.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -91559,9 +91559,9 @@ var require_tokenExchangeMsi = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/index.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/index.js
 var require_managedIdentityCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/managedIdentityCredential/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -91831,9 +91831,9 @@ var require_managedIdentityCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/core-process/dist/commonjs/errors.js
+// ../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/errors.js
 var require_errors4 = __commonJS({
-  "node_modules/@azure/core-process/dist/commonjs/errors.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/errors.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -91938,9 +91938,9 @@ var require_errors4 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-process/dist/commonjs/resolveExecutable.js
+// ../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/resolveExecutable.js
 var require_resolveExecutable = __commonJS({
-  "node_modules/@azure/core-process/dist/commonjs/resolveExecutable.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/resolveExecutable.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -91976,8 +91976,8 @@ var require_resolveExecutable = __commonJS({
       resolveWindowsCommandInterpreter: () => resolveWindowsCommandInterpreter
     });
     module.exports = __toCommonJS2(resolveExecutable_exports);
-    var import_node_fs6 = __require("node:fs");
-    var import_node_path5 = __toESM2(__require("node:path"));
+    var import_node_fs9 = __require("node:fs");
+    var import_node_path9 = __toESM2(__require("node:path"));
     var import_node_url2 = __require("node:url");
     var import_errors = require_errors4();
     var WINDOWS_NATIVE_EXTENSIONS = [".exe", ".com"];
@@ -92025,7 +92025,7 @@ var require_resolveExecutable = __commonJS({
     }
     function normalizeCwd(cwd) {
       const cwdPath = cwd instanceof URL ? (0, import_node_url2.fileURLToPath)(cwd) : cwd;
-      return import_node_path5.default.resolve(cwdPath ?? process.cwd());
+      return import_node_path9.default.resolve(cwdPath ?? process.cwd());
     }
     function createProcessContext(options = {}) {
       if (options.allowWindowsBatchFiles !== void 0 && typeof options.allowWindowsBatchFiles !== "boolean") {
@@ -92041,11 +92041,11 @@ var require_resolveExecutable = __commonJS({
     }
     function isExecutableFile(filePath) {
       try {
-        if (!(0, import_node_fs6.statSync)(filePath).isFile()) {
+        if (!(0, import_node_fs9.statSync)(filePath).isFile()) {
           return false;
         }
         if (process.platform !== "win32") {
-          (0, import_node_fs6.accessSync)(filePath, import_node_fs6.constants.X_OK);
+          (0, import_node_fs9.accessSync)(filePath, import_node_fs9.constants.X_OK);
         }
         return true;
       } catch {
@@ -92059,7 +92059,7 @@ var require_resolveExecutable = __commonJS({
       return WINDOWS_BATCH_EXTENSIONS.some((candidate) => candidate === extension);
     }
     function resolveWindowsCandidate(candidate, allowWindowsBatchFiles) {
-      const extension = import_node_path5.default.extname(candidate).toLowerCase();
+      const extension = import_node_path9.default.extname(candidate).toLowerCase();
       if (extension) {
         if (!isNativeExtension(extension) && !(allowWindowsBatchFiles && isBatchExtension(extension))) {
           return void 0;
@@ -92086,7 +92086,7 @@ var require_resolveExecutable = __commonJS({
       const pathValue = getEnvironmentValue(context.env, "PATH") ?? "";
       const paths = [];
       const seen = /* @__PURE__ */ new Set();
-      for (const entry of pathValue.split(import_node_path5.default.delimiter)) {
+      for (const entry of pathValue.split(import_node_path9.default.delimiter)) {
         let candidate = entry;
         if (process.platform === "win32") {
           candidate = candidate.trim();
@@ -92094,10 +92094,10 @@ var require_resolveExecutable = __commonJS({
             candidate = candidate.slice(1, -1);
           }
         }
-        if (!candidate || !import_node_path5.default.isAbsolute(candidate)) {
+        if (!candidate || !import_node_path9.default.isAbsolute(candidate)) {
           continue;
         }
-        const normalized = import_node_path5.default.resolve(candidate);
+        const normalized = import_node_path9.default.resolve(candidate);
         const key = process.platform === "win32" ? normalized.toLowerCase() : normalized;
         if (!seen.has(key)) {
           seen.add(key);
@@ -92123,8 +92123,8 @@ var require_resolveExecutable = __commonJS({
     }
     function resolveExecutableWithContext(command, context) {
       validateCommand(command);
-      if (hasPathSeparator(command) || import_node_path5.default.isAbsolute(command)) {
-        const candidate = import_node_path5.default.resolve(context.cwd, command);
+      if (hasPathSeparator(command) || import_node_path9.default.isAbsolute(command)) {
+        const candidate = import_node_path9.default.resolve(context.cwd, command);
         if (process.platform === "win32") {
           return resolveWindowsCandidate(candidate, context.allowWindowsBatchFiles);
         }
@@ -92133,20 +92133,20 @@ var require_resolveExecutable = __commonJS({
       const searchPaths = getSearchPaths(context);
       if (process.platform !== "win32") {
         for (const searchPath of searchPaths) {
-          const candidate = import_node_path5.default.join(searchPath, command);
+          const candidate = import_node_path9.default.join(searchPath, command);
           if (isExecutableFile(candidate)) {
             return candidate;
           }
         }
         return void 0;
       }
-      const extension = import_node_path5.default.extname(command).toLowerCase();
+      const extension = import_node_path9.default.extname(command).toLowerCase();
       if (extension) {
         if (!isNativeExtension(extension) && !(context.allowWindowsBatchFiles && isBatchExtension(extension))) {
           return void 0;
         }
         for (const searchPath of searchPaths) {
-          const candidate = import_node_path5.default.join(searchPath, command);
+          const candidate = import_node_path9.default.join(searchPath, command);
           if (isExecutableFile(candidate)) {
             return candidate;
           }
@@ -92155,7 +92155,7 @@ var require_resolveExecutable = __commonJS({
       }
       for (const searchPath of searchPaths) {
         for (const nativeExtension of WINDOWS_NATIVE_EXTENSIONS) {
-          const candidate = import_node_path5.default.join(searchPath, command + nativeExtension);
+          const candidate = import_node_path9.default.join(searchPath, command + nativeExtension);
           if (isExecutableFile(candidate)) {
             return candidate;
           }
@@ -92164,7 +92164,7 @@ var require_resolveExecutable = __commonJS({
       if (context.allowWindowsBatchFiles) {
         for (const searchPath of searchPaths) {
           for (const batchExtension of WINDOWS_BATCH_EXTENSIONS) {
-            const candidate = import_node_path5.default.join(searchPath, command + batchExtension);
+            const candidate = import_node_path9.default.join(searchPath, command + batchExtension);
             if (isExecutableFile(candidate)) {
               return candidate;
             }
@@ -92178,9 +92178,9 @@ var require_resolveExecutable = __commonJS({
     }
     function canonicalizeWindowsPath(filePath) {
       try {
-        return import_node_fs6.realpathSync.native(filePath).toLowerCase();
+        return import_node_fs9.realpathSync.native(filePath).toLowerCase();
       } catch {
-        return import_node_path5.default.resolve(filePath).toLowerCase();
+        return import_node_path9.default.resolve(filePath).toLowerCase();
       }
     }
     function isWindowsDriveAbsolutePath(filePath) {
@@ -92194,7 +92194,7 @@ var require_resolveExecutable = __commonJS({
           code: "ERR_UNTRUSTED_COMMAND_INTERPRETER"
         });
       }
-      const executablePath = import_node_path5.default.join(systemRoot, "System32", "cmd.exe");
+      const executablePath = import_node_path9.default.join(systemRoot, "System32", "cmd.exe");
       if (!isExecutableFile(executablePath)) {
         throw new import_errors.ProcessError("The Windows command interpreter could not be found.", {
           code: "ERR_UNTRUSTED_COMMAND_INTERPRETER"
@@ -92225,9 +92225,9 @@ var require_resolveExecutable = __commonJS({
   }
 });
 
-// node_modules/@azure/core-process/dist/commonjs/normalizeCommand.js
+// ../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/normalizeCommand.js
 var require_normalizeCommand = __commonJS({
-  "node_modules/@azure/core-process/dist/commonjs/normalizeCommand.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/normalizeCommand.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -92260,7 +92260,7 @@ var require_normalizeCommand = __commonJS({
       normalizeCommand: () => normalizeCommand
     });
     module.exports = __toCommonJS2(normalizeCommand_exports);
-    var import_node_path5 = __toESM2(__require("node:path"));
+    var import_node_path9 = __toESM2(__require("node:path"));
     var import_errors = require_errors4();
     var import_resolveExecutable = require_resolveExecutable();
     var UNSAFE_BATCH_ARGUMENT = /[%!^&|<>()]/;
@@ -92324,7 +92324,7 @@ var require_normalizeCommand = __commonJS({
           windowsVerbatimArguments: false
         };
       }
-      const extension = import_node_path5.default.extname(resolvedPath).toLowerCase();
+      const extension = import_node_path9.default.extname(resolvedPath).toLowerCase();
       if (extension === ".exe" || extension === ".com") {
         return {
           executable: resolvedPath,
@@ -92366,9 +92366,9 @@ var require_normalizeCommand = __commonJS({
   }
 });
 
-// node_modules/@azure/core-process/dist/commonjs/process.js
+// ../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/process.js
 var require_process = __commonJS({
-  "node_modules/@azure/core-process/dist/commonjs/process.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/process.js"(exports, module) {
     var __create2 = Object.create;
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
@@ -92544,9 +92544,9 @@ var require_process = __commonJS({
   }
 });
 
-// node_modules/@azure/core-process/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/index.js
 var require_commonjs8 = __commonJS({
-  "node_modules/@azure/core-process/dist/commonjs/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-process/dist/commonjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -92580,9 +92580,9 @@ var require_commonjs8 = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/processUtils.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/processUtils.js
 var require_processUtils = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/processUtils.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/processUtils.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -92649,9 +92649,9 @@ var require_processUtils = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/azureDeveloperCliCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/azureDeveloperCliCredential.js
 var require_azureDeveloperCliCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/azureDeveloperCliCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/azureDeveloperCliCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -92895,9 +92895,9 @@ var require_azureDeveloperCliCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/util/subscriptionUtils.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/subscriptionUtils.js
 var require_subscriptionUtils = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/util/subscriptionUtils.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/util/subscriptionUtils.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -92933,9 +92933,9 @@ var require_subscriptionUtils = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/azureCliCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/azureCliCredential.js
 var require_azureCliCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/azureCliCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/azureCliCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -93171,9 +93171,9 @@ var require_azureCliCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/azurePowerShellCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/azurePowerShellCredential.js
 var require_azurePowerShellCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/azurePowerShellCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/azurePowerShellCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -93457,9 +93457,9 @@ var require_azurePowerShellCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/visualStudioCodeCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/visualStudioCodeCredential.js
 var require_visualStudioCodeCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/visualStudioCodeCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/visualStudioCodeCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -93615,9 +93615,9 @@ var require_visualStudioCodeCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/brokerCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/brokerCredential.js
 var require_brokerCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/brokerCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/brokerCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -93721,9 +93721,9 @@ var require_brokerCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/defaultAzureCredentialFunctions.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/defaultAzureCredentialFunctions.js
 var require_defaultAzureCredentialFunctions = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/defaultAzureCredentialFunctions.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/defaultAzureCredentialFunctions.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -93842,9 +93842,9 @@ var require_defaultAzureCredentialFunctions = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/defaultAzureCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/defaultAzureCredential.js
 var require_defaultAzureCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/defaultAzureCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/defaultAzureCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -93974,9 +93974,9 @@ var require_defaultAzureCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/interactiveBrowserCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/interactiveBrowserCredential.js
 var require_interactiveBrowserCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/interactiveBrowserCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/interactiveBrowserCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -94125,9 +94125,9 @@ var require_interactiveBrowserCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/deviceCodeCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/deviceCodeCredential.js
 var require_deviceCodeCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/deviceCodeCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/deviceCodeCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -94263,9 +94263,9 @@ var require_deviceCodeCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/azurePipelinesCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/azurePipelinesCredential.js
 var require_azurePipelinesCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/azurePipelinesCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/azurePipelinesCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -94457,9 +94457,9 @@ var require_azurePipelinesCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/authorizationCodeCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/authorizationCodeCredential.js
 var require_authorizationCodeCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/authorizationCodeCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/authorizationCodeCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -94559,9 +94559,9 @@ var require_authorizationCodeCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/credentials/onBehalfOfCredential.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/onBehalfOfCredential.js
 var require_onBehalfOfCredential = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/credentials/onBehalfOfCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/credentials/onBehalfOfCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -94735,9 +94735,9 @@ var require_onBehalfOfCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/tokenProvider.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/tokenProvider.js
 var require_tokenProvider = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/tokenProvider.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/tokenProvider.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -94791,9 +94791,9 @@ var require_tokenProvider = __commonJS({
   }
 });
 
-// node_modules/@azure/identity/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@azure/identity/dist/commonjs/index.js
 var require_commonjs9 = __commonJS({
-  "node_modules/@azure/identity/dist/commonjs/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/identity/dist/commonjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -94878,9 +94878,9 @@ var require_commonjs9 = __commonJS({
   }
 });
 
-// node_modules/@azure/core-auth/dist/commonjs/azureKeyCredential.js
+// ../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/azureKeyCredential.js
 var require_azureKeyCredential = __commonJS({
-  "node_modules/@azure/core-auth/dist/commonjs/azureKeyCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/azureKeyCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -94938,9 +94938,9 @@ var require_azureKeyCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/core-auth/dist/commonjs/keyCredential.js
+// ../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/keyCredential.js
 var require_keyCredential = __commonJS({
-  "node_modules/@azure/core-auth/dist/commonjs/keyCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/keyCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -94970,9 +94970,9 @@ var require_keyCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/core-auth/dist/commonjs/azureNamedKeyCredential.js
+// ../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/azureNamedKeyCredential.js
 var require_azureNamedKeyCredential = __commonJS({
-  "node_modules/@azure/core-auth/dist/commonjs/azureNamedKeyCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/azureNamedKeyCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -95049,9 +95049,9 @@ var require_azureNamedKeyCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/core-auth/dist/commonjs/azureSASCredential.js
+// ../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/azureSASCredential.js
 var require_azureSASCredential = __commonJS({
-  "node_modules/@azure/core-auth/dist/commonjs/azureSASCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/azureSASCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -95117,9 +95117,9 @@ var require_azureSASCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/core-auth/dist/commonjs/tokenCredential.js
+// ../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/tokenCredential.js
 var require_tokenCredential = __commonJS({
-  "node_modules/@azure/core-auth/dist/commonjs/tokenCredential.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/tokenCredential.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -95149,9 +95149,9 @@ var require_tokenCredential = __commonJS({
   }
 });
 
-// node_modules/@azure/core-auth/dist/commonjs/index.js
+// ../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/index.js
 var require_commonjs10 = __commonJS({
-  "node_modules/@azure/core-auth/dist/commonjs/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/@azure/core-auth/dist/commonjs/index.js"(exports, module) {
     var __defProp2 = Object.defineProperty;
     var __getOwnPropDesc2 = Object.getOwnPropertyDescriptor;
     var __getOwnPropNames2 = Object.getOwnPropertyNames;
@@ -95188,9 +95188,9 @@ var require_commonjs10 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/debug.js
+// ../db-viewer-build/node_modules/tedious/lib/debug.js
 var require_debug3 = __commonJS({
-  "node_modules/tedious/lib/debug.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/debug.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -95276,9 +95276,9 @@ var require_debug3 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/errors/abort-error.js
+// ../db-viewer-build/node_modules/tedious/lib/errors/abort-error.js
 var require_abort_error = __commonJS({
-  "node_modules/tedious/lib/errors/abort-error.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/errors/abort-error.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -95295,9 +95295,9 @@ var require_abort_error = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/sender.js
+// ../db-viewer-build/node_modules/tedious/lib/sender.js
 var require_sender = __commonJS({
-  "node_modules/tedious/lib/sender.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/sender.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -95384,9 +95384,9 @@ var require_sender = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/errors/timeout-error.js
+// ../db-viewer-build/node_modules/tedious/lib/errors/timeout-error.js
 var require_timeout_error = __commonJS({
-  "node_modules/tedious/lib/errors/timeout-error.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/errors/timeout-error.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -95403,9 +95403,9 @@ var require_timeout_error = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/utils/with-timeout.js
+// ../db-viewer-build/node_modules/tedious/lib/utils/with-timeout.js
 var require_with_timeout = __commonJS({
-  "node_modules/tedious/lib/utils/with-timeout.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/utils/with-timeout.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -95439,9 +95439,9 @@ var require_with_timeout = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/instance-lookup.js
+// ../db-viewer-build/node_modules/tedious/lib/instance-lookup.js
 var require_instance_lookup = __commonJS({
-  "node_modules/tedious/lib/instance-lookup.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/instance-lookup.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -95538,9 +95538,9 @@ var require_instance_lookup = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/transient-error-lookup.js
+// ../db-viewer-build/node_modules/tedious/lib/transient-error-lookup.js
 var require_transient_error_lookup = __commonJS({
-  "node_modules/tedious/lib/transient-error-lookup.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/transient-error-lookup.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -95556,9 +95556,9 @@ var require_transient_error_lookup = __commonJS({
   }
 });
 
-// node_modules/sprintf-js/src/sprintf.js
+// ../db-viewer-build/node_modules/sprintf-js/src/sprintf.js
 var require_sprintf = __commonJS({
-  "node_modules/sprintf-js/src/sprintf.js"(exports) {
+  "../db-viewer-build/node_modules/sprintf-js/src/sprintf.js"(exports) {
     !function() {
       "use strict";
       var re = {
@@ -95759,9 +95759,9 @@ var require_sprintf = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/packet.js
+// ../db-viewer-build/node_modules/tedious/lib/packet.js
 var require_packet4 = __commonJS({
-  "node_modules/tedious/lib/packet.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/packet.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -95954,9 +95954,9 @@ var require_packet4 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/prelogin-payload.js
+// ../db-viewer-build/node_modules/tedious/lib/prelogin-payload.js
 var require_prelogin_payload = __commonJS({
-  "node_modules/tedious/lib/prelogin-payload.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/prelogin-payload.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -96166,9 +96166,9 @@ var require_prelogin_payload = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/tds-versions.js
+// ../db-viewer-build/node_modules/tedious/lib/tds-versions.js
 var require_tds_versions = __commonJS({
-  "node_modules/tedious/lib/tds-versions.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/tds-versions.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -96189,9 +96189,9 @@ var require_tds_versions = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/login7-payload.js
+// ../db-viewer-build/node_modules/tedious/lib/login7-payload.js
 var require_login7_payload = __commonJS({
-  "node_modules/tedious/lib/login7-payload.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/login7-payload.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -96515,9 +96515,9 @@ var require_login7_payload = __commonJS({
   }
 });
 
-// node_modules/js-md4/src/md4.js
+// ../db-viewer-build/node_modules/js-md4/src/md4.js
 var require_md4 = __commonJS({
-  "node_modules/js-md4/src/md4.js"(exports, module) {
+  "../db-viewer-build/node_modules/js-md4/src/md4.js"(exports, module) {
     (function() {
       "use strict";
       var root = typeof window === "object" ? window : {};
@@ -96529,7 +96529,7 @@ var require_md4 = __commonJS({
       var AMD = typeof define === "function" && define.amd;
       var ARRAY_BUFFER = !root.JS_MD4_NO_ARRAY_BUFFER && typeof ArrayBuffer !== "undefined";
       var HEX_CHARS = "0123456789abcdef".split("");
-      var EXTRA = [128, 32768, 8388608, -2147483648];
+      var EXTRA2 = [128, 32768, 8388608, -2147483648];
       var SHIFT = [0, 8, 16, 24];
       var OUTPUT_TYPES = ["hex", "array", "digest", "buffer", "arrayBuffer"];
       var blocks = [], buffer8;
@@ -96680,7 +96680,7 @@ var require_md4 = __commonJS({
         }
         this.finalized = true;
         var blocks2 = this.blocks, i = this.lastByteIndex;
-        blocks2[i >> 2] |= EXTRA[i & 3];
+        blocks2[i >> 2] |= EXTRA2[i & 3];
         if (i >= 56) {
           if (!this.hashed) {
             this.hash();
@@ -96895,9 +96895,9 @@ var require_md4 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/ntlm-payload.js
+// ../db-viewer-build/node_modules/tedious/lib/ntlm-payload.js
 var require_ntlm_payload = __commonJS({
-  "node_modules/tedious/lib/ntlm-payload.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/ntlm-payload.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -97054,9 +97054,9 @@ var require_ntlm_payload = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/errors.js
+// ../db-viewer-build/node_modules/tedious/lib/errors.js
 var require_errors5 = __commonJS({
-  "node_modules/tedious/lib/errors.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/errors.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -97082,9 +97082,9 @@ var require_errors5 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/always-encrypted/types.js
+// ../db-viewer-build/node_modules/tedious/lib/always-encrypted/types.js
 var require_types3 = __commonJS({
-  "node_modules/tedious/lib/always-encrypted/types.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/always-encrypted/types.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -97127,9 +97127,9 @@ var require_types3 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/request.js
+// ../db-viewer-build/node_modules/tedious/lib/request.js
 var require_request2 = __commonJS({
-  "node_modules/tedious/lib/request.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/request.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -97452,9 +97452,9 @@ var require_request2 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/all-headers.js
+// ../db-viewer-build/node_modules/tedious/lib/all-headers.js
 var require_all_headers = __commonJS({
-  "node_modules/tedious/lib/all-headers.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/all-headers.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -97480,9 +97480,9 @@ var require_all_headers = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/rpcrequest-payload.js
+// ../db-viewer-build/node_modules/tedious/lib/rpcrequest-payload.js
 var require_rpcrequest_payload = __commonJS({
-  "node_modules/tedious/lib/rpcrequest-payload.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/rpcrequest-payload.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -97585,9 +97585,9 @@ var require_rpcrequest_payload = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/sqlbatch-payload.js
+// ../db-viewer-build/node_modules/tedious/lib/sqlbatch-payload.js
 var require_sqlbatch_payload = __commonJS({
-  "node_modules/tedious/lib/sqlbatch-payload.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/sqlbatch-payload.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -97622,9 +97622,9 @@ var require_sqlbatch_payload = __commonJS({
   }
 });
 
-// node_modules/native-duplexpair/index.js
+// ../db-viewer-build/node_modules/native-duplexpair/index.js
 var require_native_duplexpair = __commonJS({
-  "node_modules/native-duplexpair/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/native-duplexpair/index.js"(exports, module) {
     "use strict";
     var Duplex = __require("stream").Duplex;
     var kCallback = Symbol("Callback");
@@ -97663,9 +97663,9 @@ var require_native_duplexpair = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/message.js
+// ../db-viewer-build/node_modules/tedious/lib/message.js
 var require_message = __commonJS({
-  "node_modules/tedious/lib/message.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/message.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -97688,9 +97688,9 @@ var require_message = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/ours/primordials.js
+// ../db-viewer-build/node_modules/readable-stream/lib/ours/primordials.js
 var require_primordials = __commonJS({
-  "node_modules/readable-stream/lib/ours/primordials.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/ours/primordials.js"(exports, module) {
     "use strict";
     var AggregateError2 = class extends Error {
       constructor(errors) {
@@ -97718,8 +97718,8 @@ var require_primordials = __commonJS({
       ArrayPrototypeIndexOf(self2, el) {
         return self2.indexOf(el);
       },
-      ArrayPrototypeJoin(self2, sep) {
-        return self2.join(sep);
+      ArrayPrototypeJoin(self2, sep3) {
+        return self2.join(sep3);
       },
       ArrayPrototypeMap(self2, fn) {
         return self2.map(fn);
@@ -97809,9 +97809,9 @@ var require_primordials = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/ours/util/inspect.js
+// ../db-viewer-build/node_modules/readable-stream/lib/ours/util/inspect.js
 var require_inspect2 = __commonJS({
-  "node_modules/readable-stream/lib/ours/util/inspect.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/ours/util/inspect.js"(exports, module) {
     "use strict";
     module.exports = {
       format(format, ...args) {
@@ -97860,9 +97860,9 @@ var require_inspect2 = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/ours/errors.js
+// ../db-viewer-build/node_modules/readable-stream/lib/ours/errors.js
 var require_errors6 = __commonJS({
-  "node_modules/readable-stream/lib/ours/errors.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/ours/errors.js"(exports, module) {
     "use strict";
     var { format, inspect } = require_inspect2();
     var { AggregateError: CustomAggregateError } = require_primordials();
@@ -98178,7 +98178,7 @@ var require_errors6 = __commonJS({
   }
 });
 
-// node_modules/event-target-shim/dist/event-target-shim.mjs
+// ../db-viewer-build/node_modules/event-target-shim/dist/event-target-shim.mjs
 function pd(event) {
   const retv = privateData.get(event);
   console.assert(
@@ -98408,7 +98408,7 @@ function EventTarget() {
 }
 var privateData, wrappers, listenersMap, CAPTURE, BUBBLE, ATTRIBUTE;
 var init_event_target_shim = __esm({
-  "node_modules/event-target-shim/dist/event-target-shim.mjs"() {
+  "../db-viewer-build/node_modules/event-target-shim/dist/event-target-shim.mjs"() {
     privateData = /* @__PURE__ */ new WeakMap();
     wrappers = /* @__PURE__ */ new WeakMap();
     Event.prototype = {
@@ -98743,7 +98743,7 @@ var init_event_target_shim = __esm({
   }
 });
 
-// node_modules/abort-controller/dist/abort-controller.mjs
+// ../db-viewer-build/node_modules/abort-controller/dist/abort-controller.mjs
 var abort_controller_exports = {};
 __export(abort_controller_exports, {
   AbortController: () => AbortController2,
@@ -98772,7 +98772,7 @@ function getSignal(controller) {
 }
 var AbortSignal2, abortedFlags, AbortController2, signals, abort_controller_default;
 var init_abort_controller = __esm({
-  "node_modules/abort-controller/dist/abort-controller.mjs"() {
+  "../db-viewer-build/node_modules/abort-controller/dist/abort-controller.mjs"() {
     init_event_target_shim();
     AbortSignal2 = class extends EventTarget {
       /**
@@ -98839,9 +98839,9 @@ var init_abort_controller = __esm({
   }
 });
 
-// node_modules/readable-stream/lib/ours/util.js
+// ../db-viewer-build/node_modules/readable-stream/lib/ours/util.js
 var require_util3 = __commonJS({
-  "node_modules/readable-stream/lib/ours/util.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/ours/util.js"(exports, module) {
     "use strict";
     var bufferModule = __require("buffer");
     var { format, inspect } = require_inspect2();
@@ -98978,9 +98978,9 @@ var require_util3 = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/validators.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/validators.js
 var require_validators = __commonJS({
-  "node_modules/readable-stream/lib/internal/validators.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/validators.js"(exports, module) {
     "use strict";
     var {
       ArrayIsArray,
@@ -99070,11 +99070,11 @@ var require_validators = __commonJS({
     }
     var validateOneOf = hideStackFrames((value, name, oneOf) => {
       if (!ArrayPrototypeIncludes(oneOf, value)) {
-        const allowed = ArrayPrototypeJoin(
+        const allowed2 = ArrayPrototypeJoin(
           ArrayPrototypeMap(oneOf, (v) => typeof v === "string" ? `'${v}'` : String2(v)),
           ", "
         );
-        const reason = "must be one of: " + allowed;
+        const reason = "must be one of: " + allowed2;
         throw new ERR_INVALID_ARG_VALUE(name, value, reason);
       }
     });
@@ -99242,16 +99242,16 @@ var require_validators = __commonJS({
   }
 });
 
-// node_modules/process/index.js
+// ../db-viewer-build/node_modules/process/index.js
 var require_process2 = __commonJS({
-  "node_modules/process/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/process/index.js"(exports, module) {
     module.exports = global.process;
   }
 });
 
-// node_modules/readable-stream/lib/internal/shims/process.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/shims/process.js
 var require_process3 = __commonJS({
-  "node_modules/readable-stream/lib/internal/shims/process.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/shims/process.js"(exports, module) {
     "use strict";
     var process10 = ((base, esmKey, keys, isValid) => {
       if (esmKey in base && base[esmKey] === true) {
@@ -99272,9 +99272,9 @@ var require_process3 = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/utils.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/utils.js
 var require_utils9 = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/utils.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/utils.js"(exports, module) {
     "use strict";
     var { SymbolAsyncIterator, SymbolIterator, SymbolFor } = require_primordials();
     var kIsDestroyed = SymbolFor("nodejs.stream.destroyed");
@@ -99481,9 +99481,9 @@ var require_utils9 = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/end-of-stream.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/end-of-stream.js
 var require_end_of_stream = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/end-of-stream.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/end-of-stream.js"(exports, module) {
     "use strict";
     var process10 = require_process3();
     var { AbortError: AbortError2, codes } = require_errors6();
@@ -99733,9 +99733,9 @@ var require_end_of_stream = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/destroy.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/destroy.js
 var require_destroy = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/destroy.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/destroy.js"(exports, module) {
     "use strict";
     var process10 = require_process3();
     var {
@@ -99998,9 +99998,9 @@ var require_destroy = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/legacy.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/legacy.js
 var require_legacy = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/legacy.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/legacy.js"(exports, module) {
     "use strict";
     var { ArrayIsArray, ObjectSetPrototypeOf } = require_primordials();
     var { EventEmitter: EE } = __require("events");
@@ -100077,9 +100077,9 @@ var require_legacy = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/add-abort-signal.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/add-abort-signal.js
 var require_add_abort_signal = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/add-abort-signal.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/add-abort-signal.js"(exports, module) {
     "use strict";
     var { SymbolDispose } = require_primordials();
     var { AbortError: AbortError2, codes } = require_errors6();
@@ -100128,9 +100128,9 @@ var require_add_abort_signal = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/buffer_list.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/buffer_list.js
 var require_buffer_list = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/buffer_list.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/buffer_list.js"(exports, module) {
     "use strict";
     var { StringPrototypeSlice, SymbolIterator, TypedArrayPrototypeSet, Uint8Array: Uint8Array2 } = require_primordials();
     var { Buffer: Buffer3 } = __require("buffer");
@@ -100283,9 +100283,9 @@ var require_buffer_list = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/state.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/state.js
 var require_state = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/state.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/state.js"(exports, module) {
     "use strict";
     var { MathFloor, NumberIsInteger } = require_primordials();
     var { validateInteger } = require_validators();
@@ -100325,9 +100325,9 @@ var require_state = __commonJS({
   }
 });
 
-// node_modules/string_decoder/lib/string_decoder.js
+// ../db-viewer-build/node_modules/string_decoder/lib/string_decoder.js
 var require_string_decoder = __commonJS({
-  "node_modules/string_decoder/lib/string_decoder.js"(exports) {
+  "../db-viewer-build/node_modules/string_decoder/lib/string_decoder.js"(exports) {
     "use strict";
     var Buffer3 = require_safe_buffer().Buffer;
     var isEncoding = Buffer3.isEncoding || function(encoding) {
@@ -100563,9 +100563,9 @@ var require_string_decoder = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/from.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/from.js
 var require_from = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/from.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/from.js"(exports, module) {
     "use strict";
     var process10 = require_process3();
     var { PromisePrototypeThen, SymbolAsyncIterator, SymbolIterator } = require_primordials();
@@ -100658,9 +100658,9 @@ var require_from = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/readable.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/readable.js
 var require_readable = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/readable.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/readable.js"(exports, module) {
     "use strict";
     var process10 = require_process3();
     var {
@@ -101624,9 +101624,9 @@ var require_readable = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/writable.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/writable.js
 var require_writable = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/writable.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/writable.js"(exports, module) {
     "use strict";
     var process10 = require_process3();
     var {
@@ -102245,9 +102245,9 @@ var require_writable = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/duplexify.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/duplexify.js
 var require_duplexify = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/duplexify.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/duplexify.js"(exports, module) {
     var process10 = require_process3();
     var bufferModule = __require("buffer");
     var {
@@ -102592,9 +102592,9 @@ var require_duplexify = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/duplex.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/duplex.js
 var require_duplex = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/duplex.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/duplex.js"(exports, module) {
     "use strict";
     var {
       ObjectDefineProperties,
@@ -102709,9 +102709,9 @@ var require_duplex = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/transform.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/transform.js
 var require_transform = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/transform.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/transform.js"(exports, module) {
     "use strict";
     var { ObjectSetPrototypeOf, Symbol: Symbol2 } = require_primordials();
     module.exports = Transform;
@@ -102811,9 +102811,9 @@ var require_transform = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/passthrough.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/passthrough.js
 var require_passthrough = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/passthrough.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/passthrough.js"(exports, module) {
     "use strict";
     var { ObjectSetPrototypeOf } = require_primordials();
     module.exports = PassThrough;
@@ -102830,9 +102830,9 @@ var require_passthrough = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/pipeline.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/pipeline.js
 var require_pipeline4 = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/pipeline.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/pipeline.js"(exports, module) {
     var process10 = require_process3();
     var { ArrayIsArray, Promise: Promise2, SymbolAsyncIterator, SymbolDispose } = require_primordials();
     var eos = require_end_of_stream();
@@ -103258,9 +103258,9 @@ var require_pipeline4 = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/compose.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/compose.js
 var require_compose = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/compose.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/compose.js"(exports, module) {
     "use strict";
     var { pipeline } = require_pipeline4();
     var Duplex = require_duplex();
@@ -103451,9 +103451,9 @@ var require_compose = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/internal/streams/operators.js
+// ../db-viewer-build/node_modules/readable-stream/lib/internal/streams/operators.js
 var require_operators = __commonJS({
-  "node_modules/readable-stream/lib/internal/streams/operators.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/internal/streams/operators.js"(exports, module) {
     "use strict";
     var AbortController3 = globalThis.AbortController || (init_abort_controller(), __toCommonJS(abort_controller_exports)).AbortController;
     var {
@@ -103856,9 +103856,9 @@ var require_operators = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/stream/promises.js
+// ../db-viewer-build/node_modules/readable-stream/lib/stream/promises.js
 var require_promises = __commonJS({
-  "node_modules/readable-stream/lib/stream/promises.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/stream/promises.js"(exports, module) {
     "use strict";
     var { ArrayPrototypePop, Promise: Promise2 } = require_primordials();
     var { isIterable, isNodeStream, isWebStream } = require_utils9();
@@ -103898,9 +103898,9 @@ var require_promises = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/stream.js
+// ../db-viewer-build/node_modules/readable-stream/lib/stream.js
 var require_stream2 = __commonJS({
-  "node_modules/readable-stream/lib/stream.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/stream.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var { ObjectDefineProperty, ObjectKeys, ReflectApply } = require_primordials();
@@ -104017,9 +104017,9 @@ var require_stream2 = __commonJS({
   }
 });
 
-// node_modules/readable-stream/lib/ours/index.js
+// ../db-viewer-build/node_modules/readable-stream/lib/ours/index.js
 var require_ours = __commonJS({
-  "node_modules/readable-stream/lib/ours/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/readable-stream/lib/ours/index.js"(exports, module) {
     "use strict";
     var Stream = __require("stream");
     if (Stream && process.env.READABLE_STREAM === "disable") {
@@ -104081,9 +104081,9 @@ var require_ours = __commonJS({
   }
 });
 
-// node_modules/inherits/inherits_browser.js
+// ../db-viewer-build/node_modules/inherits/inherits_browser.js
 var require_inherits_browser = __commonJS({
-  "node_modules/inherits/inherits_browser.js"(exports, module) {
+  "../db-viewer-build/node_modules/inherits/inherits_browser.js"(exports, module) {
     if (typeof Object.create === "function") {
       module.exports = function inherits(ctor, superCtor) {
         if (superCtor) {
@@ -104113,9 +104113,9 @@ var require_inherits_browser = __commonJS({
   }
 });
 
-// node_modules/inherits/inherits.js
+// ../db-viewer-build/node_modules/inherits/inherits.js
 var require_inherits = __commonJS({
-  "node_modules/inherits/inherits.js"(exports, module) {
+  "../db-viewer-build/node_modules/inherits/inherits.js"(exports, module) {
     try {
       util = __require("util");
       if (typeof util.inherits !== "function") throw "";
@@ -104127,9 +104127,9 @@ var require_inherits = __commonJS({
   }
 });
 
-// node_modules/bl/BufferList.js
+// ../db-viewer-build/node_modules/bl/BufferList.js
 var require_BufferList = __commonJS({
-  "node_modules/bl/BufferList.js"(exports, module) {
+  "../db-viewer-build/node_modules/bl/BufferList.js"(exports, module) {
     "use strict";
     var { Buffer: Buffer3 } = __require("buffer");
     var symbol = Symbol.for("BufferList");
@@ -104448,9 +104448,9 @@ var require_BufferList = __commonJS({
   }
 });
 
-// node_modules/bl/bl.js
+// ../db-viewer-build/node_modules/bl/bl.js
 var require_bl = __commonJS({
-  "node_modules/bl/bl.js"(exports, module) {
+  "../db-viewer-build/node_modules/bl/bl.js"(exports, module) {
     "use strict";
     var DuplexStream = require_ours().Duplex;
     var inherits = require_inherits();
@@ -104519,9 +104519,9 @@ var require_bl = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/incoming-message-stream.js
+// ../db-viewer-build/node_modules/tedious/lib/incoming-message-stream.js
 var require_incoming_message_stream = __commonJS({
-  "node_modules/tedious/lib/incoming-message-stream.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/incoming-message-stream.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -104607,9 +104607,9 @@ var require_incoming_message_stream = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/outgoing-message-stream.js
+// ../db-viewer-build/node_modules/tedious/lib/outgoing-message-stream.js
 var require_outgoing_message_stream = __commonJS({
-  "node_modules/tedious/lib/outgoing-message-stream.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/outgoing-message-stream.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -104685,9 +104685,9 @@ var require_outgoing_message_stream = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/message-io.js
+// ../db-viewer-build/node_modules/tedious/lib/message-io.js
 var require_message_io = __commonJS({
-  "node_modules/tedious/lib/message-io.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/message-io.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -104844,9 +104844,9 @@ var require_message_io = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/collation.js
+// ../db-viewer-build/node_modules/tedious/lib/collation.js
 var require_collation = __commonJS({
-  "node_modules/tedious/lib/collation.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/collation.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105194,9 +105194,9 @@ var require_collation = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/null.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/null.js
 var require_null = __commonJS({
-  "node_modules/tedious/lib/data-types/null.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/null.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105227,9 +105227,9 @@ var require_null = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/intn.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/intn.js
 var require_intn = __commonJS({
-  "node_modules/tedious/lib/data-types/intn.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/intn.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105260,9 +105260,9 @@ var require_intn = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/tinyint.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/tinyint.js
 var require_tinyint = __commonJS({
-  "node_modules/tedious/lib/data-types/tinyint.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/tinyint.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105319,9 +105319,9 @@ var require_tinyint = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/bitn.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/bitn.js
 var require_bitn = __commonJS({
-  "node_modules/tedious/lib/data-types/bitn.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/bitn.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105352,9 +105352,9 @@ var require_bitn = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/bit.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/bit.js
 var require_bit = __commonJS({
-  "node_modules/tedious/lib/data-types/bit.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/bit.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105404,9 +105404,9 @@ var require_bit = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/smallint.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/smallint.js
 var require_smallint = __commonJS({
-  "node_modules/tedious/lib/data-types/smallint.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/smallint.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105463,9 +105463,9 @@ var require_smallint = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/int.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/int.js
 var require_int = __commonJS({
-  "node_modules/tedious/lib/data-types/int.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/int.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105522,9 +105522,9 @@ var require_int = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/datetimen.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/datetimen.js
 var require_datetimen = __commonJS({
-  "node_modules/tedious/lib/data-types/datetimen.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/datetimen.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105555,9 +105555,9 @@ var require_datetimen = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/smalldatetime.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/smalldatetime.js
 var require_smalldatetime = __commonJS({
-  "node_modules/tedious/lib/data-types/smalldatetime.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/smalldatetime.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105642,9 +105642,9 @@ var require_smalldatetime = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/floatn.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/floatn.js
 var require_floatn = __commonJS({
-  "node_modules/tedious/lib/data-types/floatn.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/floatn.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105675,9 +105675,9 @@ var require_floatn = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/real.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/real.js
 var require_real = __commonJS({
-  "node_modules/tedious/lib/data-types/real.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/real.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105729,9 +105729,9 @@ var require_real = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/moneyn.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/moneyn.js
 var require_moneyn = __commonJS({
-  "node_modules/tedious/lib/data-types/moneyn.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/moneyn.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105762,9 +105762,9 @@ var require_moneyn = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/money.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/money.js
 var require_money = __commonJS({
-  "node_modules/tedious/lib/data-types/money.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/money.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -105823,9 +105823,9 @@ var require_money = __commonJS({
   }
 });
 
-// node_modules/@js-joda/core/dist/js-joda.js
+// ../db-viewer-build/node_modules/@js-joda/core/dist/js-joda.js
 var require_js_joda = __commonJS({
-  "node_modules/@js-joda/core/dist/js-joda.js"(exports, module) {
+  "../db-viewer-build/node_modules/@js-joda/core/dist/js-joda.js"(exports, module) {
     (function(global2, factory) {
       typeof exports === "object" && typeof module !== "undefined" ? factory(exports) : typeof define === "function" && define.amd ? define(["exports"], factory) : (global2 = typeof globalThis !== "undefined" ? globalThis : global2 || self, factory(global2.JSJoda = {}));
     })(exports, function(exports2) {
@@ -106237,7 +106237,7 @@ var require_js_joda = __commonJS({
           }
           return this.ofSeconds(secs, nanos);
         };
-        Duration2.parse = function parse(text) {
+        Duration2.parse = function parse2(text) {
           requireNonNull(text, "text");
           var PATTERN2 = new RegExp("([-+]?)P(?:([-+]?[0-9]+)D)?(T(?:([-+]?[0-9]+)H)?(?:([-+]?[0-9]+)M)?(?:([-+]?[0-9]+)(?:[.,]([0-9]{0,9}))?S)?)?", "i");
           var matches = PATTERN2.exec(text);
@@ -106540,9 +106540,9 @@ var require_js_joda = __commonJS({
         _proto.compareTo = function compareTo(otherDuration) {
           requireNonNull(otherDuration, "otherDuration");
           requireInstance(otherDuration, Duration2, "otherDuration");
-          var cmp = MathUtil.compareNumbers(this._seconds, otherDuration.seconds());
-          if (cmp !== 0) {
-            return cmp;
+          var cmp2 = MathUtil.compareNumbers(this._seconds, otherDuration.seconds());
+          if (cmp2 !== 0) {
+            return cmp2;
           }
           return this._nanos - otherDuration.nano();
         };
@@ -107433,7 +107433,7 @@ var require_js_joda = __commonJS({
           requireInstance(endDate, LocalDate, "endDate");
           return startDate.until(endDate);
         };
-        Period2.parse = function parse(text) {
+        Period2.parse = function parse2(text) {
           requireNonNull(text, "text");
           try {
             return Period2._parse(text);
@@ -109309,7 +109309,7 @@ var require_js_joda = __commonJS({
           return _Enum.apply(this, arguments) || this;
         }
         var _proto = SignStyle2.prototype;
-        _proto.parse = function parse(positive, strict, fixedWidth) {
+        _proto.parse = function parse2(positive, strict, fixedWidth) {
           switch (this) {
             case SignStyle2.NORMAL:
               return !positive || !strict;
@@ -109387,7 +109387,7 @@ var require_js_joda = __commonJS({
           buf.append(this._literal);
           return true;
         };
-        _proto.parse = function parse(context, text, position) {
+        _proto.parse = function parse2(context, text, position) {
           var length = text.length;
           if (position === length) {
             return ~position;
@@ -109438,7 +109438,7 @@ var require_js_joda = __commonJS({
           }
           return true;
         };
-        _proto.parse = function parse(context, text, position) {
+        _proto.parse = function parse2(context, text, position) {
           if (this._optional) {
             context.startOptional();
             var pos = position;
@@ -109531,7 +109531,7 @@ var require_js_joda = __commonJS({
           }
           return true;
         };
-        _proto.parse = function parse(context, text, position) {
+        _proto.parse = function parse2(context, text, position) {
           var effectiveMin = context.isStrict() ? this.minWidth : 0;
           var effectiveMax = context.isStrict() ? this.maxWidth : 9;
           var length = text.length;
@@ -109672,7 +109672,7 @@ var require_js_joda = __commonJS({
           buf.append(str2);
           return true;
         };
-        _proto.parse = function parse(context, text, position) {
+        _proto.parse = function parse2(context, text, position) {
           var length = text.length;
           if (position === length) {
             return ~position;
@@ -109900,7 +109900,7 @@ var require_js_joda = __commonJS({
           }
           return true;
         };
-        _proto.parse = function parse(context, text, position) {
+        _proto.parse = function parse2(context, text, position) {
           var length = text.length;
           var noOffsetLen = this.noOffsetText.length;
           if (noOffsetLen === 0) {
@@ -109986,7 +109986,7 @@ var require_js_joda = __commonJS({
           }
           return true;
         };
-        _proto.parse = function parse(context, text, position) {
+        _proto.parse = function parse2(context, text, position) {
           var strict = context.isStrict();
           var caseSensitive = context.isCaseSensitive();
           assert(!(position > text.length));
@@ -110026,7 +110026,7 @@ var require_js_joda = __commonJS({
         _proto.print = function print() {
           return true;
         };
-        _proto.parse = function parse(context, text, position) {
+        _proto.parse = function parse2(context, text, position) {
           switch (this) {
             case SettingsParser2.SENSITIVE:
               context.setCaseSensitive(true);
@@ -110070,7 +110070,7 @@ var require_js_joda = __commonJS({
           buf.append(this._literal);
           return true;
         };
-        _proto.parse = function parse(context, text, position) {
+        _proto.parse = function parse2(context, text, position) {
           var length = text.length;
           assert(!(position > length || position < 0));
           if (context.subSequenceEquals(text, position, this._literal, 0, this._literal.length) === false) {
@@ -110131,7 +110131,7 @@ var require_js_joda = __commonJS({
           buf.append(zone.id());
           return true;
         };
-        _proto.parse = function parse(context, text, position) {
+        _proto.parse = function parse2(context, text, position) {
           var length = text.length;
           if (position > length) {
             return ~position;
@@ -110901,7 +110901,7 @@ var require_js_joda = __commonJS({
           buf.append("Z");
           return true;
         };
-        _proto2.parse = function parse(context, text, position) {
+        _proto2.parse = function parse2(context, text, position) {
           var newContext = context.copy();
           var minDigits = this.fractionalDigits < 0 ? 0 : this.fractionalDigits;
           var maxDigits = this.fractionalDigits < 0 ? 9 : this.fractionalDigits;
@@ -110954,7 +110954,7 @@ var require_js_joda = __commonJS({
         _proto3.print = function print() {
           return true;
         };
-        _proto3.parse = function parse(context, text, position) {
+        _proto3.parse = function parse2(context, text, position) {
           if (context.getParsed(this._field) == null) {
             context.setParsedField(this._field, this._value, position, position);
           }
@@ -111071,7 +111071,7 @@ var require_js_joda = __commonJS({
           var context = new DateTimePrintContext(temporal, this);
           this._printerParser.print(context, appendable);
         };
-        _proto.parse = function parse(text, type) {
+        _proto.parse = function parse2(text, type) {
           if (arguments.length === 1) {
             return this.parse1(text);
           } else {
@@ -111241,7 +111241,7 @@ var require_js_joda = __commonJS({
             throw new DateTimeException("Unable to obtain MonthDay from TemporalAccessor: " + temporal + ", type " + (temporal && temporal.constructor != null ? temporal.constructor.name : ""));
           }
         };
-        MonthDay2.parse = function parse(text, formatter) {
+        MonthDay2.parse = function parse2(text, formatter) {
           if (arguments.length === 1) {
             return MonthDay2.parseString(text);
           } else {
@@ -111343,11 +111343,11 @@ var require_js_joda = __commonJS({
         _proto.compareTo = function compareTo(other) {
           requireNonNull(other, "other");
           requireInstance(other, MonthDay2, "other");
-          var cmp = this._month - other.monthValue();
-          if (cmp === 0) {
-            cmp = this._day - other.dayOfMonth();
+          var cmp2 = this._month - other.monthValue();
+          if (cmp2 === 0) {
+            cmp2 = this._day - other.dayOfMonth();
           }
-          return cmp;
+          return cmp2;
         };
         _proto.isAfter = function isAfter(other) {
           requireNonNull(other, "other");
@@ -111440,7 +111440,7 @@ var require_js_joda = __commonJS({
             throw new DateTimeException("Unable to obtain YearMonth from TemporalAccessor: " + temporal + ", type " + (temporal && temporal.constructor != null ? temporal.constructor.name : ""));
           }
         };
-        YearMonth2.parse = function parse(text, formatter) {
+        YearMonth2.parse = function parse2(text, formatter) {
           if (arguments.length === 1) {
             return YearMonth2.parseString(text);
           } else {
@@ -111671,11 +111671,11 @@ var require_js_joda = __commonJS({
         _proto.compareTo = function compareTo(other) {
           requireNonNull(other, "other");
           requireInstance(other, YearMonth2, "other");
-          var cmp = this._year - other.year();
-          if (cmp === 0) {
-            cmp = this._month - other.monthValue();
+          var cmp2 = this._year - other.year();
+          if (cmp2 === 0) {
+            cmp2 = this._month - other.monthValue();
           }
-          return cmp;
+          return cmp2;
         };
         _proto.isAfter = function isAfter(other) {
           return this.compareTo(other) > 0;
@@ -111767,7 +111767,7 @@ var require_js_joda = __commonJS({
             throw new DateTimeException("Unable to obtain Year from TemporalAccessor: " + temporal + ", type " + (temporal && temporal.constructor != null ? temporal.constructor.name : ""));
           }
         };
-        Year2.parse = function parse(text, formatter) {
+        Year2.parse = function parse2(text, formatter) {
           if (arguments.length <= 1) {
             return Year2.parseText(text);
           } else {
@@ -112117,11 +112117,11 @@ var require_js_joda = __commonJS({
       }(TemporalAdjuster);
       var RelativeDayOfWeek = function(_TemporalAdjuster3) {
         _inheritsLoose(RelativeDayOfWeek2, _TemporalAdjuster3);
-        function RelativeDayOfWeek2(relative2, dayOfWeek) {
+        function RelativeDayOfWeek2(relative3, dayOfWeek) {
           var _this3;
           _this3 = _TemporalAdjuster3.call(this) || this;
           requireNonNull(dayOfWeek, "dayOfWeek");
-          _this3._relative = relative2;
+          _this3._relative = relative3;
           _this3._dowValue = dayOfWeek.value();
           return _this3;
         }
@@ -112333,7 +112333,7 @@ var require_js_joda = __commonJS({
           var time = LocalTime.ofSecondOfDay(secsOfDay, instant.nano());
           return new OffsetTime2(time, offset);
         };
-        OffsetTime2.parse = function parse(text, formatter) {
+        OffsetTime2.parse = function parse2(text, formatter) {
           if (formatter === void 0) {
             formatter = DateTimeFormatter.ISO_OFFSET_TIME;
           }
@@ -112636,17 +112636,17 @@ var require_js_joda = __commonJS({
         };
         _proto.compareTo = function compareTo(other) {
           requireNonNull(other, "other");
-          var cmp = MathUtil.compareNumbers(this.toEpochSecond(), other.toEpochSecond());
-          if (cmp === 0) {
-            cmp = this.toLocalTime().nano() - other.toLocalTime().nano();
-            if (cmp === 0) {
-              cmp = this.toLocalDateTime().compareTo(other.toLocalDateTime());
-              if (cmp === 0) {
-                cmp = strcmp(this.zone().id(), other.zone().id());
+          var cmp2 = MathUtil.compareNumbers(this.toEpochSecond(), other.toEpochSecond());
+          if (cmp2 === 0) {
+            cmp2 = this.toLocalTime().nano() - other.toLocalTime().nano();
+            if (cmp2 === 0) {
+              cmp2 = this.toLocalDateTime().compareTo(other.toLocalDateTime());
+              if (cmp2 === 0) {
+                cmp2 = strcmp(this.zone().id(), other.zone().id());
               }
             }
           }
-          return cmp;
+          return cmp2;
         };
         _proto.isAfter = function isAfter(other) {
           requireNonNull(other, "other");
@@ -112813,7 +112813,7 @@ var require_js_joda = __commonJS({
           var nanoOfSecond = temporal.get(ChronoField.NANO_OF_SECOND);
           return ZonedDateTime2._create(epochSecond, nanoOfSecond, zone);
         };
-        ZonedDateTime2.parse = function parse(text, formatter) {
+        ZonedDateTime2.parse = function parse2(text, formatter) {
           if (formatter === void 0) {
             formatter = DateTimeFormatter.ISO_ZONED_DATE_TIME;
           }
@@ -113203,7 +113203,7 @@ var require_js_joda = __commonJS({
           var ldt = LocalDateTime.ofEpochSecond(instant.epochSecond(), instant.nano(), offset);
           return new OffsetDateTime2(ldt, offset);
         };
-        OffsetDateTime2.parse = function parse(text, formatter) {
+        OffsetDateTime2.parse = function parse2(text, formatter) {
           if (formatter === void 0) {
             formatter = DateTimeFormatter.ISO_OFFSET_DATE_TIME;
           }
@@ -113497,14 +113497,14 @@ var require_js_joda = __commonJS({
           if (this.offset().equals(other.offset())) {
             return this.toLocalDateTime().compareTo(other.toLocalDateTime());
           }
-          var cmp = MathUtil.compareNumbers(this.toEpochSecond(), other.toEpochSecond());
-          if (cmp === 0) {
-            cmp = this.toLocalTime().nano() - other.toLocalTime().nano();
-            if (cmp === 0) {
-              cmp = this.toLocalDateTime().compareTo(other.toLocalDateTime());
+          var cmp2 = MathUtil.compareNumbers(this.toEpochSecond(), other.toEpochSecond());
+          if (cmp2 === 0) {
+            cmp2 = this.toLocalTime().nano() - other.toLocalTime().nano();
+            if (cmp2 === 0) {
+              cmp2 = this.toLocalDateTime().compareTo(other.toLocalDateTime());
             }
           }
-          return cmp;
+          return cmp2;
         };
         _proto.isAfter = function isAfter(other) {
           requireNonNull(other, "other");
@@ -113631,7 +113631,7 @@ var require_js_joda = __commonJS({
           }
           return date;
         };
-        LocalDate2.parse = function parse(text, formatter) {
+        LocalDate2.parse = function parse2(text, formatter) {
           if (formatter === void 0) {
             formatter = DateTimeFormatter.ISO_LOCAL_DATE;
           }
@@ -114081,14 +114081,14 @@ var require_js_joda = __commonJS({
           return this._compareTo0(other);
         };
         _proto._compareTo0 = function _compareTo0(otherDate) {
-          var cmp = this._year - otherDate._year;
-          if (cmp === 0) {
-            cmp = this._month - otherDate._month;
-            if (cmp === 0) {
-              cmp = this._day - otherDate._day;
+          var cmp2 = this._year - otherDate._year;
+          if (cmp2 === 0) {
+            cmp2 = this._month - otherDate._month;
+            if (cmp2 === 0) {
+              cmp2 = this._day - otherDate._day;
             }
           }
-          return cmp;
+          return cmp2;
         };
         _proto.isAfter = function isAfter(other) {
           return this.compareTo(other) > 0;
@@ -114299,7 +114299,7 @@ var require_js_joda = __commonJS({
             throw new DateTimeException("Unable to obtain LocalDateTime TemporalAccessor: " + temporal + ", type " + (temporal.constructor != null ? temporal.constructor.name : ""));
           }
         };
-        LocalDateTime2.parse = function parse(text, formatter) {
+        LocalDateTime2.parse = function parse2(text, formatter) {
           if (formatter === void 0) {
             formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
           }
@@ -114605,11 +114605,11 @@ var require_js_joda = __commonJS({
           return this._compareTo0(other);
         };
         _proto._compareTo0 = function _compareTo0(other) {
-          var cmp = this._date.compareTo(other.toLocalDate());
-          if (cmp === 0) {
-            cmp = this._time.compareTo(other.toLocalTime());
+          var cmp2 = this._date.compareTo(other.toLocalDate());
+          if (cmp2 === 0) {
+            cmp2 = this._time.compareTo(other.toLocalTime());
           }
-          return cmp;
+          return cmp2;
         };
         _proto.isAfter = function isAfter(other) {
           return this.compareTo(other) > 0;
@@ -114720,7 +114720,7 @@ var require_js_joda = __commonJS({
           }
           return time;
         };
-        LocalTime2.parse = function parse(text, formatter) {
+        LocalTime2.parse = function parse2(text, formatter) {
           if (formatter === void 0) {
             formatter = DateTimeFormatter.ISO_LOCAL_TIME;
           }
@@ -115092,17 +115092,17 @@ var require_js_joda = __commonJS({
         _proto.compareTo = function compareTo(other) {
           requireNonNull(other, "other");
           requireInstance(other, LocalTime2, "other");
-          var cmp = MathUtil.compareNumbers(this._hour, other._hour);
-          if (cmp === 0) {
-            cmp = MathUtil.compareNumbers(this._minute, other._minute);
-            if (cmp === 0) {
-              cmp = MathUtil.compareNumbers(this._second, other._second);
-              if (cmp === 0) {
-                cmp = MathUtil.compareNumbers(this._nano, other._nano);
+          var cmp2 = MathUtil.compareNumbers(this._hour, other._hour);
+          if (cmp2 === 0) {
+            cmp2 = MathUtil.compareNumbers(this._minute, other._minute);
+            if (cmp2 === 0) {
+              cmp2 = MathUtil.compareNumbers(this._second, other._second);
+              if (cmp2 === 0) {
+                cmp2 = MathUtil.compareNumbers(this._nano, other._nano);
               }
             }
           }
-          return cmp;
+          return cmp2;
         };
         _proto.isAfter = function isAfter(other) {
           return this.compareTo(other) > 0;
@@ -115219,7 +115219,7 @@ var require_js_joda = __commonJS({
             throw new DateTimeException("Unable to obtain Instant from TemporalAccessor: " + temporal + ", type " + typeof temporal, ex);
           }
         };
-        Instant2.parse = function parse(text) {
+        Instant2.parse = function parse2(text) {
           return DateTimeFormatter.ISO_INSTANT.parse(text, Instant2.FROM);
         };
         Instant2._create = function _create(seconds, nanoOfSecond) {
@@ -115458,9 +115458,9 @@ var require_js_joda = __commonJS({
         _proto.compareTo = function compareTo(otherInstant) {
           requireNonNull(otherInstant, "otherInstant");
           requireInstance(otherInstant, Instant2, "otherInstant");
-          var cmp = MathUtil.compareNumbers(this._seconds, otherInstant._seconds);
-          if (cmp !== 0) {
-            return cmp;
+          var cmp2 = MathUtil.compareNumbers(this._seconds, otherInstant._seconds);
+          if (cmp2 !== 0) {
+            return cmp2;
           }
           return this._nanos - otherInstant._nanos;
         };
@@ -116148,9 +116148,9 @@ var require_js_joda = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/datetime.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/datetime.js
 var require_datetime = __commonJS({
-  "node_modules/tedious/lib/data-types/datetime.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/datetime.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -116244,9 +116244,9 @@ var require_datetime = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/float.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/float.js
 var require_float = __commonJS({
-  "node_modules/tedious/lib/data-types/float.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/float.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -116297,9 +116297,9 @@ var require_float = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/decimaln.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/decimaln.js
 var require_decimaln = __commonJS({
-  "node_modules/tedious/lib/data-types/decimaln.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/decimaln.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -116330,9 +116330,9 @@ var require_decimaln = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/decimal.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/decimal.js
 var require_decimal = __commonJS({
-  "node_modules/tedious/lib/data-types/decimal.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/decimal.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -116443,9 +116443,9 @@ var require_decimal = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/numericn.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/numericn.js
 var require_numericn = __commonJS({
-  "node_modules/tedious/lib/data-types/numericn.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/numericn.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -116476,9 +116476,9 @@ var require_numericn = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/numeric.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/numeric.js
 var require_numeric = __commonJS({
-  "node_modules/tedious/lib/data-types/numeric.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/numeric.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -116588,9 +116588,9 @@ var require_numeric = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/smallmoney.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/smallmoney.js
 var require_smallmoney = __commonJS({
-  "node_modules/tedious/lib/data-types/smallmoney.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/smallmoney.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -116645,9 +116645,9 @@ var require_smallmoney = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/bigint.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/bigint.js
 var require_bigint = __commonJS({
-  "node_modules/tedious/lib/data-types/bigint.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/bigint.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -116704,9 +116704,9 @@ var require_bigint = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/image.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/image.js
 var require_image = __commonJS({
-  "node_modules/tedious/lib/data-types/image.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/image.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -116764,9 +116764,9 @@ var require_image = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/lib/bom-handling.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/lib/bom-handling.js
 var require_bom_handling2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/lib/bom-handling.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/lib/bom-handling.js"(exports) {
     "use strict";
     var BOMChar = "\uFEFF";
     exports.PrependBOM = PrependBOMWrapper;
@@ -116808,9 +116808,9 @@ var require_bom_handling2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/internal.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/internal.js
 var require_internal5 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/internal.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/internal.js"(exports, module) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     module.exports = {
@@ -116960,9 +116960,9 @@ var require_internal5 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/utf32.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/utf32.js
 var require_utf322 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/utf32.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/utf32.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports._utf32 = Utf32Codec;
@@ -117179,9 +117179,9 @@ var require_utf322 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/utf16.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/utf16.js
 var require_utf162 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/utf16.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/utf16.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports.utf16be = Utf16BECodec;
@@ -117313,9 +117313,9 @@ var require_utf162 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/utf7.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/utf7.js
 var require_utf72 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/utf7.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/utf7.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports.utf7 = Utf7Codec;
@@ -117514,9 +117514,9 @@ var require_utf72 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-codec.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-codec.js
 var require_sbcs_codec2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-codec.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-codec.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports._sbcs = SBCSCodec;
@@ -117570,9 +117570,9 @@ var require_sbcs_codec2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-data.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-data.js
 var require_sbcs_data2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-data.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-data.js"(exports, module) {
     "use strict";
     module.exports = {
       // Not supported by iconv, not sure why.
@@ -117723,9 +117723,9 @@ var require_sbcs_data2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-data-generated.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-data-generated.js
 var require_sbcs_data_generated2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-data-generated.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/sbcs-data-generated.js"(exports, module) {
     "use strict";
     module.exports = {
       "437": "cp437",
@@ -118178,9 +118178,9 @@ var require_sbcs_data_generated2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/dbcs-codec.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/dbcs-codec.js
 var require_dbcs_codec2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/dbcs-codec.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/dbcs-codec.js"(exports) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     exports._dbcs = DBCSCodec;
@@ -118595,9 +118595,9 @@ var require_dbcs_codec2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/tables/shiftjis.json
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/shiftjis.json
 var require_shiftjis2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/tables/shiftjis.json"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/shiftjis.json"(exports, module) {
     module.exports = [
       ["0", "\0", 128],
       ["a1", "\uFF61", 62],
@@ -118726,9 +118726,9 @@ var require_shiftjis2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/tables/eucjp.json
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/eucjp.json
 var require_eucjp2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/tables/eucjp.json"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/eucjp.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["8ea1", "\uFF61", 62],
@@ -118914,9 +118914,9 @@ var require_eucjp2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp936.json
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp936.json
 var require_cp9362 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp936.json"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp936.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127, "\u20AC"],
       ["8140", "\u4E02\u4E04\u4E05\u4E06\u4E0F\u4E12\u4E17\u4E1F\u4E20\u4E21\u4E23\u4E26\u4E29\u4E2E\u4E2F\u4E31\u4E33\u4E35\u4E37\u4E3C\u4E40\u4E41\u4E42\u4E44\u4E46\u4E4A\u4E51\u4E55\u4E57\u4E5A\u4E5B\u4E62\u4E63\u4E64\u4E65\u4E67\u4E68\u4E6A", 5, "\u4E72\u4E74", 9, "\u4E7F", 6, "\u4E87\u4E8A"],
@@ -119184,9 +119184,9 @@ var require_cp9362 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/tables/gbk-added.json
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/gbk-added.json
 var require_gbk_added2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/tables/gbk-added.json"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/gbk-added.json"(exports, module) {
     module.exports = [
       ["a140", "\uE4C6", 62],
       ["a180", "\uE505", 32],
@@ -119246,16 +119246,16 @@ var require_gbk_added2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json
 var require_gb18030_ranges2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/gb18030-ranges.json"(exports, module) {
     module.exports = { uChars: [128, 165, 169, 178, 184, 216, 226, 235, 238, 244, 248, 251, 253, 258, 276, 284, 300, 325, 329, 334, 364, 463, 465, 467, 469, 471, 473, 475, 477, 506, 594, 610, 712, 716, 730, 930, 938, 962, 970, 1026, 1104, 1106, 8209, 8215, 8218, 8222, 8231, 8241, 8244, 8246, 8252, 8365, 8452, 8454, 8458, 8471, 8482, 8556, 8570, 8596, 8602, 8713, 8720, 8722, 8726, 8731, 8737, 8740, 8742, 8748, 8751, 8760, 8766, 8777, 8781, 8787, 8802, 8808, 8816, 8854, 8858, 8870, 8896, 8979, 9322, 9372, 9548, 9588, 9616, 9622, 9634, 9652, 9662, 9672, 9676, 9680, 9702, 9735, 9738, 9793, 9795, 11906, 11909, 11913, 11917, 11928, 11944, 11947, 11951, 11956, 11960, 11964, 11979, 12284, 12292, 12312, 12319, 12330, 12351, 12436, 12447, 12535, 12543, 12586, 12842, 12850, 12964, 13200, 13215, 13218, 13253, 13263, 13267, 13270, 13384, 13428, 13727, 13839, 13851, 14617, 14703, 14801, 14816, 14964, 15183, 15471, 15585, 16471, 16736, 17208, 17325, 17330, 17374, 17623, 17997, 18018, 18212, 18218, 18301, 18318, 18760, 18811, 18814, 18820, 18823, 18844, 18848, 18872, 19576, 19620, 19738, 19887, 40870, 59244, 59336, 59367, 59413, 59417, 59423, 59431, 59437, 59443, 59452, 59460, 59478, 59493, 63789, 63866, 63894, 63976, 63986, 64016, 64018, 64021, 64025, 64034, 64037, 64042, 65074, 65093, 65107, 65112, 65127, 65132, 65375, 65510, 65536], gbChars: [0, 36, 38, 45, 50, 81, 89, 95, 96, 100, 103, 104, 105, 109, 126, 133, 148, 172, 175, 179, 208, 306, 307, 308, 309, 310, 311, 312, 313, 341, 428, 443, 544, 545, 558, 741, 742, 749, 750, 805, 819, 820, 7922, 7924, 7925, 7927, 7934, 7943, 7944, 7945, 7950, 8062, 8148, 8149, 8152, 8164, 8174, 8236, 8240, 8262, 8264, 8374, 8380, 8381, 8384, 8388, 8390, 8392, 8393, 8394, 8396, 8401, 8406, 8416, 8419, 8424, 8437, 8439, 8445, 8482, 8485, 8496, 8521, 8603, 8936, 8946, 9046, 9050, 9063, 9066, 9076, 9092, 9100, 9108, 9111, 9113, 9131, 9162, 9164, 9218, 9219, 11329, 11331, 11334, 11336, 11346, 11361, 11363, 11366, 11370, 11372, 11375, 11389, 11682, 11686, 11687, 11692, 11694, 11714, 11716, 11723, 11725, 11730, 11736, 11982, 11989, 12102, 12336, 12348, 12350, 12384, 12393, 12395, 12397, 12510, 12553, 12851, 12962, 12973, 13738, 13823, 13919, 13933, 14080, 14298, 14585, 14698, 15583, 15847, 16318, 16434, 16438, 16481, 16729, 17102, 17122, 17315, 17320, 17402, 17418, 17859, 17909, 17911, 17915, 17916, 17936, 17939, 17961, 18664, 18703, 18814, 18962, 19043, 33469, 33470, 33471, 33484, 33485, 33490, 33497, 33501, 33505, 33513, 33520, 33536, 33550, 37845, 37921, 37948, 38029, 38038, 38064, 38065, 38066, 38069, 38075, 38076, 38078, 39108, 39109, 39113, 39114, 39115, 39116, 39265, 39394, 189e3] };
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp949.json
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp949.json
 var require_cp9492 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp949.json"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp949.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["8141", "\uAC02\uAC03\uAC05\uAC06\uAC0B", 4, "\uAC18\uAC1E\uAC1F\uAC21\uAC22\uAC23\uAC25", 6, "\uAC2E\uAC32\uAC33\uAC34"],
@@ -119532,9 +119532,9 @@ var require_cp9492 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp950.json
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp950.json
 var require_cp9502 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp950.json"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/cp950.json"(exports, module) {
     module.exports = [
       ["0", "\0", 127],
       ["a140", "\u3000\uFF0C\u3001\u3002\uFF0E\u2027\uFF1B\uFF1A\uFF1F\uFF01\uFE30\u2026\u2025\uFE50\uFE51\uFE52\xB7\uFE54\uFE55\uFE56\uFE57\uFF5C\u2013\uFE31\u2014\uFE33\u2574\uFE34\uFE4F\uFF08\uFF09\uFE35\uFE36\uFF5B\uFF5D\uFE37\uFE38\u3014\u3015\uFE39\uFE3A\u3010\u3011\uFE3B\uFE3C\u300A\u300B\uFE3D\uFE3E\u3008\u3009\uFE3F\uFE40\u300C\u300D\uFE41\uFE42\u300E\u300F\uFE43\uFE44\uFE59\uFE5A"],
@@ -119715,9 +119715,9 @@ var require_cp9502 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/tables/big5-added.json
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/big5-added.json
 var require_big5_added2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/tables/big5-added.json"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/tables/big5-added.json"(exports, module) {
     module.exports = [
       ["8740", "\u43F0\u4C32\u4603\u45A6\u4578\u{27267}\u4D77\u45B3\u{27CB1}\u4CE2\u{27CC5}\u3B95\u4736\u4744\u4C47\u4C40\u{242BF}\u{23617}\u{27352}\u{26E8B}\u{270D2}\u4C57\u{2A351}\u474F\u45DA\u4C85\u{27C6C}\u4D07\u4AA4\u46A1\u{26B23}\u7225\u{25A54}\u{21A63}\u{23E06}\u{23F61}\u664D\u56FB"],
       ["8767", "\u7D95\u591D\u{28BB9}\u3DF4\u9734\u{27BEF}\u5BDB\u{21D5E}\u5AA4\u3625\u{29EB0}\u5AD1\u5BB7\u5CFC\u676E\u8593\u{29945}\u7461\u749D\u3875\u{21D53}\u{2369E}\u{26021}\u3EEC"],
@@ -119843,9 +119843,9 @@ var require_big5_added2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/dbcs-data.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/dbcs-data.js
 var require_dbcs_data2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/dbcs-data.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/dbcs-data.js"(exports, module) {
     "use strict";
     module.exports = {
       // == Japanese/ShiftJIS ====================================================
@@ -120090,9 +120090,9 @@ var require_dbcs_data2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/encodings/index.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/index.js
 var require_encodings2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/encodings/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/encodings/index.js"(exports, module) {
     "use strict";
     var modules = [
       require_internal5(),
@@ -120117,9 +120117,9 @@ var require_encodings2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/lib/streams.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/lib/streams.js
 var require_streams2 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/lib/streams.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/lib/streams.js"(exports, module) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     module.exports = function(stream_module) {
@@ -120212,9 +120212,9 @@ var require_streams2 = __commonJS({
   }
 });
 
-// node_modules/tedious/node_modules/iconv-lite/lib/index.js
+// ../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/lib/index.js
 var require_lib8 = __commonJS({
-  "node_modules/tedious/node_modules/iconv-lite/lib/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/node_modules/iconv-lite/lib/index.js"(exports, module) {
     "use strict";
     var Buffer3 = require_safer().Buffer;
     var bomHandling = require_bom_handling2();
@@ -120229,7 +120229,7 @@ var require_lib8 = __commonJS({
       var trail = encoder.end();
       return trail && trail.length > 0 ? Buffer3.concat([res, trail]) : res;
     };
-    iconv.decode = function decode(buf, encoding, options) {
+    iconv.decode = function decode2(buf, encoding, options) {
       if (typeof buf === "string") {
         if (!iconv.skipDecodeWarning) {
           console.error("Iconv-lite warning: decode()-ing strings is deprecated. Refer to https://github.com/ashtuchkin/iconv-lite/wiki/Use-Buffers-when-decoding");
@@ -120332,9 +120332,9 @@ var require_lib8 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/text.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/text.js
 var require_text = __commonJS({
-  "node_modules/tedious/lib/data-types/text.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/text.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -120407,9 +120407,9 @@ var require_text = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/guid-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/guid-parser.js
 var require_guid_parser = __commonJS({
-  "node_modules/tedious/lib/guid-parser.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/guid-parser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -120441,9 +120441,9 @@ var require_guid_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/uniqueidentifier.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/uniqueidentifier.js
 var require_uniqueidentifier = __commonJS({
-  "node_modules/tedious/lib/data-types/uniqueidentifier.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/uniqueidentifier.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -120495,9 +120495,9 @@ var require_uniqueidentifier = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/ntext.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/ntext.js
 var require_ntext = __commonJS({
-  "node_modules/tedious/lib/data-types/ntext.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/ntext.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -120558,9 +120558,9 @@ var require_ntext = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/varbinary.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/varbinary.js
 var require_varbinary = __commonJS({
-  "node_modules/tedious/lib/data-types/varbinary.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/varbinary.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -120679,9 +120679,9 @@ var require_varbinary = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/varchar.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/varchar.js
 var require_varchar = __commonJS({
-  "node_modules/tedious/lib/data-types/varchar.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/varchar.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -120797,9 +120797,9 @@ var require_varchar = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/binary.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/binary.js
 var require_binary = __commonJS({
-  "node_modules/tedious/lib/data-types/binary.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/binary.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -120868,9 +120868,9 @@ var require_binary = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/char.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/char.js
 var require_char = __commonJS({
-  "node_modules/tedious/lib/data-types/char.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/char.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -120960,9 +120960,9 @@ var require_char = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/nvarchar.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/nvarchar.js
 var require_nvarchar = __commonJS({
-  "node_modules/tedious/lib/data-types/nvarchar.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/nvarchar.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121096,9 +121096,9 @@ var require_nvarchar = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/nchar.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/nchar.js
 var require_nchar = __commonJS({
-  "node_modules/tedious/lib/data-types/nchar.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/nchar.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121196,9 +121196,9 @@ var require_nchar = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/xml.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/xml.js
 var require_xml = __commonJS({
-  "node_modules/tedious/lib/data-types/xml.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/xml.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121229,9 +121229,9 @@ var require_xml = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/time.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/time.js
 var require_time = __commonJS({
-  "node_modules/tedious/lib/data-types/time.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/time.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121331,9 +121331,9 @@ var require_time = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/date.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/date.js
 var require_date = __commonJS({
-  "node_modules/tedious/lib/data-types/date.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/date.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121405,9 +121405,9 @@ var require_date = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/datetime2.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/datetime2.js
 var require_datetime2 = __commonJS({
-  "node_modules/tedious/lib/data-types/datetime2.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/datetime2.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121529,9 +121529,9 @@ var require_datetime2 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/datetimeoffset.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/datetimeoffset.js
 var require_datetimeoffset = __commonJS({
-  "node_modules/tedious/lib/data-types/datetimeoffset.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/datetimeoffset.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121646,9 +121646,9 @@ var require_datetimeoffset = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/udt.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/udt.js
 var require_udt = __commonJS({
-  "node_modules/tedious/lib/data-types/udt.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/udt.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121679,9 +121679,9 @@ var require_udt = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/tvp.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/tvp.js
 var require_tvp = __commonJS({
-  "node_modules/tedious/lib/data-types/tvp.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/tvp.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121793,9 +121793,9 @@ var require_tvp = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-types/sql-variant.js
+// ../db-viewer-build/node_modules/tedious/lib/data-types/sql-variant.js
 var require_sql_variant = __commonJS({
-  "node_modules/tedious/lib/data-types/sql-variant.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/data-types/sql-variant.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121826,9 +121826,9 @@ var require_sql_variant = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/data-type.js
+// ../db-viewer-build/node_modules/tedious/lib/data-type.js
 var require_data_type = __commonJS({
-  "node_modules/tedious/lib/data-type.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/data-type.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -121954,9 +121954,9 @@ var require_data_type = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/helpers.js
+// ../db-viewer-build/node_modules/tedious/lib/token/helpers.js
 var require_helpers4 = __commonJS({
-  "node_modules/tedious/lib/token/helpers.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/token/helpers.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -122163,9 +122163,9 @@ var require_helpers4 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/metadata-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/metadata-parser.js
 var require_metadata_parser = __commonJS({
-  "node_modules/tedious/lib/metadata-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/metadata-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -122537,9 +122537,9 @@ var require_metadata_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/colmetadata-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/colmetadata-token-parser.js
 var require_colmetadata_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/colmetadata-token-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/colmetadata-token-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -122665,9 +122665,9 @@ var require_colmetadata_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/done-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/done-token-parser.js
 var require_done_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/done-token-parser.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/token/done-token-parser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -122743,9 +122743,9 @@ var require_done_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/env-change-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/env-change-token-parser.js
 var require_env_change_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/env-change-token-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/env-change-token-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -122923,9 +122923,9 @@ var require_env_change_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/infoerror-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/infoerror-token-parser.js
 var require_infoerror_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/infoerror-token-parser.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/token/infoerror-token-parser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -123007,9 +123007,9 @@ var require_infoerror_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/fedauth-info-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/fedauth-info-parser.js
 var require_fedauth_info_parser = __commonJS({
-  "node_modules/tedious/lib/token/fedauth-info-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/fedauth-info-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -123072,9 +123072,9 @@ var require_fedauth_info_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/feature-ext-ack-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/feature-ext-ack-parser.js
 var require_feature_ext_ack_parser = __commonJS({
-  "node_modules/tedious/lib/token/feature-ext-ack-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/feature-ext-ack-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -123128,9 +123128,9 @@ var require_feature_ext_ack_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/loginack-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/loginack-token-parser.js
 var require_loginack_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/loginack-token-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/loginack-token-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -123206,9 +123206,9 @@ var require_loginack_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/order-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/order-token-parser.js
 var require_order_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/order-token-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/order-token-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -123241,9 +123241,9 @@ var require_order_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/returnstatus-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/returnstatus-token-parser.js
 var require_returnstatus_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/returnstatus-token-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/returnstatus-token-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -123264,9 +123264,9 @@ var require_returnstatus_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/value-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/value-parser.js
 var require_value_parser = __commonJS({
-  "node_modules/tedious/lib/value-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/value-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -124021,9 +124021,9 @@ var require_value_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/returnvalue-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/returnvalue-token-parser.js
 var require_returnvalue_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/returnvalue-token-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/returnvalue-token-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -124133,9 +124133,9 @@ var require_returnvalue_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/row-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/row-token-parser.js
 var require_row_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/row-token-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/row-token-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -124229,9 +124229,9 @@ var require_row_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/nbcrow-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/nbcrow-token-parser.js
 var require_nbcrow_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/nbcrow-token-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/nbcrow-token-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -124352,9 +124352,9 @@ var require_nbcrow_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/sspi-token-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/sspi-token-parser.js
 var require_sspi_token_parser = __commonJS({
-  "node_modules/tedious/lib/token/sspi-token-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/sspi-token-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -124398,9 +124398,9 @@ var require_sspi_token_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/stream-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/stream-parser.js
 var require_stream_parser = __commonJS({
-  "node_modules/tedious/lib/token/stream-parser.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/token/stream-parser.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -124728,9 +124728,9 @@ var require_stream_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/token-stream-parser.js
+// ../db-viewer-build/node_modules/tedious/lib/token/token-stream-parser.js
 var require_token_stream_parser = __commonJS({
-  "node_modules/tedious/lib/token/token-stream-parser.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/token/token-stream-parser.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -124770,9 +124770,9 @@ var require_token_stream_parser = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/transaction.js
+// ../db-viewer-build/node_modules/tedious/lib/transaction.js
 var require_transaction2 = __commonJS({
-  "node_modules/tedious/lib/transaction.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/transaction.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -124907,9 +124907,9 @@ var require_transaction2 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/connector.js
+// ../db-viewer-build/node_modules/tedious/lib/connector.js
 var require_connector = __commonJS({
-  "node_modules/tedious/lib/connector.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/connector.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -125059,9 +125059,9 @@ var require_connector = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/library.js
+// ../db-viewer-build/node_modules/tedious/lib/library.js
 var require_library = __commonJS({
-  "node_modules/tedious/lib/library.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/library.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -125071,9 +125071,9 @@ var require_library = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/ntlm.js
+// ../db-viewer-build/node_modules/tedious/lib/ntlm.js
 var require_ntlm = __commonJS({
-  "node_modules/tedious/lib/ntlm.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/ntlm.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -125147,9 +125147,9 @@ var require_ntlm = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/bulk-load-payload.js
+// ../db-viewer-build/node_modules/tedious/lib/bulk-load-payload.js
 var require_bulk_load_payload = __commonJS({
-  "node_modules/tedious/lib/bulk-load-payload.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/bulk-load-payload.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -125171,9 +125171,9 @@ var require_bulk_load_payload = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/special-stored-procedure.js
+// ../db-viewer-build/node_modules/tedious/lib/special-stored-procedure.js
 var require_special_stored_procedure = __commonJS({
-  "node_modules/tedious/lib/special-stored-procedure.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/special-stored-procedure.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -125201,9 +125201,9 @@ var require_special_stored_procedure = __commonJS({
   }
 });
 
-// node_modules/tedious/package.json
+// ../db-viewer-build/node_modules/tedious/package.json
 var require_package3 = __commonJS({
-  "node_modules/tedious/package.json"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/package.json"(exports, module) {
     module.exports = {
       author: "Mike D Pilsbury <mike.pilsbury@gmail.com>",
       contributors: [
@@ -125349,9 +125349,9 @@ var require_package3 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/token/handler.js
+// ../db-viewer-build/node_modules/tedious/lib/token/handler.js
 var require_handler = __commonJS({
-  "node_modules/tedious/lib/token/handler.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/token/handler.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -125759,9 +125759,9 @@ var require_handler = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/connection.js
+// ../db-viewer-build/node_modules/tedious/lib/connection.js
 var require_connection8 = __commonJS({
-  "node_modules/tedious/lib/connection.js"(exports, module) {
+  "../db-viewer-build/node_modules/tedious/lib/connection.js"(exports, module) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -128270,9 +128270,9 @@ var require_connection8 = __commonJS({
   }
 });
 
-// node_modules/tedious/lib/tedious.js
+// ../db-viewer-build/node_modules/tedious/lib/tedious.js
 var require_tedious = __commonJS({
-  "node_modules/tedious/lib/tedious.js"(exports) {
+  "../db-viewer-build/node_modules/tedious/lib/tedious.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", {
       value: true
@@ -128349,9 +128349,9 @@ var require_tedious = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/tedious/connection-pool.js
+// ../db-viewer-build/node_modules/mssql/lib/tedious/connection-pool.js
 var require_connection_pool2 = __commonJS({
-  "node_modules/mssql/lib/tedious/connection-pool.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/tedious/connection-pool.js"(exports, module) {
     "use strict";
     var tds = require_tedious();
     var debug = require_src()("mssql:tedi");
@@ -128495,9 +128495,9 @@ var require_connection_pool2 = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/tedious/transaction.js
+// ../db-viewer-build/node_modules/mssql/lib/tedious/transaction.js
 var require_transaction3 = __commonJS({
-  "node_modules/mssql/lib/tedious/transaction.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/tedious/transaction.js"(exports, module) {
     "use strict";
     var debug = require_src()("mssql:tedi");
     var BaseTransaction = require_transaction();
@@ -128585,9 +128585,9 @@ var require_transaction3 = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/udt.js
+// ../db-viewer-build/node_modules/mssql/lib/udt.js
 var require_udt2 = __commonJS({
-  "node_modules/mssql/lib/udt.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/udt.js"(exports, module) {
     "use strict";
     var Point = class {
       constructor() {
@@ -128792,9 +128792,9 @@ var require_udt2 = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/tedious/request.js
+// ../db-viewer-build/node_modules/mssql/lib/tedious/request.js
 var require_request3 = __commonJS({
-  "node_modules/mssql/lib/tedious/request.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/tedious/request.js"(exports, module) {
     "use strict";
     var tds = require_tedious();
     var debug = require_src()("mssql:tedi");
@@ -129767,9 +129767,9 @@ var require_request3 = __commonJS({
   }
 });
 
-// node_modules/mssql/lib/tedious/index.js
+// ../db-viewer-build/node_modules/mssql/lib/tedious/index.js
 var require_tedious2 = __commonJS({
-  "node_modules/mssql/lib/tedious/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/lib/tedious/index.js"(exports, module) {
     "use strict";
     var base = require_base3();
     var ConnectionPool = require_connection_pool2();
@@ -129803,16 +129803,16 @@ var require_tedious2 = __commonJS({
   }
 });
 
-// node_modules/mssql/index.js
+// ../db-viewer-build/node_modules/mssql/index.js
 var require_mssql = __commonJS({
-  "node_modules/mssql/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/mssql/index.js"(exports, module) {
     module.exports = require_tedious2();
   }
 });
 
-// node_modules/node-cubrid/src/constants/ErrorMessages.js
+// ../db-viewer-build/node_modules/node-cubrid/src/constants/ErrorMessages.js
 var require_ErrorMessages = __commonJS({
-  "node_modules/node-cubrid/src/constants/ErrorMessages.js"(exports) {
+  "../db-viewer-build/node_modules/node-cubrid/src/constants/ErrorMessages.js"(exports) {
     exports.ERROR_NEW_BROKER_PORT = "Error receiving a new connection port.";
     exports.ERROR_CONNECTION_ALREADY_OPENED = "The connection is already opened: denying a second connection request.";
     exports.ERROR_CONNECTION_ALREADY_PENDING = "A connection is already in progress: denying current connection request.";
@@ -129871,9 +129871,9 @@ var require_ErrorMessages = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/constants/DataTypes.js
+// ../db-viewer-build/node_modules/node-cubrid/src/constants/DataTypes.js
 var require_DataTypes = __commonJS({
-  "node_modules/node-cubrid/src/constants/DataTypes.js"(exports) {
+  "../db-viewer-build/node_modules/node-cubrid/src/constants/DataTypes.js"(exports) {
     exports.UNSPECIFIED_SIZEOF = 0;
     exports.BYTE_SIZEOF = 1;
     exports.BOOL_SIZEOF = 1;
@@ -129895,9 +129895,9 @@ var require_DataTypes = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/constants/CASConstants.js
+// ../db-viewer-build/node_modules/node-cubrid/src/constants/CASConstants.js
 var require_CASConstants = __commonJS({
-  "node_modules/node-cubrid/src/constants/CASConstants.js"(exports) {
+  "../db-viewer-build/node_modules/node-cubrid/src/constants/CASConstants.js"(exports) {
     "use strict";
     exports.CASFunctionCode = {
       CAS_FC_END_TRAN: 1,
@@ -130322,9 +130322,9 @@ var require_CASConstants = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/utils/Helpers.js
+// ../db-viewer-build/node_modules/node-cubrid/src/utils/Helpers.js
 var require_Helpers = __commonJS({
-  "node_modules/node-cubrid/src/utils/Helpers.js"(exports) {
+  "../db-viewer-build/node_modules/node-cubrid/src/utils/Helpers.js"(exports) {
     "use strict";
     var DATA_TYPES = require_DataTypes();
     var DEFAULT_DELIMITER = "'";
@@ -130446,9 +130446,9 @@ var require_Helpers = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/NoopLogger.js
+// ../db-viewer-build/node_modules/node-cubrid/src/NoopLogger.js
 var require_NoopLogger = __commonJS({
-  "node_modules/node-cubrid/src/NoopLogger.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/NoopLogger.js"(exports, module) {
     function NoopLogger() {
     }
     function noop() {
@@ -130461,9 +130461,9 @@ var require_NoopLogger = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/query/Query.js
+// ../db-viewer-build/node_modules/node-cubrid/src/query/Query.js
 var require_Query = __commonJS({
-  "node_modules/node-cubrid/src/query/Query.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/query/Query.js"(exports, module) {
     var Helpers = require_Helpers();
     module.exports = Query2;
     function Query2(sql, params, cb) {
@@ -130480,9 +130480,9 @@ var require_Query = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/query/Queue.js
+// ../db-viewer-build/node_modules/node-cubrid/src/query/Queue.js
 var require_Queue = __commonJS({
-  "node_modules/node-cubrid/src/query/Queue.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/query/Queue.js"(exports, module) {
     module.exports = Queue;
     function Queue() {
       this.items = [];
@@ -130518,9 +130518,9 @@ var require_Queue = __commonJS({
   }
 });
 
-// node_modules/moment/moment.js
+// ../db-viewer-build/node_modules/moment/moment.js
 var require_moment = __commonJS({
-  "node_modules/moment/moment.js"(exports, module) {
+  "../db-viewer-build/node_modules/moment/moment.js"(exports, module) {
     (function(global2, factory) {
       typeof exports === "object" && typeof module !== "undefined" ? module.exports = factory() : typeof define === "function" && define.amd ? define(factory) : global2.moment = factory();
     })(exports, function() {
@@ -134686,9 +134686,9 @@ var require_moment = __commonJS({
   }
 });
 
-// node_modules/moment-timezone/moment-timezone.js
+// ../db-viewer-build/node_modules/moment-timezone/moment-timezone.js
 var require_moment_timezone = __commonJS({
-  "node_modules/moment-timezone/moment-timezone.js"(exports, module) {
+  "../db-viewer-build/node_modules/moment-timezone/moment-timezone.js"(exports, module) {
     (function(root, factory) {
       "use strict";
       if (typeof module === "object" && module.exports) {
@@ -135185,9 +135185,9 @@ var require_moment_timezone = __commonJS({
   }
 });
 
-// node_modules/moment-timezone/data/packed/latest.json
+// ../db-viewer-build/node_modules/moment-timezone/data/packed/latest.json
 var require_latest = __commonJS({
-  "node_modules/moment-timezone/data/packed/latest.json"(exports, module) {
+  "../db-viewer-build/node_modules/moment-timezone/data/packed/latest.json"(exports, module) {
     module.exports = {
       version: "2022c",
       zones: [
@@ -136042,17 +136042,17 @@ var require_latest = __commonJS({
   }
 });
 
-// node_modules/moment-timezone/index.js
+// ../db-viewer-build/node_modules/moment-timezone/index.js
 var require_moment_timezone2 = __commonJS({
-  "node_modules/moment-timezone/index.js"(exports, module) {
+  "../db-viewer-build/node_modules/moment-timezone/index.js"(exports, module) {
     var moment = module.exports = require_moment_timezone();
     moment.tz.load(require_latest());
   }
 });
 
-// node_modules/node-cubrid/src/utils/Timezone.js
+// ../db-viewer-build/node_modules/node-cubrid/src/utils/Timezone.js
 var require_Timezone = __commonJS({
-  "node_modules/node-cubrid/src/utils/Timezone.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/utils/Timezone.js"(exports, module) {
     "use strict";
     var moment = require_moment_timezone2();
     module.exports = Timezone;
@@ -136203,9 +136203,9 @@ var require_Timezone = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/PacketReader.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/PacketReader.js
 var require_PacketReader = __commonJS({
-  "node_modules/node-cubrid/src/packets/PacketReader.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/PacketReader.js"(exports, module) {
     "use strict";
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
@@ -136434,9 +136434,9 @@ var require_PacketReader = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/PacketWriter.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/PacketWriter.js
 var require_PacketWriter = __commonJS({
-  "node_modules/node-cubrid/src/packets/PacketWriter.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/PacketWriter.js"(exports, module) {
     "use strict";
     var DATA_TYPES = require_DataTypes();
     var CAS = require_CASConstants();
@@ -136731,9 +136731,9 @@ var require_PacketWriter = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/ClientInfoExchangePacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/ClientInfoExchangePacket.js
 var require_ClientInfoExchangePacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/ClientInfoExchangePacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/ClientInfoExchangePacket.js"(exports, module) {
     "use strict";
     var CASConstants = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
@@ -136764,9 +136764,9 @@ var require_ClientInfoExchangePacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/OpenDatabasePacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/OpenDatabasePacket.js
 var require_OpenDatabasePacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/OpenDatabasePacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/OpenDatabasePacket.js"(exports, module) {
     "use strict";
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
@@ -136817,9 +136817,9 @@ var require_OpenDatabasePacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/GetEngineVersionPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/GetEngineVersionPacket.js
 var require_GetEngineVersionPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/GetEngineVersionPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/GetEngineVersionPacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     module.exports = GetEngineVersionPacket;
@@ -136853,9 +136853,9 @@ var require_GetEngineVersionPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/resultset/ColumnMetaData.js
+// ../db-viewer-build/node_modules/node-cubrid/src/resultset/ColumnMetaData.js
 var require_ColumnMetaData = __commonJS({
-  "node_modules/node-cubrid/src/resultset/ColumnMetaData.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/resultset/ColumnMetaData.js"(exports, module) {
     var CAS = require_CASConstants();
     function ColumnMetaData() {
       this.ColumnType = null;
@@ -136879,9 +136879,9 @@ var require_ColumnMetaData = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/resultset/ResultInfo.js
+// ../db-viewer-build/node_modules/node-cubrid/src/resultset/ResultInfo.js
 var require_ResultInfo = __commonJS({
-  "node_modules/node-cubrid/src/resultset/ResultInfo.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/resultset/ResultInfo.js"(exports, module) {
     module.exports = ResultInfo;
     function ResultInfo() {
       this.StmtType = null;
@@ -136893,9 +136893,9 @@ var require_ResultInfo = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/ExecuteQueryPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/ExecuteQueryPacket.js
 var require_ExecuteQueryPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/ExecuteQueryPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/ExecuteQueryPacket.js"(exports, module) {
     "use strict";
     var CAS = require_CASConstants();
     var ColumnMetaData = require_ColumnMetaData();
@@ -137132,9 +137132,9 @@ var require_ExecuteQueryPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/GetSchemaPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/GetSchemaPacket.js
 var require_GetSchemaPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/GetSchemaPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/GetSchemaPacket.js"(exports, module) {
     "use strict";
     var CAS = require_CASConstants();
     var ColumnMetaData = require_ColumnMetaData();
@@ -137428,9 +137428,9 @@ var require_GetSchemaPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/CloseQueryPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/CloseQueryPacket.js
 var require_CloseQueryPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/CloseQueryPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/CloseQueryPacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     module.exports = CloseQueryPacket;
@@ -137477,9 +137477,9 @@ var require_CloseQueryPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/BatchExecuteNoQueryPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/BatchExecuteNoQueryPacket.js
 var require_BatchExecuteNoQueryPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/BatchExecuteNoQueryPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/BatchExecuteNoQueryPacket.js"(exports, module) {
     "use strict";
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
@@ -137558,9 +137558,9 @@ var require_BatchExecuteNoQueryPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/CloseDatabasePacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/CloseDatabasePacket.js
 var require_CloseDatabasePacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/CloseDatabasePacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/CloseDatabasePacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     module.exports = CloseDatabasePacket;
@@ -137590,9 +137590,9 @@ var require_CloseDatabasePacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/FetchPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/FetchPacket.js
 var require_FetchPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/FetchPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/FetchPacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     function FetchPacket(options) {
@@ -137637,9 +137637,9 @@ var require_FetchPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/RollbackPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/RollbackPacket.js
 var require_RollbackPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/RollbackPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/RollbackPacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     module.exports = RollbackPacket;
@@ -137671,9 +137671,9 @@ var require_RollbackPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/CommitPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/CommitPacket.js
 var require_CommitPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/CommitPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/CommitPacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     function CommitPacket(options) {
@@ -137705,9 +137705,9 @@ var require_CommitPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/LOBReadPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/LOBReadPacket.js
 var require_LOBReadPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/LOBReadPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/LOBReadPacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     function LOBReadPacket(options) {
@@ -137741,9 +137741,9 @@ var require_LOBReadPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/LOBNewPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/LOBNewPacket.js
 var require_LOBNewPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/LOBNewPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/LOBNewPacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     module.exports = LOBNewPacket;
@@ -137780,9 +137780,9 @@ var require_LOBNewPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/LOBWritePacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/LOBWritePacket.js
 var require_LOBWritePacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/LOBWritePacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/LOBWritePacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     module.exports = LOBWritePacket;
@@ -137817,9 +137817,9 @@ var require_LOBWritePacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/SetDbParameterPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/SetDbParameterPacket.js
 var require_SetDbParameterPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/SetDbParameterPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/SetDbParameterPacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     function SetDbParameterPacket(options) {
@@ -137854,9 +137854,9 @@ var require_SetDbParameterPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/GetDbParameterPacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/GetDbParameterPacket.js
 var require_GetDbParameterPacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/GetDbParameterPacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/GetDbParameterPacket.js"(exports, module) {
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
     module.exports = GetDbParameterPacket;
@@ -137890,9 +137890,9 @@ var require_GetDbParameterPacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/packets/PrepareExecutePacket.js
+// ../db-viewer-build/node_modules/node-cubrid/src/packets/PrepareExecutePacket.js
 var require_PrepareExecutePacket = __commonJS({
-  "node_modules/node-cubrid/src/packets/PrepareExecutePacket.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/packets/PrepareExecutePacket.js"(exports, module) {
     "use strict";
     var CAS = require_CASConstants();
     var DATA_TYPES = require_DataTypes();
@@ -138317,9 +138317,9 @@ var require_PrepareExecutePacket = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/src/CUBRIDConnection.js
+// ../db-viewer-build/node_modules/node-cubrid/src/CUBRIDConnection.js
 var require_CUBRIDConnection = __commonJS({
-  "node_modules/node-cubrid/src/CUBRIDConnection.js"(exports, module) {
+  "../db-viewer-build/node_modules/node-cubrid/src/CUBRIDConnection.js"(exports, module) {
     "use strict";
     var Net = __require("net");
     var EventEmitter = __require("events").EventEmitter;
@@ -139752,9 +139752,9 @@ var require_CUBRIDConnection = __commonJS({
   }
 });
 
-// node_modules/node-cubrid/index.js
+// ../db-viewer-build/node_modules/node-cubrid/index.js
 var require_node_cubrid = __commonJS({
-  "node_modules/node-cubrid/index.js"(exports) {
+  "../db-viewer-build/node_modules/node-cubrid/index.js"(exports) {
     var CUBRIDConnection = require_CUBRIDConnection();
     var Helpers = require_Helpers();
     exports.Helpers = Helpers;
@@ -139764,13 +139764,13 @@ var require_node_cubrid = __commonJS({
   }
 });
 
-// ../db-viewer-public/src/worker.ts
-import { homedir } from "node:os";
-import { existsSync, mkdirSync, readdirSync as readdirSync2, writeFileSync } from "node:fs";
+// src/worker.ts
+import { homedir as homedir3 } from "node:os";
+import { existsSync, mkdirSync, readdirSync as readdirSync5, writeFileSync } from "node:fs";
 import { spawn as spawn2 } from "node:child_process";
-import { join as join2 } from "node:path";
+import { join as join5 } from "node:path";
 
-// ../db-viewer-public/src/dialect.js
+// src/dialect.js
 (() => {
   const NAMES = { mariadb: "MariaDB", mysql: "MySQL", postgres: "PostgreSQL", oracle: "Oracle", mssql: "SQL Server", cubrid: "CUBRID" };
   const MSSQL_YEAR = { 9: "2005", 10: "2008", 11: "2012", 12: "2014", 13: "2016", 14: "2017", 15: "2019", 16: "2022", 17: "2025" };
@@ -139915,7 +139915,7 @@ import { join as join2 } from "node:path";
     }
   }
   const COMMON = "SELECT FROM WHERE AND OR NOT IN IS NULL LIKE BETWEEN EXISTS AS ON JOIN LEFT RIGHT INNER OUTER CROSS GROUP BY ORDER ASC DESC HAVING DISTINCT UNION ALL CASE WHEN THEN ELSE END INSERT INTO VALUES UPDATE SET DELETE WITH COUNT SUM AVG MIN MAX COALESCE CAST UPPER LOWER TRIM SUBSTR ROUND OVER PARTITION ROW_NUMBER RANK".split(" ");
-  const EXTRA = {
+  const EXTRA2 = {
     mariadb: "LIMIT OFFSET SHOW TABLES COLUMNS DESCRIBE EXPLAIN IFNULL IF CONCAT GROUP_CONCAT DATE_FORMAT STR_TO_DATE NOW CURDATE DATE_ADD DATE_SUB SUBSTRING LENGTH REPLACE ON DUPLICATE KEY",
     mysql: "LIMIT OFFSET SHOW TABLES COLUMNS DESCRIBE EXPLAIN IFNULL IF CONCAT GROUP_CONCAT DATE_FORMAT STR_TO_DATE NOW CURDATE DATE_ADD DATE_SUB SUBSTRING LENGTH REPLACE ON DUPLICATE KEY",
     postgres: "LIMIT OFFSET ILIKE RETURNING STRING_AGG ARRAY_AGG TO_CHAR TO_DATE NOW CURRENT_DATE INTERVAL EXTRACT DATE_TRUNC LENGTH CONCAT NULLIF GENERATE_SERIES JSONB",
@@ -139924,7 +139924,7 @@ import { join as join2 } from "node:path";
     cubrid: "LIMIT ROWNUM NVL NVL2 DECODE IFNULL TO_CHAR TO_DATE SYSDATE SYSDATETIME GROUP_CONCAT INSTR LENGTH CONCAT DATE_FORMAT SHOW TABLES COLUMNS DESCRIBE MERGE"
   };
   function keywords(d) {
-    return [.../* @__PURE__ */ new Set([...COMMON, ...(EXTRA[d] || EXTRA.mariadb).split(" ")])];
+    return [.../* @__PURE__ */ new Set([...COMMON, ...(EXTRA2[d] || EXTRA2.mariadb).split(" ")])];
   }
   const isMy = (d) => d === "mysql" || d === "mariadb";
   const RULES = [
@@ -140003,7 +140003,7 @@ import { join as join2 } from "node:path";
   globalThis.SqlDialect = { NAMES, label, nums, atLeast, blank, verb, multiple, selectFirst, quote: qi, tablesSql, columnsSql, fkSql, keywords, lint };
 })();
 
-// ../db-viewer-public/src/profiles.ts
+// src/profiles.ts
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, basename } from "node:path";
 import { createHash } from "node:crypto";
@@ -140191,10 +140191,10 @@ function publicProfile(c) {
   return p;
 }
 
-// ../db-viewer-public/src/drivers.ts
+// src/drivers.ts
 var import_promise = __toESM(require_promise(), 1);
 
-// node_modules/pg/esm/index.mjs
+// ../db-viewer-build/node_modules/pg/esm/index.mjs
 var import_lib = __toESM(require_lib6(), 1);
 var Client = import_lib.default.Client;
 var Pool = import_lib.default.Pool;
@@ -140209,11 +140209,11 @@ var TypeOverrides = import_lib.default.TypeOverrides;
 var defaults = import_lib.default.defaults;
 var esm_default = import_lib.default;
 
-// node_modules/pg-cursor/esm/index.mjs
+// ../db-viewer-build/node_modules/pg-cursor/esm/index.mjs
 var import__ = __toESM(require_pg_cursor(), 1);
 var esm_default2 = import__.default;
 
-// ../db-viewer-public/src/drivers.ts
+// src/drivers.ts
 var import_oracledb = __toESM(require_oracledb2(), 1);
 var import_mssql = __toESM(require_mssql(), 1);
 var import_node_cubrid = __toESM(require_node_cubrid(), 1);
@@ -140479,9 +140479,1722 @@ function connect(t) {
   }
 }
 
-// ../db-viewer-public/src/worker.ts
+// src/mybatis.ts
+import { readdirSync as readdirSync2, readFileSync as readFileSync2, statSync as statSync2 } from "node:fs";
+import { join as join2, relative as relative2 } from "node:path";
+var ENT = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" };
+var decode = (s) => s.replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => e[0] === "#" ? String.fromCodePoint(e[1] === "x" || e[1] === "X" ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m);
+function parseXml(src) {
+  const root = { t: "el", name: "#root", attrs: {}, kids: [], line: 1 };
+  const stack = [root];
+  let i = 0, line = 1;
+  const text = (v) => {
+    if (v) stack[stack.length - 1].kids.push({ t: "text", v });
+  };
+  const adv = (to) => {
+    for (let k = i; k < to; k++) if (src.charCodeAt(k) === 10) line++;
+    i = to;
+  };
+  while (i < src.length) {
+    const lt = src.indexOf("<", i);
+    if (lt < 0) {
+      text(decode(src.slice(i)));
+      break;
+    }
+    if (lt > i) {
+      const v = decode(src.slice(i, lt));
+      adv(lt);
+      text(v);
+    }
+    if (src.startsWith("<!--", i)) {
+      const e = src.indexOf("-->", i);
+      adv(e < 0 ? src.length : e + 3);
+      continue;
+    }
+    if (src.startsWith("<![CDATA[", i)) {
+      const e = src.indexOf("]]>", i);
+      const end = e < 0 ? src.length : e;
+      const v = src.slice(i + 9, end);
+      adv(e < 0 ? src.length : e + 3);
+      text(v);
+      continue;
+    }
+    if (src.startsWith("<?", i)) {
+      const e = src.indexOf("?>", i);
+      adv(e < 0 ? src.length : e + 2);
+      continue;
+    }
+    if (src.startsWith("<!", i)) {
+      let k2 = i + 2, depth = 0;
+      for (; k2 < src.length; k2++) {
+        const c = src[k2];
+        if (c === "[") depth++;
+        else if (c === "]") depth--;
+        else if (c === ">" && depth <= 0) break;
+      }
+      adv(k2 + 1);
+      continue;
+    }
+    if (src[i + 1] === "/") {
+      const e = src.indexOf(">", i);
+      const name = src.slice(i + 2, e).trim();
+      adv(e + 1);
+      for (let k2 = stack.length - 1; k2 > 0; k2--) if (stack[k2].name === name) {
+        stack.length = k2;
+        break;
+      }
+      continue;
+    }
+    let k = i + 1, q = "";
+    for (; k < src.length; k++) {
+      const c = src[k];
+      if (q) {
+        if (c === q) q = "";
+      } else if (c === '"' || c === "'") q = c;
+      else if (c === ">") break;
+    }
+    const body = src.slice(i + 1, k);
+    const startLine = line;
+    adv(k + 1);
+    const selfClose = body.endsWith("/");
+    const m = /^([A-Za-z_][\w:.-]*)/.exec(body);
+    if (!m) {
+      text("<");
+      continue;
+    }
+    const attrs = {};
+    const re = /([A-Za-z_][\w:.-]*)\s*=\s*("([^"]*)"|'([^']*)')/g;
+    let a;
+    while (a = re.exec(body.slice(m[1].length))) attrs[a[1]] = decode(a[3] ?? a[4] ?? "");
+    const node = { t: "el", name: m[1], attrs, kids: [], line: startLine };
+    stack[stack.length - 1].kids.push(node);
+    if (!selfClose) stack.push(node);
+  }
+  return root;
+}
+var SKIP2 = /* @__PURE__ */ new Set(["node_modules", "target", "build", "out", ".git", ".idea", ".gradle", "dist", "bin", "classes", "generated"]);
+var files = /* @__PURE__ */ new Map();
+var scannedAt = 0;
+function* xmlFiles(dir, depth = 0) {
+  if (depth > 14) return;
+  let names;
+  try {
+    names = readdirSync2(dir);
+  } catch {
+    return;
+  }
+  for (const n of names) {
+    if (SKIP2.has(n) || n.startsWith(".")) continue;
+    const p = join2(dir, n);
+    if (n.endsWith(".xml")) {
+      yield p;
+      continue;
+    }
+    try {
+      if (statSync2(p).isDirectory()) yield* xmlFiles(p, depth + 1);
+    } catch {
+    }
+  }
+}
+var STMT_RE = /<(select|insert|update|delete)\b[^>]*?\bid\s*=\s*["']([^"']+)["']/g;
+function indexFile(path3, project, root) {
+  let st;
+  try {
+    st = statSync2(path3);
+  } catch {
+    return null;
+  }
+  if (st.size > 3 * 1024 * 1024) return null;
+  const prev = files.get(path3);
+  if (prev && prev.mtime === st.mtimeMs) return prev;
+  let src;
+  try {
+    src = readFileSync2(path3, "utf8");
+  } catch {
+    return null;
+  }
+  const nm = /<mapper\b[^>]*\bnamespace\s*=\s*["']([^"']+)["']/.exec(src);
+  if (!nm) return null;
+  const rel = relative2(root, path3);
+  const f = { path: path3, mtime: st.mtimeMs, ns: nm[1], project, rel, stmts: [] };
+  const clean = src.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, " "));
+  let m;
+  STMT_RE.lastIndex = 0;
+  while (m = STMT_RE.exec(clean)) {
+    const line = clean.slice(0, m.index).split("\n").length;
+    f.stmts.push({ key: `${path3}#${m[2]}`, ns: f.ns, id: m[2], kind: m[1], project, file: rel, line });
+  }
+  files.set(path3, f);
+  return f;
+}
+function listStatements(roots, fresh = false) {
+  ROOTS = roots;
+  if (fresh || Date.now() - scannedAt > 6e4) {
+    const seen = /* @__PURE__ */ new Set();
+    for (const base of roots) {
+      let projects;
+      try {
+        projects = readdirSync2(base);
+      } catch {
+        continue;
+      }
+      for (const project of projects) {
+        if (project.startsWith(".")) continue;
+        const root = join2(base, project);
+        try {
+          if (!statSync2(root).isDirectory()) continue;
+        } catch {
+          continue;
+        }
+        for (const p of xmlFiles(root)) {
+          if (indexFile(p, project, root)) seen.add(p);
+        }
+      }
+    }
+    for (const p of [...files.keys()]) if (!seen.has(p)) files.delete(p);
+    scannedAt = Date.now();
+  }
+  const out = [];
+  for (const f of files.values()) out.push(...f.stmts);
+  return out;
+}
+function treeOf(f) {
+  try {
+    const st = statSync2(f.path);
+    if (st.mtimeMs !== f.mtime) {
+      files.delete(f.path);
+      const g = indexFile(f.path, f.project, f.path.slice(0, f.path.length - f.rel.length));
+      if (g) f = g;
+    }
+  } catch {
+  }
+  if (!f.tree) f.tree = parseXml(readFileSync2(f.path, "utf8"));
+  return f.tree;
+}
+var mapperEl = (tree) => tree.t === "el" ? tree.kids.find((k) => k.t === "el" && k.name === "mapper") : void 0;
+var ROOTS = [];
+function ensureFile(path3) {
+  const have = files.get(path3);
+  if (have || !path3.endsWith(".xml")) return have;
+  for (const base of ROOTS) {
+    const b = base.replace(/\/+$/, "") + "/";
+    if (!path3.startsWith(b)) continue;
+    const project = path3.slice(b.length).split("/")[0];
+    if (!project || project.startsWith(".") || path3.includes("/../")) continue;
+    return indexFile(path3, project, b + project) || void 0;
+  }
+  return void 0;
+}
+function setRoots(roots) {
+  ROOTS = roots;
+}
+function findStmt(key) {
+  const hash = key.lastIndexOf("#");
+  const path3 = key.slice(0, hash), id = key.slice(hash + 1);
+  const f = ensureFile(path3);
+  if (!f) return null;
+  const m = mapperEl(treeOf(f));
+  const node = m?.kids.find((k) => k.t === "el" && /^(select|insert|update|delete)$/.test(k.name) && k.attrs.id === id);
+  return node ? { f: files.get(path3) || f, node } : null;
+}
+function findSql(from, refid) {
+  const look = (f, id2) => {
+    const m = mapperEl(treeOf(f));
+    const n = m?.kids.find((k) => k.t === "el" && k.name === "sql" && k.attrs.id === id2);
+    return n ? { f, node: n } : null;
+  };
+  const local = look(from, refid);
+  if (local) return local;
+  const dot = refid.lastIndexOf(".");
+  if (dot < 0) return null;
+  const ns = refid.slice(0, dot), id = refid.slice(dot + 1);
+  if (![...files.values()].some((f) => f.ns === ns) && ROOTS.length) listStatements(ROOTS);
+  const cands = [...files.values()].filter((f) => f.ns === ns).sort((a, b) => (a.project === from.project ? -1 : 0) - (b.project === from.project ? -1 : 0));
+  for (const f of cands) {
+    const r = look(f, id);
+    if (r) return r;
+  }
+  return null;
+}
+function lex(s) {
+  const out = [];
+  let i = 0;
+  while (i < s.length) {
+    const c = s[i];
+    if (/\s/.test(c)) {
+      i++;
+      continue;
+    }
+    if (c === "'" || c === '"') {
+      let j = i + 1, v = "";
+      while (j < s.length && s[j] !== c) {
+        if (s[j] === "\\" && j + 1 < s.length) {
+          v += s[j + 1];
+          j += 2;
+        } else v += s[j++];
+      }
+      out.push({ k: "str", v, ch: c === "'" && v.length === 1 });
+      i = j + 1;
+      continue;
+    }
+    if (/\d/.test(c)) {
+      const m = /^\d+(\.\d+)?[LlDdFf]?/.exec(s.slice(i));
+      out.push({ k: "num", v: m[0].replace(/[LlDdFf]$/, "") });
+      i += m[0].length;
+      continue;
+    }
+    if (c === "@") {
+      const m = /^@([\w.$]+)@(\w+)/.exec(s.slice(i));
+      if (m) {
+        out.push({ k: "static", v: m[2] });
+        i += m[0].length;
+        continue;
+      }
+    }
+    if (/[A-Za-z_$]/.test(c)) {
+      const m = /^[\w$]+/.exec(s.slice(i));
+      out.push({ k: "id", v: m[0] });
+      i += m[0].length;
+      continue;
+    }
+    const two = s.slice(i, i + 2);
+    if (["==", "!=", ">=", "<=", "&&", "||"].includes(two)) {
+      out.push({ k: "op", v: two });
+      i += 2;
+      continue;
+    }
+    out.push({ k: "op", v: c });
+    i++;
+  }
+  return out;
+}
+var isNum = (v) => typeof v === "number" || typeof v === "string" && v.trim() !== "" && !isNaN(Number(v));
+var truthy = (v) => v === null || v === void 0 ? false : typeof v === "boolean" ? v : typeof v === "number" ? v !== 0 : true;
+var isEmptyV = (v) => v === null || v === void 0 || typeof v === "string" && v.trim() === "" || Array.isArray(v) && v.length === 0 || typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 0;
+function eq(a, b) {
+  if (a === null || a === void 0 || b === null || b === void 0) return (a ?? null) === (b ?? null);
+  if (typeof a === "boolean" || typeof b === "boolean") return String(a) === String(b);
+  if (isNum(a) && isNum(b)) return Number(a) === Number(b);
+  return String(a) === String(b);
+}
+function cmp(a, b) {
+  if (a === null || a === void 0 || b === null || b === void 0) return NaN;
+  if (isNum(a) && isNum(b)) return Number(a) - Number(b);
+  return String(a) < String(b) ? -1 : String(a) > String(b) ? 1 : 0;
+}
+var sizeOf = (v) => Array.isArray(v) ? v.length : typeof v === "string" ? v.length : v && typeof v === "object" ? Object.keys(v).length : 0;
+function callMethod(target, name, args, cx) {
+  const s = target === null || target === void 0 ? null : typeof target === "object" ? null : String(target);
+  switch (name) {
+    case "toString":
+      return target === null || target === void 0 ? null : typeof target === "object" ? JSON.stringify(target) : String(target);
+    case "equals":
+      return eq(target, args[0]);
+    case "equalsIgnoreCase":
+      return s !== null && args[0] != null && s.toLowerCase() === String(args[0]).toLowerCase();
+    case "size":
+    case "length":
+      return target === null || target === void 0 ? null : sizeOf(target);
+    case "isEmpty":
+      return target === null || target === void 0 ? null : sizeOf(target) === 0;
+    case "trim":
+      return s?.trim() ?? null;
+    case "toUpperCase":
+      return s?.toUpperCase() ?? null;
+    case "toLowerCase":
+      return s?.toLowerCase() ?? null;
+    case "contains":
+      return Array.isArray(target) ? target.some((x) => eq(x, args[0])) : s !== null && s.includes(String(args[0]));
+    case "startsWith":
+      return s !== null && s.startsWith(String(args[0]));
+    case "endsWith":
+      return s !== null && s.endsWith(String(args[0]));
+    case "indexOf":
+      return s === null ? null : s.indexOf(String(args[0]));
+    case "substring":
+      return s === null ? null : s.substring(Number(args[0]), args[1] === void 0 ? void 0 : Number(args[1]));
+    case "containsKey":
+      return !!target && typeof target === "object" && String(args[0]) in target;
+    case "get":
+      return Array.isArray(target) ? target[Number(args[0])] : target && typeof target === "object" ? target[String(args[0])] : null;
+  }
+  cx.warn(`\uBAA8\uB974\uB294 \uBA54\uC11C\uB4DC .${name}() \u2014 \uACB0\uACFC\uB97C null \uB85C \uBD04`);
+  return null;
+}
+function callStatic(name, args, cx) {
+  if (/^(is)?not(Empty|Blank|Null)$|^has(Text|Length)$|^isNotEmpty|^isNotBlank/i.test(name)) return !isEmptyV(args[0]);
+  if (/^(is)?(Empty|Blank|Null)$/i.test(name)) return isEmptyV(args[0]);
+  if (/^(is)?equals?$/i.test(name)) return eq(args[0], args[1]);
+  if (/^(is)?not_?equals?$/i.test(name)) return !eq(args[0], args[1]);
+  cx.warn(`\uBAA8\uB974\uB294 \uC815\uC801 \uBA54\uC11C\uB4DC @\u2026@${name}() \u2014 \uAC70\uC9D3\uC73C\uB85C \uBD04`);
+  return false;
+}
+function evalExpr(src, cx) {
+  const t = lex(src);
+  let p = 0;
+  const peek = () => t[p];
+  const isOp = (v2) => t[p] && (t[p].k === "op" || t[p].k === "id") && t[p].v === v2;
+  const take = (v2) => {
+    if (isOp(v2)) {
+      p++;
+      return true;
+    }
+    return false;
+  };
+  const orE = () => {
+    let a = andE();
+    while (take("or") || take("||")) {
+      const b = andE();
+      a = truthy(a) || truthy(b);
+    }
+    return a;
+  };
+  const andE = () => {
+    let a = notE();
+    while (take("and") || take("&&")) {
+      const b = notE();
+      a = truthy(a) && truthy(b);
+    }
+    return a;
+  };
+  const notE = () => {
+    if (take("!") || take("not")) return !truthy(notE());
+    return relE();
+  };
+  const relE = () => {
+    const lt = peek();
+    const a = addE();
+    for (; ; ) {
+      const op = peek();
+      if (!op) return a;
+      const o = op.v;
+      const map = { eq: "==", neq: "!=", gt: ">", lt: "<", gte: ">=", lte: "<=" };
+      const oo = map[o] ?? o;
+      if (!["==", "!=", ">", "<", ">=", "<="].includes(oo) || op.k === "id" && !(o in map)) return a;
+      p++;
+      const rt = peek();
+      const b = addE();
+      if ((oo === "==" || oo === "!=") && (lt?.ch || rt?.ch) && t[p]?.v !== ".") cx.warn(`'${(lt?.ch ? lt : rt).v}' \uD55C \uAE00\uC790 \uBE44\uAD50: \uC2E4\uC81C MyBatis \uC5D0\uC11C\uB294 char \uB85C \uC77D\uD600 NumberFormatException \uC774 \uB0A0 \uC218 \uC788\uC74C \u2192 '${(lt?.ch ? lt : rt).v}'.toString() \uB610\uB294 "${(lt?.ch ? lt : rt).v}" \uAD8C\uC7A5`);
+      if (oo === "==") return eq(a, b);
+      if (oo === "!=") return !eq(a, b);
+      const c = cmp(a, b);
+      return oo === ">" ? c > 0 : oo === "<" ? c < 0 : oo === ">=" ? c >= 0 : c <= 0;
+    }
+  };
+  const addE = () => {
+    let a = mulE();
+    for (; ; ) {
+      if (take("+")) {
+        const b = mulE();
+        a = typeof a === "string" || typeof b === "string" || !isNum(a) || !isNum(b) ? String(a ?? "null") + String(b ?? "null") : Number(a) + Number(b);
+      } else if (take("-")) {
+        const b = mulE();
+        a = Number(a) - Number(b);
+      } else return a;
+    }
+  };
+  const mulE = () => {
+    let a = unE();
+    for (; ; ) {
+      if (take("*")) a = Number(a) * Number(unE());
+      else if (take("/")) a = Number(a) / Number(unE());
+      else if (take("%")) a = Number(a) % Number(unE());
+      else return a;
+    }
+  };
+  const unE = () => {
+    if (take("-")) return -Number(unE());
+    return postE();
+  };
+  const args = () => {
+    const out = [];
+    if (take(")")) return out;
+    do
+      out.push(orE());
+    while (take(","));
+    take(")");
+    return out;
+  };
+  const postE = () => {
+    let v2 = primE();
+    for (; ; ) {
+      if (take(".")) {
+        const n = t[p++];
+        if (!n) return v2;
+        if (isOp("(")) {
+          p++;
+          v2 = callMethod(v2, n.v, args(), cx);
+        } else v2 = v2 && typeof v2 === "object" ? v2[n.v] : void 0;
+      } else if (take("[")) {
+        const i = orE();
+        take("]");
+        v2 = Array.isArray(v2) ? v2[Number(i)] : v2 && typeof v2 === "object" ? v2[String(i)] : void 0;
+      } else return v2;
+    }
+  };
+  const primE = () => {
+    const x = t[p++];
+    if (!x) return void 0;
+    if (x.k === "num") return Number(x.v);
+    if (x.k === "str") return x.v;
+    if (x.k === "static") {
+      take("(");
+      return callStatic(x.v, args(), cx);
+    }
+    if (x.k === "op" && x.v === "(") {
+      const v2 = orE();
+      take(")");
+      return v2;
+    }
+    if (x.k === "id") {
+      if (x.v === "null") return null;
+      if (x.v === "true") return true;
+      if (x.v === "false") return false;
+      return cx.scope.get(x.v);
+    }
+    cx.warn(`\uC870\uAC74\uC2DD\uC744 \uC77D\uC9C0 \uBABB\uD568: ${src}`);
+    return void 0;
+  };
+  const v = orE();
+  if (p < t.length) cx.warn(`\uC870\uAC74\uC2DD \uC77C\uBD80\uB97C \uC77D\uC9C0 \uBABB\uD568: ${src}`);
+  return v;
+}
+function exprNames(src) {
+  const t = lex(src), out = [];
+  for (let i = 0; i < t.length; i++) {
+    if (t[i].k !== "id" || ["null", "true", "false", "and", "or", "not", "eq", "neq", "gt", "lt", "gte", "lte"].includes(t[i].v)) continue;
+    if (i > 0 && t[i - 1].v === ".") continue;
+    let name = t[i].v, j = i + 1;
+    while (t[j]?.v === "." && t[j + 1]?.k === "id" && t[j + 2]?.v !== "(") {
+      name += "." + t[j + 1].v;
+      j += 2;
+    }
+    out.push(name);
+  }
+  return out;
+}
+var PH = /([#$])\{([^}]*)\}/g;
+var phName = (inner) => inner.split(",")[0].trim();
+function getStatement(key) {
+  const hit = findStmt(key);
+  if (!hit) return null;
+  const stmt = hit.f.stmts.find((s) => s.key === key) || { key, ns: hit.f.ns, id: hit.node.attrs.id, kind: hit.node.name, project: hit.f.project, file: hit.f.rel, line: hit.node.line };
+  const params = /* @__PURE__ */ new Map();
+  const items = /* @__PURE__ */ new Map();
+  const add = (name, kind, local, extra) => {
+    if (!name || name === "_databaseId") return;
+    const root = name.split(/[.[]/)[0];
+    if (local.has(root)) {
+      const coll = items.get(root);
+      if (coll && name.length > root.length) {
+        const p = params.get(coll);
+        const f = name.slice(root.length + 1);
+        if (p && f && !(p.fields ||= []).includes(f)) p.fields.push(f);
+      }
+      return;
+    }
+    const prev = params.get(name);
+    const rank = { list: 3, "#": 2, "$": 2, test: 1 };
+    if (!prev) params.set(name, { name, kind, ...extra });
+    else {
+      if (rank[kind] > rank[prev.kind]) prev.kind = kind;
+      if (extra?.jdbcType && !prev.jdbcType) prev.jdbcType = extra.jdbcType;
+    }
+  };
+  const walk = (n, f, local, props, depth) => {
+    if (n.t === "text") {
+      let m;
+      PH.lastIndex = 0;
+      while (m = PH.exec(n.v)) {
+        const name = phName(m[2]);
+        if (m[1] === "$" && props.has(name)) continue;
+        const jt = /jdbcType\s*=\s*(\w+)/i.exec(m[2])?.[1];
+        add(name, m[1], local, jt ? { jdbcType: jt } : void 0);
+      }
+      return;
+    }
+    let loc = local;
+    if (n.name === "selectKey") return;
+    if (n.name === "if" || n.name === "when") for (const x of exprNames(n.attrs.test || "")) add(x, "test", local);
+    if (n.name === "bind") {
+      for (const x of exprNames(n.attrs.value || "")) add(x, "#", local);
+      local.add(n.attrs.name);
+      return;
+    }
+    if (n.name === "foreach") {
+      const coll = (n.attrs.collection || "").trim();
+      add(coll, "list", local);
+      loc = new Set(local);
+      if (n.attrs.item) {
+        loc.add(n.attrs.item);
+        if (!local.has(coll.split(".")[0])) items.set(n.attrs.item, coll);
+      }
+      if (n.attrs.index) loc.add(n.attrs.index);
+    }
+    if (n.name === "include") {
+      if (depth > 10) return;
+      const ps = new Set(props);
+      for (const k of n.kids) if (k.t === "el" && k.name === "property") ps.add(k.attrs.name);
+      const ref = findSql(f, n.attrs.refid || "");
+      if (ref) for (const k of ref.node.kids) walk(k, ref.f, loc, ps, depth + 1);
+      return;
+    }
+    for (const k of n.kids) walk(k, f, loc, props, depth);
+  };
+  const top = /* @__PURE__ */ new Set(), noProps = /* @__PURE__ */ new Set();
+  for (const k of hit.node.kids) walk(k, hit.f, top, noProps, 0);
+  const raw = readFileSync2(hit.f.path, "utf8").split("\n").slice(hit.node.line - 1).join("\n");
+  const end = raw.search(new RegExp(`</${hit.node.name}\\s*>`));
+  return { stmt, params: [...params.values()], raw: (end >= 0 ? raw.slice(0, end + hit.node.name.length + 3) : raw).slice(0, 2e4) };
+}
+function parseValue(raw, list) {
+  if (raw === void 0) return null;
+  const s = raw.trim();
+  if (s === "") return null;
+  if (s === "''" || s === '""') return "";
+  if (s === "null") return null;
+  if (/^[[{]/.test(s)) {
+    try {
+      return JSON.parse(s);
+    } catch {
+    }
+  }
+  if (list) return s.split(",").map((x) => x.trim()).filter((x) => x !== "");
+  return raw;
+}
+function setPath(obj, path3, v) {
+  const parts = path3.split(".");
+  let o = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (!o[parts[i]] || typeof o[parts[i]] !== "object") o[parts[i]] = {};
+    o = o[parts[i]];
+  }
+  o[parts[parts.length - 1]] = v;
+}
+var DBID = { mariadb: "mysql", mysql: "mysql", postgres: "postgresql", oracle: "oracle", mssql: "sqlserver", cubrid: "cubrid" };
+var NUM_JDBC = /^(INTEGER|BIGINT|SMALLINT|TINYINT|NUMERIC|DECIMAL|DOUBLE|FLOAT|REAL|NUMBER)$/i;
+function buildStatement(key, values, dialect) {
+  const info = getStatement(key);
+  if (!info) return null;
+  const hit = findStmt(key);
+  const warnings = /* @__PURE__ */ new Set();
+  const missing = /* @__PURE__ */ new Set();
+  const warn = (m) => warnings.add(m);
+  const listNames = new Set(info.params.filter((p) => p.kind === "list").map((p) => p.name));
+  const root = { _databaseId: DBID[dialect] || dialect };
+  for (const p of info.params) {
+    const v = parseValue(values[p.name], listNames.has(p.name));
+    if (v !== null) setPath(root, p.name, v);
+  }
+  root._parameter = root;
+  const mkScope = (vars2) => ({
+    has: (n) => vars2.has(n) || n in root,
+    get: (n) => vars2.has(n) ? vars2.get(n) : root[n]
+  });
+  const literal = (v, inner, before) => {
+    if (v === null || v === void 0) return "NULL";
+    if (typeof v === "boolean") return dialect === "oracle" || dialect === "mssql" ? v ? "1" : "0" : v ? "TRUE" : "FALSE";
+    if (typeof v === "number") return String(v);
+    if (typeof v === "object") return `'${JSON.stringify(v).replace(/'/g, "''")}'`;
+    const s = String(v);
+    const jt = /jdbcType\s*=\s*(\w+)/i.exec(inner)?.[1];
+    const numCtx = /\b(LIMIT|OFFSET|TOP|ROWNUM\s*[<>=]+|FETCH\s+(FIRST|NEXT)|ROWS)\s*\(?\s*$|\bLIMIT\s+\S+\s*,\s*$/i.test(before);
+    if (isNum(s) && (numCtx || jt && NUM_JDBC.test(jt))) return s.trim();
+    return `'${s.replace(/'/g, "''")}'`;
+  };
+  const out = [];
+  const tail = () => {
+    let s = "";
+    for (let i = out.length - 1; i >= 0 && s.length < 60; i--) s = out[i] + s;
+    return s;
+  };
+  const subst = (text, vars2, props2) => {
+    const cx = { scope: mkScope(vars2), warn };
+    let last = 0;
+    let m;
+    const re = /([#$])\{([^}]*)\}/g;
+    while (m = re.exec(text)) {
+      out.push(text.slice(last, m.index));
+      last = m.index + m[0].length;
+      const name = phName(m[2]);
+      if (m[1] === "$") {
+        if (props2.has(name)) {
+          out.push(props2.get(name));
+          continue;
+        }
+        const v = evalExpr(name, cx);
+        if (v === null || v === void 0) {
+          missing.add(name);
+          warn(`\${${name}} \uAC00 \uBE44\uC5B4 \uC788\uC74C \u2014 \uBE48 \uAE00\uC790\uB85C \uB123\uC74C`);
+        }
+        out.push(v === null || v === void 0 ? "" : String(v));
+      } else {
+        const v = evalExpr(name, cx);
+        if (v === null || v === void 0) missing.add(name);
+        out.push(literal(v, m[2], tail() + text.slice(0, m.index).slice(-60)));
+      }
+    }
+    out.push(text.slice(last));
+  };
+  const render = (kids, f, vars2, props2, depth) => {
+    const save = out.length;
+    for (const k of kids) node(k, f, vars2, props2, depth);
+    const s = out.splice(save).join("");
+    return s;
+  };
+  const trimWrap = (body, prefix, suffix, preOv, sufOv) => {
+    let s = body.trim();
+    if (!s) return "";
+    const toks = (x) => x.split("|").filter((o) => o.trim() !== "").map((o) => o.toUpperCase());
+    const U = () => s.toUpperCase();
+    for (const o of toks(preOv)) {
+      const w = o.trim();
+      const ok = /\s$/.test(o) ? new RegExp("^" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s").test(U()) : U().startsWith(w) && !(/\w$/.test(w) && /^\w/.test(s.slice(w.length)));
+      if (ok) {
+        s = s.slice(w.length).trimStart();
+        break;
+      }
+    }
+    for (const o of toks(sufOv)) {
+      const w = o.trim();
+      if (w && U().endsWith(w)) {
+        s = s.slice(0, s.length - w.length).trimEnd();
+        break;
+      }
+    }
+    return ` ${prefix ? prefix + " " : ""}${s}${suffix ? " " + suffix : ""} `;
+  };
+  const node = (n, f, vars2, props2, depth) => {
+    if (n.t === "text") {
+      subst(n.v, vars2, props2);
+      return;
+    }
+    const cx = { scope: mkScope(vars2), warn };
+    switch (n.name) {
+      case "selectKey":
+        return;
+      case "if":
+        if (truthy(evalExpr(n.attrs.test || "", cx))) for (const k of n.kids) node(k, f, vars2, props2, depth);
+        return;
+      case "choose": {
+        for (const k of n.kids) {
+          if (k.t !== "el") continue;
+          if (k.name === "when" && truthy(evalExpr(k.attrs.test || "", cx))) {
+            for (const x of k.kids) node(x, f, vars2, props2, depth);
+            return;
+          }
+          if (k.name === "otherwise") {
+            for (const x of k.kids) node(x, f, vars2, props2, depth);
+            return;
+          }
+        }
+        return;
+      }
+      case "where":
+        out.push(trimWrap(render(n.kids, f, vars2, props2, depth), "WHERE", "", "AND |OR ", ""));
+        return;
+      case "set":
+        out.push(trimWrap(render(n.kids, f, vars2, props2, depth), "SET", "", ",", ","));
+        return;
+      case "trim":
+        out.push(trimWrap(render(n.kids, f, vars2, props2, depth), n.attrs.prefix || "", n.attrs.suffix || "", n.attrs.prefixOverrides || "", n.attrs.suffixOverrides || ""));
+        return;
+      case "bind":
+        vars2.set(n.attrs.name, evalExpr(n.attrs.value || "", cx));
+        return;
+      case "foreach": {
+        let coll = evalExpr(n.attrs.collection || "", cx);
+        if (coll === null || coll === void 0) {
+          missing.add(n.attrs.collection);
+          return;
+        }
+        const entries = Array.isArray(coll) ? coll.map((v, i) => [i, v]) : typeof coll === "object" ? Object.entries(coll) : [[0, coll]];
+        if (!entries.length) return;
+        const parts = [];
+        for (const [i, v] of entries) {
+          const vv = new Map(vars2);
+          if (n.attrs.item) vv.set(n.attrs.item, v);
+          if (n.attrs.index) vv.set(n.attrs.index, i);
+          parts.push(render(n.kids, f, vv, props2, depth).trim());
+        }
+        out.push(` ${n.attrs.open || ""}${parts.join(n.attrs.separator ?? "")}${n.attrs.close || ""} `);
+        return;
+      }
+      case "include": {
+        if (depth > 10) {
+          warn("include \uAC00 \uB108\uBB34 \uAE4A\uC74C(\uC21C\uD658?)");
+          return;
+        }
+        const p2 = new Map(props2);
+        for (const k of n.kids) if (k.t === "el" && k.name === "property") p2.set(k.attrs.name, (k.attrs.value || "").replace(/\$\{([^}]*)\}/g, (_m, x) => props2.get(x.trim()) ?? _m));
+        const refid = (n.attrs.refid || "").replace(/\$\{([^}]*)\}/g, (_m, x) => props2.get(x.trim()) ?? _m);
+        const ref = findSql(f, refid);
+        if (!ref) {
+          warn(`<include refid="${refid}"> \uB97C \uCC3E\uC9C0 \uBABB\uD568`);
+          return;
+        }
+        for (const k of ref.node.kids) node(k, ref.f, vars2, p2, depth + 1);
+        return;
+      }
+      default:
+        for (const k of n.kids) node(k, f, vars2, props2, depth);
+    }
+  };
+  const vars = /* @__PURE__ */ new Map(), props = /* @__PURE__ */ new Map();
+  for (const k of hit.node.kids) node(k, hit.f, vars, props, 0);
+  return { sql: tidy(out.join("")), warnings: [...warnings], missing: [...missing] };
+}
+function tidy(s) {
+  const lines = s.replace(/\r/g, "").split("\n").map((l) => l.trim()).filter((l) => l !== "");
+  let depth = 0;
+  const out = [];
+  for (const l of lines) {
+    let opens = 0, closesLead = 0, q = "", lead = true;
+    for (const c of l) {
+      if (q) {
+        if (c === q) q = "";
+        continue;
+      }
+      if (c === "'" || c === '"') {
+        q = c;
+        lead = false;
+        continue;
+      }
+      if (c === "(") {
+        opens++;
+        lead = false;
+      } else if (c === ")") {
+        if (lead) closesLead++;
+        opens--;
+      } else if (!/\s/.test(c)) lead = false;
+    }
+    const d = Math.max(0, depth - closesLead);
+    const extra = /^(AND|OR|ON)\b/i.test(l) ? 1 : 0;
+    out.push("  ".repeat(d + extra) + l);
+    depth = Math.max(0, depth + opens);
+  }
+  return out.join("\n");
+}
+
+// src/worker.ts
+import { dirname as dirname2 } from "node:path";
+
+// src/api.ts
+import { readFileSync as readFileSync4, readdirSync as readdirSync4, statSync as statSync4 } from "node:fs";
+import { basename as basename3, join as join4, sep as sep2 } from "node:path";
+import { homedir as homedir2, platform as platform3 } from "node:os";
+
+// src/logs.ts
+import { homedir, platform as platform2 } from "node:os";
+import { closeSync, openSync, readFileSync as readFileSync3, readSync, readdirSync as readdirSync3, statSync as statSync3 } from "node:fs";
+import { basename as basename2, dirname, join as join3, sep } from "node:path";
+import { gunzipSync } from "node:zlib";
+var TAIL_BYTES = 16 * 1024 * 1024;
+var GZ_MAX = 64 * 1024 * 1024;
+var SKIP_DIR = /* @__PURE__ */ new Set(["node_modules", "target", "build", "out", ".git", ".idea", ".gradle", "dist", "bin", "classes", "generated", ".svn"]);
+var LOG_EXT = /\.(log|out|txt)(\.\d+)?(\.gz)?$|\.log\.\d{4}-\d{2}-\d{2}(\.gz)?$/i;
+var ANSI = /\x1b\[[0-9;]*[A-Za-z]/g;
+var ROOTS2 = [];
+var EXTRA = [];
+function setLogRoots(roots, extra) {
+  ROOTS2 = roots;
+  EXTRA = extra;
+  filesCache = null;
+  srcIndex = null;
+}
+var safeStat = (p) => {
+  try {
+    return statSync3(p);
+  } catch {
+    return null;
+  }
+};
+var safeDir = (p) => {
+  try {
+    return readdirSync3(p);
+  } catch {
+    return [];
+  }
+};
+function projectOf(p) {
+  for (const r of ROOTS2) {
+    const base = r.endsWith(sep) ? r : r + sep;
+    if (p.startsWith(base)) return p.slice(base.length).split(sep)[0] || "";
+  }
+  return "";
+}
+function logsIn(dir, project, group, out, depth = 0) {
+  for (const n of safeDir(dir)) {
+    const p = join3(dir, n);
+    const st = safeStat(p);
+    if (!st) continue;
+    if (st.isDirectory()) {
+      if (depth < 1 && !n.startsWith(".")) logsIn(p, project, group, out, depth + 1);
+      continue;
+    }
+    if (!st.isFile() || !st.size || !LOG_EXT.test(n)) continue;
+    if (/^(host-)?manager\./.test(n)) continue;
+    out.set(p, { path: p, name: n, project, group, size: st.size, mtime: st.mtimeMs, access: /access[_.-]?log/i.test(n) });
+  }
+}
+function ideTomcats() {
+  const h = homedir();
+  const caches = platform2() === "darwin" ? [join3(h, "Library/Caches/JetBrains")] : platform2() === "win32" ? [join3(process.env.LOCALAPPDATA || join3(h, "AppData/Local"), "JetBrains")] : [join3(h, ".cache/JetBrains")];
+  const out = [];
+  for (const c of caches) for (const ide of safeDir(c)) {
+    const t = join3(c, ide, "tomcat");
+    for (const id of safeDir(t)) {
+      const base = join3(t, id);
+      let project = "";
+      const ctx = join3(base, "conf/Catalina/localhost");
+      for (const x of safeDir(ctx)) {
+        if (!x.endsWith(".xml")) continue;
+        try {
+          const m = /docBase="([^"]+)"/.exec(readFileSync3(join3(ctx, x), "utf8"));
+          if (m && (project = projectOf(m[1]))) break;
+        } catch {
+        }
+      }
+      out.push({ base, project });
+    }
+  }
+  return out;
+}
+var filesCache = null;
+function listLogs(fresh = false) {
+  if (filesCache && !fresh && Date.now() - filesCache.at < 1e4) return filesCache.list;
+  const out = /* @__PURE__ */ new Map();
+  for (const t of ideTomcats()) logsIn(join3(t.base, "logs"), t.project, t.project ? `${t.project} \xB7 IDE Tomcat` : "IDE Tomcat", out);
+  for (const r of ROOTS2) for (const proj of safeDir(r)) {
+    if (proj.startsWith(".")) continue;
+    const pr = join3(r, proj);
+    if (!safeStat(pr)?.isDirectory()) continue;
+    for (const d of ["logs", "log"]) logsIn(join3(pr, d), proj, proj, out);
+    for (const m of safeDir(pr)) {
+      if (m.startsWith(".") || SKIP_DIR.has(m)) continue;
+      for (const d of ["logs", "log"]) {
+        const p = join3(pr, m, d);
+        if (safeStat(p)?.isDirectory()) logsIn(p, proj, `${proj}/${m}`, out);
+      }
+    }
+  }
+  const h = homedir();
+  for (const d of [h, join3(h, "Desktop"), join3(h, "Downloads"), join3(h, "opt"), join3(h, "tools")]) for (const n of safeDir(d)) {
+    if (/tomcat/i.test(n) && safeStat(join3(d, n, "logs"))?.isDirectory()) logsIn(join3(d, n, "logs"), "", n, out);
+  }
+  for (const e of EXTRA) {
+    const p = e.replace(/^~(?=$|\/)/, h);
+    const st = safeStat(p);
+    if (st?.isDirectory()) {
+      const m = /* @__PURE__ */ new Map();
+      logsIn(p, projectOf(p), `\uC9C1\uC811 \uCD94\uAC00 \xB7 ${basename2(p)}/`, m);
+      for (const [k, f] of m) out.set(k, { ...f, custom: e });
+    } else if (st?.isFile()) out.set(p, { path: p, name: basename2(p), project: projectOf(p), group: "\uC9C1\uC811 \uCD94\uAC00", size: st.size, mtime: st.mtimeMs, access: /access[_.-]?log/i.test(p), custom: e });
+  }
+  const list = [...out.values()].sort((a, b) => b.mtime - a.mtime);
+  filesCache = { at: Date.now(), list };
+  return list;
+}
+var SECRET = /\/(\.ssh|\.gnupg|\.aws|\.kube|\.docker|Keychains|\.password-store)(\/|$)|\/(id_[a-z0-9]+|\.env[^/]*|.*\.(pem|key|p12|pfx|jks|keystore|kdbx))$/i;
+function checkPath(raw) {
+  let p = String(raw || "").trim().replace(/^["']|["']$/g, "").replace(/^~(?=$|\/)/, homedir());
+  if (p.startsWith("file://")) p = decodeURIComponent(p.slice(7));
+  if (!p.startsWith("/") && !/^[A-Za-z]:[\\/]/.test(p)) return { ok: false, error: "\uC804\uCCB4 \uACBD\uB85C\uB85C \uC801\uC5B4 \uC8FC\uC138\uC694 (/ \uB610\uB294 ~ \uB85C \uC2DC\uC791)" };
+  p = p.replace(/\/+$/, "") || "/";
+  if (SECRET.test(p)) return { ok: false, error: "\uC5F4\uC1E0\xB7\uBE44\uBC00 \uD30C\uC77C\uC740 \uC5F4\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4" };
+  const st = safeStat(p);
+  if (!st) return { ok: false, error: "\uADF8\uB7F0 \uD30C\uC77C\xB7\uD3F4\uB354\uAC00 \uC5C6\uC2B5\uB2C8\uB2E4" };
+  if (st.isDirectory()) return { ok: true, path: p, dir: true };
+  if (!st.isFile()) return { ok: false, error: "\uC77C\uBC18 \uD30C\uC77C\uC774 \uC544\uB2D9\uB2C8\uB2E4" };
+  if (!p.endsWith(".gz")) {
+    const buf = Buffer.alloc(Math.min(4096, st.size));
+    const fd = openSync(p, "r");
+    try {
+      readSync(fd, buf, 0, buf.length, 0);
+    } finally {
+      closeSync(fd);
+    }
+    if (buf.includes(0)) return { ok: false, error: "\uAE00\uC790 \uD30C\uC77C(\uB85C\uADF8)\uC774 \uC544\uB2CC \uAC83 \uAC19\uC2B5\uB2C8\uB2E4" };
+  }
+  return { ok: true, path: p, dir: false };
+}
+function allowed(path3) {
+  return listLogs().find((f) => f.path === path3) || listLogs(true).find((f) => f.path === path3) || null;
+}
+var HEAD = /^\[?(\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:[.,]\d{1,9})?(?:Z|[+-]\d{2}:?\d{2})?|\d{2}-[A-Za-z]{3}-\d{4} \d{2}:\d{2}:\d{2}(?:[.,]\d+)?|\d{2}:\d{2}:\d{2}[.,]\d{3})\]?\s*/;
+var LEVEL = /\b(TRACE|DEBUG|INFO|WARN(?:ING)?|ERROR|FATAL|SEVERE|FINE(?:R|ST)?|CONFIG|NOTICE)\b/;
+var ACCESS = /^\S+ \S+ \S+ \[([^\]]+)\] "([^"]*)" (\d{3}) (\S+)/;
+var EXC = /^(?:Caused by: |Suppressed: )?((?:[a-zA-Z_$][\w$]*\.)+[A-Z][\w$]*(?:Exception|Error|Throwable|Fault))(?::\s?(.*))?$/;
+function normLevel(l) {
+  if (l === "SEVERE" || l === "FATAL") return "ERROR";
+  if (l === "WARNING") return "WARN";
+  if (l.startsWith("FINE") || l === "CONFIG") return "DEBUG";
+  if (l === "NOTICE") return "INFO";
+  return l;
+}
+function headOf(line, i, access) {
+  if (access) {
+    const m = ACCESS.exec(line);
+    if (!m) return null;
+    const st = +m[3];
+    return { i: 0, line: i + 1, ts: m[1], level: st >= 500 ? "ERROR" : st >= 400 ? "WARN" : "INFO", thread: "", logger: m[3], msg: m[2], n: 1, ex: "" };
+  }
+  const h = HEAD.exec(line);
+  if (!h) return null;
+  let rest = line.slice(h[0].length);
+  let level = "";
+  const lm = LEVEL.exec(rest.slice(0, 60));
+  if (lm) {
+    level = normLevel(lm[1]);
+    rest = rest.slice(0, lm.index) + rest.slice(lm.index + lm[0].length);
+  }
+  let thread = "";
+  rest = rest.replace(/^\s*\d+\s+---\s+/, "");
+  for (let k = 0; k < 2; k++) {
+    const tm = /^\s*\[([^\]]{0,80})\]\s*/.exec(rest);
+    if (!tm) break;
+    thread = tm[1];
+    rest = rest.slice(tm[0].length);
+  }
+  let logger2 = "", msg2 = rest.trim();
+  const sm = /^([\w.$-]+(?:\[[^\]]*\])?)\s*(?::| - )\s?([\s\S]*)$/.exec(msg2);
+  if (sm && sm[1].length < 120) {
+    logger2 = sm[1];
+    msg2 = sm[2];
+  } else {
+    const tm = /^((?:[\w$]+\.){2,}[\w$]+)\s+([\s\S]*)$/.exec(msg2);
+    if (tm) {
+      logger2 = tm[1];
+      msg2 = tm[2];
+    }
+  }
+  const xm = EXC.exec(msg2.trim());
+  return { i: 0, line: i + 1, ts: h[1], level, thread, logger: logger2, msg: msg2.slice(0, 400), n: 1, ex: xm ? xm[1] : "" };
+}
+function parseLines(lines, base, access, into, starts) {
+  for (let k = 0; k < lines.length; k++) {
+    const line = lines[k];
+    const e = headOf(line, base + k, access);
+    if (e) {
+      e.i = into.length;
+      into.push(e);
+      starts.push(base + k);
+      continue;
+    }
+    if (!into.length) {
+      if (!line.trim()) continue;
+      into.push({ i: 0, line: base + k + 1, ts: "", level: "", thread: "", logger: "", msg: line.slice(0, 400), n: 1, ex: "" });
+      starts.push(base + k);
+      continue;
+    }
+    const cur = into[into.length - 1];
+    cur.n++;
+    if (!cur.ex) {
+      const m = EXC.exec(line.trim());
+      if (m) cur.ex = m[1];
+    } else if (/^Caused by: /.test(line)) {
+      const m = EXC.exec(line.trim());
+      if (m) cur.ex = m[1];
+    }
+  }
+}
+function readText(f, from) {
+  if (f.path.endsWith(".gz")) {
+    const buf2 = gunzipSync(readFileSync3(f.path), { maxOutputLength: GZ_MAX });
+    return { text: buf2.toString("utf8"), start: 0, cut: false };
+  }
+  const start = Math.max(from, f.size - TAIL_BYTES);
+  const len = f.size - start;
+  const buf = Buffer.alloc(len);
+  const fd = openSync(f.path, "r");
+  try {
+    readSync(fd, buf, 0, len, start);
+  } finally {
+    closeSync(fd);
+  }
+  let text = buf.toString("utf8");
+  let cut = false;
+  if (start > 0 && from === 0) {
+    const nl = text.indexOf("\n");
+    text = text.slice(nl + 1);
+    cut = true;
+  }
+  return { text, start, cut };
+}
+var parsedCache = /* @__PURE__ */ new Map();
+function parse(path3) {
+  const f = allowed(path3);
+  if (!f) throw new Error("\uBAA9\uB85D\uC5D0 \uC5C6\uB294 \uD30C\uC77C\uC785\uB2C8\uB2E4 \u2014 \uB85C\uADF8 \uBAA9\uB85D\uC744 \uC0C8\uB85C\uACE0\uCE68\uD574 \uC8FC\uC138\uC694");
+  const st = safeStat(path3);
+  if (!st) throw new Error("\uD30C\uC77C\uC774 \uC5C6\uC5B4\uC84C\uC2B5\uB2C8\uB2E4");
+  f.size = st.size;
+  f.mtime = st.mtimeMs;
+  const old = parsedCache.get(path3);
+  if (old && old.size === st.size && old.mtime === st.mtimeMs) return old;
+  if (old && !path3.endsWith(".gz") && st.size > old.size && st.size - old.size < TAIL_BYTES) {
+    const { text: text2 } = readText(f, old.size);
+    const chunk = old.tail + text2;
+    const parts2 = chunk.split("\n");
+    const tail2 = parts2.pop() ?? "";
+    const lines2 = parts2.map((l) => l.replace(ANSI, "").replace(/\r$/, ""));
+    parseLines(lines2, old.lines.length, old.access, old.entries, old.starts);
+    for (const l of lines2) old.lines.push(l);
+    old.tail = tail2;
+    old.size = st.size;
+    old.mtime = st.mtimeMs;
+    old.end = st.size;
+    return old;
+  }
+  const { text, start, cut } = readText(f, 0);
+  const parts = text.split("\n");
+  const tail = path3.endsWith(".gz") ? "" : parts.pop() ?? "";
+  const lines = parts.map((l) => l.replace(ANSI, "").replace(/\r$/, ""));
+  if (path3.endsWith(".gz") && tail === "" && lines.length && lines[lines.length - 1] === "") lines.pop();
+  const entries = [], starts = [];
+  parseLines(lines, 0, f.access, entries, starts);
+  const p = { path: path3, size: st.size, mtime: st.mtimeMs, start, end: st.size, cut, access: f.access, entries, lines, starts, tail };
+  parsedCache.set(path3, p);
+  if (parsedCache.size > 4) parsedCache.delete(parsedCache.keys().next().value);
+  return p;
+}
+var LIB = /^(java|javax|jakarta|jdk|sun|com\.sun|org\.springframework|org\.apache|org\.mybatis|org\.hibernate|com\.zaxxer|org\.mariadb|com\.mysql|oracle|org\.postgresql|com\.microsoft|cubrid|io\.netty|reactor|kotlin|scala|com\.fasterxml|org\.aspectj|net\.sf|org\.eclipse|ch\.qos|org\.slf4j|lombok|org\.junit|com\.google|io\.micrometer|org\.thymeleaf|net\.bytebuddy|org\.quartz|freemarker|org\.jboss|com\.ibm|org\.bgee|org\.lazyluke|net\.sourceforge|jdk\.proxy\d*|com\.p6spy|org\.owasp|io\.undertow|org\.glassfish|tomcat|org\.codehaus|feign|io\.github|okhttp3|retrofit2)\.|\$Proxy|\$\$|CGLIB|ByteBuddy|\.reflect\.|^<generated>/;
+var FRAME = /^\s*at\s+(?:[\w.$-]+\/)*((?:[\w$]+\.)+)([\w$<>]+)\(([^)]*)\)/;
+function frameOf(line) {
+  const m = FRAME.exec(line);
+  if (!m) return null;
+  const cls = m[1].slice(0, -1), method = m[2];
+  const fm = /^([\w$]+\.(?:java|kt|groovy|scala)):(\d+)$/.exec(m[3]);
+  return { cls, method, file: fm ? fm[1] : "", line: fm ? +fm[2] : 0, app: !LIB.test(cls) && !!fm, text: line.trim() };
+}
+function entryLines(p, e) {
+  const s = p.starts[e.i];
+  return p.lines.slice(s, s + Math.min(e.n, 3e3));
+}
+function groups(p) {
+  const g = /* @__PURE__ */ new Map();
+  for (const e of p.entries) {
+    if (e.level !== "ERROR" && !e.ex) continue;
+    let where = "";
+    if (e.ex) {
+      const ls = entryLines(p, e);
+      for (const l of ls) {
+        const f = frameOf(l);
+        if (f?.app) {
+          where = `${f.cls.split(".").pop()}.${f.method}:${f.line}`;
+          break;
+        }
+      }
+    }
+    const norm = where ? "" : e.msg.replace(/\d+/g, "#").replace(/'[^']*'|"[^"]*"/g, "\u2026").slice(0, 120);
+    const key = `${e.ex}|${where}|${where ? "" : e.logger}|${norm}`;
+    const x = g.get(key);
+    if (x) {
+      x.count++;
+      x.last = e.i;
+      if (e.level === "ERROR") x.level = "ERROR";
+    } else g.set(key, { key, ex: e.ex, where, msg: e.msg, count: 1, last: e.i, first: e.i, level: e.level });
+  }
+  return [...g.values()].sort((a, b) => b.last - a.last);
+}
+var srcIndex = null;
+function sources() {
+  if (srcIndex && Date.now() - srcIndex.at < 3e5) return srcIndex.byName;
+  const byName = /* @__PURE__ */ new Map();
+  const walk = (d, depth) => {
+    if (depth > 18) return;
+    for (const n of safeDir(d)) {
+      if (n.startsWith(".") || SKIP_DIR.has(n)) continue;
+      const p = join3(d, n);
+      if (/\.(java|kt|groovy|scala)$/.test(n)) {
+        const a = byName.get(n);
+        if (a) a.push(p);
+        else byName.set(n, [p]);
+        continue;
+      }
+      if (n.includes(".")) continue;
+      if (safeStat(p)?.isDirectory()) walk(p, depth + 1);
+    }
+  };
+  for (const r of ROOTS2) walk(r, 0);
+  srcIndex = { at: Date.now(), byName };
+  return byName;
+}
+function resolveFrame(f, project) {
+  if (!f.file) return "";
+  const pkg = f.cls.replace(/\$.*$/, "").split(".").slice(0, -1).join("/");
+  const rel = (pkg ? pkg + "/" : "") + f.file;
+  const cands = (sources().get(f.file) || []).filter((p) => p.split(sep).join("/").endsWith("/" + rel));
+  if (!cands.length) return "";
+  return cands.find((p) => projectOf(p) === project) || cands.find((p) => p.includes(`${sep}src${sep}main${sep}`)) || cands[0];
+}
+function inRoots(p) {
+  return !!projectOf(p) && !p.includes(`${sep}..${sep}`);
+}
+function detail(path3, i, project) {
+  const p = parse(path3);
+  const e = p.entries[i];
+  if (!e) return null;
+  const ls = entryLines(p, e);
+  let text = ls.join("\n");
+  const cut = text.length > 2e5;
+  if (cut) text = text.slice(0, 2e5);
+  const frames = [];
+  let seen = 0;
+  for (const l of ls) {
+    const f = frameOf(l);
+    if (!f) continue;
+    if (++seen > 400) break;
+    frames.push({ ...f, path: f.app ? resolveFrame(f, project) : "" });
+  }
+  let mapper = "", sql = "";
+  const mm = /### The error may involve ([\w.$]+)\.([\w$]+?)(?:-Inline)?\s*$/m.exec(text) || /Mapped Statements collection does not contain value for ([\w.$]+)\.([\w$]+)/.exec(text);
+  if (mm) mapper = `${mm[1]}.${mm[2]}`;
+  const sm = /^### SQL: ([\s\S]*?)\s*$/m.exec(text);
+  if (sm) sql = sm[1];
+  else if (/jdbc\.sql(only|timing)/.test(e.logger) || /^\d+\.\s/.test(e.msg)) {
+    sql = text.slice(text.indexOf(e.msg)).replace(/^\d+\.\s*/, "").replace(/\s*\{executed in \d+ msec\}\s*$/, "");
+  } else {
+    const q = /(?:^|\n|:\s)((?:SELECT|INSERT|UPDATE|DELETE|WITH|MERGE)\b[\s\S]*?)(?=\n\s*at |\n### |\n\S+Exception|$)/i.exec(text);
+    if (q && /\b(FROM|INTO|SET|VALUES)\b/i.test(q[1])) sql = q[1];
+  }
+  sql = sql.replace(/\s+$/, "");
+  if (sql.length > 5e4) sql = sql.slice(0, 5e4);
+  return { entry: e, text, cut, frames, mapper, sql };
+}
+function view(path3, opt) {
+  const p = parse(path3);
+  const counts = {};
+  for (const e of p.entries) counts[e.level || "-"] = (counts[e.level || "-"] || 0) + 1;
+  const lv = opt.levels?.length ? new Set(opt.levels) : null;
+  const words = String(opt.q || "").toLowerCase().split(/\s+/).filter(Boolean);
+  const limit = Math.min(Math.max(opt.limit || 500, 50), 1500);
+  const hit = [];
+  for (let k = p.entries.length - 1; k >= 0 && hit.length < limit; k--) {
+    const e = p.entries[k];
+    if (opt.after !== void 0 && e.i <= opt.after) break;
+    if (lv && !lv.has(e.level || "-")) continue;
+    if (words.length) {
+      const hay = (words.some((w) => w.length > 2) && e.n > 1 ? entryLines(p, e).join("\n") : `${e.logger} ${e.thread} ${e.msg} ${e.ex}`).toLowerCase();
+      if (!words.every((w) => hay.includes(w))) continue;
+    }
+    hit.push(e);
+  }
+  hit.reverse();
+  return { total: p.entries.length, counts, entries: hit, more: hit.length >= limit, size: p.size, cut: p.cut, start: p.start, access: p.access };
+}
+
+// src/api.ts
+var files2 = /* @__PURE__ */ new Map();
+var listCache = null;
+var CTRL_NAME = /(Controller|Api|Resource|Endpoint)[^/\\]*\.(java|kt)$/;
+function blankComments(s) {
+  let out = "", i = 0;
+  while (i < s.length) {
+    const c = s[i], d = s[i + 1];
+    if (c === '"' || c === "'") {
+      if (s.startsWith('"""', i)) {
+        const e = s.indexOf('"""', i + 3);
+        const j2 = e < 0 ? s.length : e + 3;
+        out += s.slice(i, j2);
+        i = j2;
+        continue;
+      }
+      let j = i + 1;
+      while (j < s.length && s[j] !== c && s[j] !== "\n") j += s[j] === "\\" ? 2 : 1;
+      out += s.slice(i, j + 1);
+      i = j + 1;
+      continue;
+    }
+    if (c === "/" && d === "/") {
+      const e = s.indexOf("\n", i);
+      const j = e < 0 ? s.length : e;
+      out += " ".repeat(j - i);
+      i = j;
+      continue;
+    }
+    if (c === "/" && d === "*") {
+      const e = s.indexOf("*/", i + 2);
+      const j = e < 0 ? s.length : e + 2;
+      out += s.slice(i, j).replace(/[^\n]/g, " ");
+      i = j;
+      continue;
+    }
+    out += c;
+    i++;
+  }
+  return out;
+}
+function matchClose(s, i) {
+  const open3 = s[i], close = open3 === "(" ? ")" : open3 === "{" ? "}" : open3 === "[" ? "]" : ">";
+  let depth = 0;
+  for (let k = i; k < s.length; k++) {
+    const c = s[k];
+    if (c === '"') {
+      k++;
+      while (k < s.length && s[k] !== '"') k += s[k] === "\\" ? 2 : 1;
+      continue;
+    }
+    if (c === open3) depth++;
+    else if (c === close && --depth === 0) return k;
+  }
+  return -1;
+}
+function splitTop(s) {
+  const out = [];
+  let depth = 0, cur = "", q = false;
+  for (let k = 0; k < s.length; k++) {
+    const c = s[k];
+    if (c === '"' && s[k - 1] !== "\\") q = !q;
+    if (!q) {
+      if ("(<{[".includes(c)) depth++;
+      else if (")>}]".includes(c)) depth--;
+    }
+    if (c === "," && depth === 0 && !q) {
+      out.push(cur);
+      cur = "";
+      continue;
+    }
+    cur += c;
+  }
+  if (cur.trim()) out.push(cur);
+  return out.map((x) => x.trim());
+}
+var strs = (s) => [...s.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+function annoValues(args, names = ["value", "path", "name"]) {
+  if (!args.trim()) return [];
+  const parts = splitTop(args);
+  for (const p of parts) {
+    const m = /^(\w+)\s*=\s*([\s\S]*)$/.exec(p);
+    if (m && names.includes(m[1])) return strs(m[2]);
+  }
+  const first = parts[0] || "";
+  return /^\s*(\w+)\s*=/.test(first) ? [] : strs(first);
+}
+var annoAttr = (args, name) => {
+  for (const p of splitTop(args)) {
+    const m = /^(\w+)\s*=\s*([\s\S]*)$/.exec(p);
+    if (m && m[1] === name) return m[2].trim();
+  }
+  return void 0;
+};
+var joinPath = (a, b) => {
+  const s = (a ? "/" + a.replace(/^\/+|\/+$/g, "") : "") + (b ? "/" + b.replace(/^\/+/, "") : "");
+  return s || "/";
+};
+var SKIP_TYPES = /^(HttpServletRequest|HttpServletResponse|HttpSession|Model|ModelMap|ModelAndView|Principal|Authentication|BindingResult|Errors|Locale|RedirectAttributes|SessionStatus|WebRequest|NativeWebRequest|UriComponentsBuilder|TimeZone|ZoneId|Pageable|Sort|ServerHttpRequest|ServerHttpResponse|ServerWebExchange|InputStream|OutputStream|Reader|Writer)\b/;
+var SIMPLE = /^(String|CharSequence|int|Integer|long|Long|short|Short|double|Double|float|Float|boolean|Boolean|BigDecimal|BigInteger|char|Character|byte|Byte|Date|LocalDate|LocalDateTime|LocalTime|UUID)$/;
+var defOf = (t) => {
+  const b = t.replace(/<.*$/, "").replace(/\?$/, "");
+  if (/^(int|Integer|long|Long|short|Short|double|Double|float|Float|BigDecimal|BigInteger|byte|Byte|Int)$/.test(b)) return 0;
+  if (/^(boolean|Boolean)$/.test(b)) return false;
+  if (/^(String|CharSequence|char|Character|LocalDate|LocalDateTime|LocalTime|Date|UUID)$/.test(b)) return "";
+  if (/^(List|Set|Collection|ArrayList|MutableList|Array)$/.test(b) || t.endsWith("[]")) return [];
+  if (/^(Map|HashMap|LinkedHashMap|MutableMap|Object|JsonNode)$/.test(b)) return {};
+  return null;
+};
+function dtoFields(type, project, depth = 0) {
+  const name = type.replace(/<.*$/, "").split(".").pop() || "";
+  if (!name || depth > 2) return [];
+  const cands = [...sources().get(name + ".java") || [], ...sources().get(name + ".kt") || []];
+  const path3 = cands.find((p) => projectOf(p) === project) || cands[0];
+  if (!path3) return [];
+  let src;
+  try {
+    src = blankComments(readFileSync4(path3, "utf8"));
+  } catch {
+    return [];
+  }
+  const out = [];
+  if (path3.endsWith(".kt")) {
+    const m = new RegExp(`class\\s+${name}\\s*\\(`).exec(src);
+    if (m) {
+      const o = m.index + m[0].length - 1;
+      for (const p of splitTop(src.slice(o + 1, matchClose(src, o)))) {
+        const f = /(?:val|var)\s+(\w+)\s*:\s*([\w.<>?, ]+)/.exec(p);
+        if (f) out.push([f[1], f[2].trim()]);
+      }
+    }
+    return out;
+  }
+  const ext = new RegExp(`class\\s+${name}\\b[^{]*?extends\\s+([\\w.]+)`).exec(src);
+  if (ext) out.push(...dtoFields(ext[1], project, depth + 1));
+  const open3 = src.indexOf("{", src.search(new RegExp(`(class|record)\\s+${name}\\b`)));
+  if (open3 < 0) return out;
+  const rec = new RegExp(`record\\s+${name}\\s*\\(`).exec(src);
+  if (rec) {
+    const o = rec.index + rec[0].length - 1;
+    for (const p of splitTop(src.slice(o + 1, matchClose(src, o)))) {
+      const f = /([\w.<>?, \[\]]+)\s+(\w+)$/.exec(p.replace(/@\w+(\([^)]*\))?\s*/g, "").trim());
+      if (f) out.push([f[2], f[1].trim()]);
+    }
+    return out;
+  }
+  let depthB = 0, stmt = "";
+  for (let k = open3 + 1; k < src.length; k++) {
+    const c = src[k];
+    if (c === "{") {
+      depthB++;
+      stmt = "";
+      continue;
+    }
+    if (c === "}") {
+      if (depthB === 0) break;
+      depthB--;
+      stmt = "";
+      continue;
+    }
+    if (depthB > 0) continue;
+    if (c === ";") {
+      const s = stmt.replace(/@\w+(\([^)]*\))?/g, " ").replace(/\s+/g, " ").trim();
+      stmt = "";
+      if (/\b(static|final\s+static|static\s+final)\b/.test(s) || /\(/.test(s.split("=")[0])) continue;
+      const f = /(?:(?:private|protected|public|transient|volatile|final)\s+)*([\w.<>?, \[\]]+?)\s+(\w+)\s*(?:=.*)?$/.exec(s);
+      if (f && !/^(return|import|package)$/.test(f[1])) out.push([f[2], f[1].trim()]);
+      continue;
+    }
+    stmt += c;
+  }
+  return out;
+}
+function bodyTemplate(type, pname, methodBody, project) {
+  const b = type.replace(/<.*$/, "").trim();
+  if (/^(Map|HashMap|LinkedHashMap|MutableMap|JSONObject|JsonNode|ObjectNode)$/.test(b) || b === "Object") {
+    const keys = /* @__PURE__ */ new Set();
+    const v = pname.replace(/[^\w]/g, "");
+    for (const m of methodBody.matchAll(new RegExp(`\\b${v}\\s*\\.\\s*(?:get|getOrDefault|containsKey|getString|getInt|getLong)\\s*\\(\\s*"([^"]+)"`, "g"))) keys.add(m[1]);
+    for (const m of methodBody.matchAll(new RegExp(`\\w+\\.get\\w*\\(\\s*${v}\\s*,\\s*"([^"]+)"`, "g"))) keys.add(m[1]);
+    for (const m of methodBody.matchAll(new RegExp(`\\b${v}\\s*\\[\\s*"([^"]+)"\\s*\\]`, "g"))) keys.add(m[1]);
+    const o = {};
+    for (const k of keys) o[k] = "";
+    return JSON.stringify(o, null, 2);
+  }
+  if (/^(List|Set|Collection|ArrayList)$/.test(b) || type.endsWith("[]")) {
+    const inner = /<\s*([\w.]+)/.exec(type)?.[1] || type.replace(/\[\]$/, "");
+    const fs7 = dtoFields(inner, project);
+    return JSON.stringify(fs7.length ? [Object.fromEntries(fs7.map(([n, t]) => [n, defOf(t)]))] : [], null, 2);
+  }
+  if (SIMPLE.test(b)) return JSON.stringify(defOf(b));
+  const fs6 = dtoFields(type, project);
+  return JSON.stringify(Object.fromEntries(fs6.map(([n, t]) => [n, defOf(t)])), null, 2);
+}
+var MAP_ANNO = /@(Get|Post|Put|Delete|Patch|Request)Mapping\b/g;
+function indexFile2(path3) {
+  let st;
+  try {
+    st = statSync4(path3);
+  } catch {
+    return null;
+  }
+  const old = files2.get(path3);
+  if (old && old.mtime === st.mtimeMs) return old;
+  const f = { mtime: st.mtimeMs, eps: [] };
+  files2.set(path3, f);
+  if (st.size > 2e6) return f;
+  let raw;
+  try {
+    raw = readFileSync4(path3, "utf8");
+  } catch {
+    return f;
+  }
+  if (!/@(Rest)?Controller\b/.test(raw)) return f;
+  const src = blankComments(raw);
+  const project = projectOf(path3);
+  const lineAt = (i) => {
+    let n = 1;
+    for (let k = 0; k < i; k++) if (src.charCodeAt(k) === 10) n++;
+    return n;
+  };
+  const cm = /\b(?:class|object)\s+(\w+)/.exec(src);
+  if (!cm) return f;
+  const cls = cm[1];
+  let bases = [""];
+  const head = src.slice(0, cm.index);
+  const hm = /@RequestMapping\s*\(/.exec(head);
+  if (hm) {
+    const o = hm.index + hm[0].length - 1;
+    const vs = annoValues(head.slice(o + 1, matchClose(head, o)));
+    if (vs.length) bases = vs;
+  }
+  const isRest = /@RestController\b/.test(head);
+  MAP_ANNO.lastIndex = cm.index;
+  let m;
+  while (m = MAP_ANNO.exec(src)) {
+    const kind = m[1];
+    let k = m.index + m[0].length;
+    let args = "";
+    while (src[k] === " " || src[k] === "	") k++;
+    if (src[k] === "(") {
+      const e = matchClose(src, k);
+      args = src.slice(k + 1, e);
+      k = e + 1;
+    }
+    const rest = src.slice(k, k + 3e3);
+    const sig = /(?:\bfun\s+(\w+)\s*\(|([\w<>\[\]?,. ]+)\s+(\w+)\s*\()/.exec(rest.replace(/@\w+(?:\.\w+)*(\s*\((?:[^()]|\([^()]*\))*\))?/g, (x) => " ".repeat(x.length)));
+    if (!sig) continue;
+    const fn = sig[1] || sig[3];
+    const po = k + sig.index + sig[0].length - 1;
+    const pc = matchClose(src, po);
+    if (pc < 0) continue;
+    const plist = src.slice(po + 1, pc);
+    const bo = src.indexOf("{", pc);
+    const nextAnno = src.slice(pc, bo < 0 ? pc + 1 : bo);
+    const body = bo >= 0 && !/;/.test(nextAnno) ? src.slice(bo, Math.max(bo, matchClose(src, bo))) : "";
+    let methods;
+    if (kind !== "Request") methods = [kind.toUpperCase()];
+    else {
+      const mm = annoAttr(args, "method");
+      methods = mm ? [...mm.matchAll(/RequestMethod\.(\w+)/g)].map((x) => x[1]) : [];
+      if (!methods.length) methods = ["GET"];
+    }
+    let paths = annoValues(args);
+    if (!paths.length) paths = [""];
+    const consumes = annoAttr(args, "consumes") || "";
+    const params = [];
+    let bodyStr = "", bodyType = "", form = false;
+    for (const p of splitTop(plist)) {
+      if (!p) continue;
+      const annos = [...p.matchAll(/@(\w+)(?:\s*\(((?:[^()]|\([^()]*\))*)\))?/g)];
+      const bare = p.replace(/@\w+(?:\s*\((?:[^()]|\([^()]*\))*\))?/g, " ").replace(/\bfinal\b/g, " ").replace(/\s+/g, " ").trim();
+      let type = "", name = "";
+      const kt = /^(\w+)\s*:\s*(.+)$/.exec(bare);
+      if (kt) {
+        name = kt[1];
+        type = kt[2].trim();
+      } else {
+        const jm = /^([\s\S]+?)\s+(\w+)$/.exec(bare);
+        if (!jm) continue;
+        type = jm[1].trim();
+        name = jm[2];
+      }
+      const a = (n) => annos.find((x) => x[1] === n);
+      const req = (x) => !/required\s*=\s*false/.test(x[2] || "") && !/defaultValue/.test(x[2] || "");
+      const nm = (x) => annoValues(x[2] || "", ["value", "name"])[0] || name;
+      if (a("AuthenticationPrincipal") || a("SessionAttribute") || a("RequestAttribute") || a("CookieValue")) continue;
+      if (a("PathVariable")) {
+        params.push({ name: nm(a("PathVariable")), in: "path", type, required: true });
+        continue;
+      }
+      if (a("RequestHeader")) {
+        const x = a("RequestHeader");
+        params.push({ name: nm(x), in: "header", type, required: req(x) });
+        continue;
+      }
+      if (a("RequestPart") || /MultipartFile/.test(type)) {
+        const x = a("RequestPart") || a("RequestParam");
+        params.push({ name: x ? nm(x) : name, in: "file", type, required: false });
+        continue;
+      }
+      if (a("RequestBody")) {
+        bodyType = type;
+        bodyStr = bodyTemplate(type, name, body, project);
+        continue;
+      }
+      if (a("RequestParam")) {
+        const x = a("RequestParam");
+        if (/^\w*Map\b/.test(type)) {
+          for (const kk of Object.keys(JSON.parse(bodyTemplate("Map", name, body, project)))) params.push({ name: kk, in: "query", type: "String", required: false });
+          continue;
+        }
+        const dv = annoAttr(x[2] || "", "defaultValue");
+        params.push({ name: nm(x), in: "query", type, required: req(x), ...dv ? { def: strs(dv)[0] ?? "" } : {} });
+        continue;
+      }
+      if (SKIP_TYPES.test(type)) continue;
+      if (SIMPLE.test(type.replace(/\?$/, ""))) {
+        params.push({ name, in: "query", type, required: false });
+        continue;
+      }
+      if (/^(Map|HashMap)\b/.test(type)) {
+        for (const kk of Object.keys(JSON.parse(bodyTemplate(type, name, body, project)))) params.push({ name: kk, in: "query", type: "String", required: false });
+        continue;
+      }
+      for (const [fname, ftype] of dtoFields(type, project)) if (!params.some((q) => q.name === fname)) params.push({ name: fname, in: "query", type: ftype, required: false });
+    }
+    if (!bodyType && /FORM_URLENCODED|MULTIPART/.test(consumes)) form = true;
+    const line = lineAt(m.index);
+    for (const b of bases) for (const p of paths) for (const meth of methods) {
+      let full = joinPath(b, p);
+      if (!isRest && !full) full = "/";
+      const ep = { key: `${path3}#${line}#${meth}#${full}`, method: meth, path: full, project, file: path3, line, cls, fn, params, body: bodyStr, bodyType, form };
+      if (!bodyType && meth !== "GET" && meth !== "DELETE" && params.some((q) => q.in === "query")) ep.form = true;
+      f.eps.push(ep);
+    }
+    MAP_ANNO.lastIndex = Math.max(MAP_ANNO.lastIndex, pc);
+  }
+  return f;
+}
+function listEndpoints(fresh) {
+  if (listCache && !fresh && Date.now() - listCache.at < 6e4) return listCache.eps;
+  const eps = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const [name, paths] of sources()) {
+    if (!CTRL_NAME.test(name)) continue;
+    for (const p of paths) {
+      if (!p.includes(`${sep2}src${sep2}`)) continue;
+      seen.add(p);
+      const f = indexFile2(p);
+      if (f) eps.push(...f.eps);
+    }
+  }
+  for (const p of [...files2.keys()]) if (!seen.has(p)) files2.delete(p);
+  listCache = { at: Date.now(), eps };
+  return eps;
+}
+function findEndpoint(key) {
+  const path3 = key.split("#")[0];
+  const f = indexFile2(path3);
+  return f?.eps.find((e) => e.key === key) || null;
+}
+var safeDir2 = (p) => {
+  try {
+    return readdirSync4(p);
+  } catch {
+    return [];
+  }
+};
+var safeRead = (p) => {
+  try {
+    return readFileSync4(p, "utf8");
+  } catch {
+    return "";
+  }
+};
+function baseUrls(roots, project) {
+  const out = [];
+  const add = (u) => {
+    if (!out.includes(u)) out.push(u);
+  };
+  const h = homedir2();
+  const caches = platform3() === "darwin" ? [join4(h, "Library/Caches/JetBrains")] : platform3() === "win32" ? [join4(process.env.LOCALAPPDATA || join4(h, "AppData/Local"), "JetBrains")] : [join4(h, ".cache/JetBrains")];
+  for (const c of caches) for (const ide of safeDir2(c)) for (const id of safeDir2(join4(c, ide, "tomcat"))) {
+    const base = join4(c, ide, "tomcat", id);
+    const ctxDir = join4(base, "conf/Catalina/localhost");
+    for (const x of safeDir2(ctxDir)) {
+      if (!x.endsWith(".xml")) continue;
+      const m = /docBase="([^"]+)"/.exec(safeRead(join4(ctxDir, x)));
+      if (!m || projectOf(m[1]) !== project) continue;
+      const port = /<Connector[^>]*\bport="(\d+)"[^>]*protocol="HTTP/i.exec(safeRead(join4(base, "conf/server.xml")))?.[1] || /<Connector[^>]*\bport="(\d+)"/.exec(safeRead(join4(base, "conf/server.xml")))?.[1] || "8080";
+      const ctx = x === "ROOT.xml" ? "" : "/" + basename3(x, ".xml").replace(/#/g, "/");
+      add(`http://localhost:${port}${ctx}`);
+    }
+  }
+  for (const r of roots) {
+    const pr = join4(r, project);
+    const walk = (d, depth) => {
+      for (const n of safeDir2(d)) {
+        if (n.startsWith(".") || ["node_modules", "target", "build", "out", "dist"].includes(n)) continue;
+        const p = join4(d, n);
+        if (/^application(-(local|dev))?\.(properties|ya?ml)$/.test(n)) {
+          const t = safeRead(p);
+          const port = /server\.port\s*[=:]\s*(\d+)/.exec(t)?.[1] || /^server:\s*\n(?:\s+.*\n)*?\s+port:\s*(\d+)/m.exec(t)?.[1];
+          const ctx = /server\.servlet\.context-path\s*[=:]\s*(\S+)/.exec(t)?.[1] || /context-path:\s*(\S+)/.exec(t)?.[1] || "";
+          if (port && port !== "443") add(`http://localhost:${port}${ctx === "/" ? "" : ctx.replace(/\/$/, "")}`);
+          continue;
+        }
+        if (depth < 6) {
+          try {
+            if (statSync4(p).isDirectory()) walk(p, depth + 1);
+          } catch {
+          }
+        }
+      }
+    };
+    if (project) walk(pr, 0);
+  }
+  add("http://localhost:8080");
+  return out;
+}
+var jar = /* @__PURE__ */ new Map();
+function cookies(origin) {
+  return jar.get(origin)?.size || 0;
+}
+function clearCookies(origin) {
+  jar.delete(origin);
+}
+function loadJar(origin, v) {
+  if (v && !jar.has(origin)) jar.set(origin, new Map(Object.entries(v)));
+}
+function jarOf(origin) {
+  return Object.fromEntries(jar.get(origin) || []);
+}
+var LOCAL = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|::1|0\.0\.0\.0|[\w-]+\.localhost)$/i;
+function hostAllowed(url, devHosts) {
+  return LOCAL.test(url.hostname) || devHosts.map((h) => h.toLowerCase()).includes(url.hostname.toLowerCase());
+}
+function uploadFile(raw) {
+  const p = String(raw || "").trim().replace(/^["']|["']$/g, "").replace(/^~(?=$|\/)/, homedir2());
+  if (!p.startsWith("/") && !/^[A-Za-z]:[\\/]/.test(p)) throw new Error(`\uD30C\uC77C \uACBD\uB85C\uB294 \uC804\uCCB4 \uACBD\uB85C\uB85C (/ \uB610\uB294 ~ \uB85C \uC2DC\uC791): ${raw}`);
+  if (SECRET.test(p)) throw new Error("\uC5F4\uC1E0\xB7\uBE44\uBC00 \uD30C\uC77C\uC740 \uBCF4\uB0B4\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4");
+  let st;
+  try {
+    st = statSync4(p);
+  } catch {
+    throw new Error(`\uD30C\uC77C\uC774 \uC5C6\uC2B5\uB2C8\uB2E4: ${p}`);
+  }
+  if (!st.isFile()) throw new Error(`\uC77C\uBC18 \uD30C\uC77C\uC774 \uC544\uB2D9\uB2C8\uB2E4: ${p}`);
+  if (st.size > 50 * 1024 * 1024) throw new Error(`50MB \uB118\uB294 \uD30C\uC77C\uC740 \uBCF4\uB0B4\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4: ${basename3(p)}`);
+  return { path: p, size: st.size };
+}
+async function send(o) {
+  const u = new URL(o.url);
+  const origin = u.origin;
+  const h = { ...o.headers };
+  let payload = o.body;
+  if (o.files && Object.keys(o.files).length) {
+    const fd = new FormData();
+    for (const [k, v] of Object.entries(o.form || {})) fd.append(k, v);
+    for (const [k, raw] of Object.entries(o.files)) {
+      const f = uploadFile(raw);
+      fd.append(k, new Blob([readFileSync4(f.path)]), basename3(f.path));
+    }
+    for (const k of Object.keys(h)) if (k.toLowerCase() === "content-type") delete h[k];
+    payload = fd;
+  }
+  const c = jar.get(origin);
+  if (c?.size && !Object.keys(h).some((k) => k.toLowerCase() === "cookie")) h.Cookie = [...c].map(([k, v]) => `${k}=${v}`).join("; ");
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), 6e4);
+  const t0 = Date.now();
+  let r;
+  try {
+    r = await fetch(u, { method: o.method, headers: h, body: o.method === "GET" || o.method === "HEAD" ? void 0 : payload, redirect: "manual", signal: ac.signal });
+  } catch (e) {
+    throw new Error(ac.signal.aborted ? "60\uCD08 \uC548\uC5D0 \uB2F5\uC774 \uC5C6\uC74C" : `\uC5F0\uACB0 \uC2E4\uD328 \u2014 \uC11C\uBC84\uAC00 \uCF1C\uC838 \uC788\uB098\uC694? (${e?.cause?.code || e.message})`);
+  } finally {
+    clearTimeout(t);
+  }
+  const sc = r.headers.getSetCookie?.();
+  for (const line of sc || []) {
+    const m = /^\s*([^=;\s]+)=([^;]*)/.exec(line);
+    if (!m) continue;
+    if (!jar.has(origin)) jar.set(origin, /* @__PURE__ */ new Map());
+    if (/max-age=0|expires=Thu, 01 Jan 1970/i.test(line)) jar.get(origin).delete(m[1]);
+    else jar.get(origin).set(m[1], m[2]);
+  }
+  const buf = Buffer.from(await r.arrayBuffer());
+  const ms = Date.now() - t0;
+  const ct = r.headers.get("content-type") || "";
+  const LIMIT = 4e5;
+  const textual = /json|text|xml|javascript|html|csv/.test(ct) || !ct;
+  let body = textual ? buf.subarray(0, LIMIT).toString("utf8") : `<${ct || "\uBC14\uC774\uB108\uB9AC"} ${buf.length.toLocaleString()}\uBC14\uC774\uD2B8>`;
+  let json = false;
+  if (/json/.test(ct) && buf.length <= LIMIT) {
+    try {
+      body = JSON.stringify(JSON.parse(body), null, 2);
+      json = true;
+    } catch {
+    }
+  }
+  const headers = {};
+  r.headers.forEach((v, k) => {
+    headers[k] = k === "set-cookie" ? "(\uC800\uC7A5\uD568)" : v;
+  });
+  return { status: r.status, statusText: r.statusText, ms, headers, body, json, size: buf.length, cut: textual && buf.length > LIMIT, ...r.headers.get("location") ? { location: r.headers.get("location") } : {} };
+}
+
+// src/worker.ts
 var D = globalThis.SqlDialect;
-var DEFAULTS = { roots: [join2(homedir(), "IdeaProjects")], devHosts: DEFAULT_DEV_HOSTS };
+var DEFAULTS = { roots: [join5(homedir3(), "IdeaProjects")], devHosts: DEFAULT_DEV_HOSTS, logPaths: [] };
 var MAX_ROWS = 1e3;
 var CELL_MAX = 1e3;
 var RESULT_BYTES = 6e5;
@@ -140498,12 +142211,15 @@ async function loadSettings(orca) {
     const v = await orca.storage.get("settings");
     settings = {
       roots: Array.isArray(v?.roots) && v.roots.length ? v.roots.map(String) : DEFAULTS.roots,
-      devHosts: Array.isArray(v?.devHosts) ? v.devHosts.map(String) : DEFAULTS.devHosts
+      devHosts: Array.isArray(v?.devHosts) ? v.devHosts.map(String) : DEFAULTS.devHosts,
+      logPaths: Array.isArray(v?.logPaths) ? v.logPaths.map(String) : []
     };
   } catch {
     settings = DEFAULTS;
   }
   setDevHosts(settings.devHosts);
+  setRoots(settings.roots);
+  setLogRoots(settings.roots, settings.logPaths || []);
 }
 async function open2(orca, id) {
   const c = conns().find((x) => x.id === id);
@@ -140522,18 +142238,30 @@ var DBEAVER_DRIVER = {
   cubrid: "cubrid_jdbc"
 };
 function dbeaverPath() {
-  for (const base of ["/Applications", join2(homedir(), "Applications")]) {
-    const p = join2(base, "DBeaver.app/Contents/MacOS/dbeaver");
+  for (const base of ["/Applications", join5(homedir3(), "Applications")]) {
+    const p = join5(base, "DBeaver.app/Contents/MacOS/dbeaver");
     if (existsSync(p)) return p;
   }
   return null;
 }
 var PLUGIN_KEY = process.env.DB_VIEWER_PLUGIN_KEY || "local.db-viewer";
 function orcaCli() {
-  for (const p of [process.env.ORCA_CLI_COMMAND, "/Applications/Orca.app/Contents/Resources/bin/orca", join2(homedir(), "Applications/Orca.app/Contents/Resources/bin/orca"), "/usr/local/bin/orca", "/opt/homebrew/bin/orca"]) {
+  for (const p of [process.env.ORCA_CLI_COMMAND, "/Applications/Orca.app/Contents/Resources/bin/orca", join5(homedir3(), "Applications/Orca.app/Contents/Resources/bin/orca"), "/usr/local/bin/orca", "/opt/homebrew/bin/orca"]) {
     if (p && existsSync(p)) return p;
   }
   return null;
+}
+function openInOrca(path3, line) {
+  const cli = orcaCli();
+  if (!cli) return Promise.resolve({ ok: false, error: "Orca \uBA85\uB839(orca)\uC744 \uCC3E\uC9C0 \uBABB\uD568" });
+  return new Promise((res) => {
+    const p = spawn2(cli, ["file", "open", path3, "--line", String(line), "--focus", "--json"], { cwd: dirname2(path3), stdio: ["ignore", "pipe", "pipe"] });
+    let out = "";
+    p.stdout.on("data", (d) => out += d);
+    p.stderr.on("data", (d) => out += d);
+    p.on("close", (code) => res(code === 0 ? { ok: true } : { ok: false, error: "\uD30C\uC77C\uC744 \uC5F4\uC9C0 \uBABB\uD568 \u2014 \uC774 \uD504\uB85C\uC81D\uD2B8\uAC00 Orca \uC5D0 \uCD94\uAC00\uB3FC \uC788\uC5B4\uC57C \uD569\uB2C8\uB2E4. " + out.replace(/\s+/g, " ").slice(0, 200) }));
+    p.on("error", (e) => res({ ok: false, error: String(e) }));
+  });
 }
 function jdbcUrl(c) {
   const hp = `${c.host}:${c.port}`;
@@ -140574,7 +142302,7 @@ function activate(orca) {
   handle("db.settings", async ({ set }) => {
     if (set) {
       const clean = (a, n) => Array.isArray(a) ? a.map((x) => String(x).trim()).filter(Boolean).slice(0, n) : [];
-      const next = { roots: clean(set.roots, 20), devHosts: clean(set.devHosts, 50) };
+      const next = { roots: clean(set.roots, 20), devHosts: clean(set.devHosts, 50), logPaths: clean(set.logPaths, 30) };
       if (!next.roots.length) next.roots = DEFAULTS.roots;
       await orca.storage.set("settings", next);
       await loadSettings(orca);
@@ -140715,12 +142443,12 @@ function activate(orca) {
   });
   handle("db.newSheet", async ({ conn }) => {
     try {
-      const dir = join2(homedir(), "DB\uC6CC\uD06C\uC2DC\uD2B8");
+      const dir = join5(homedir3(), "DB\uC6CC\uD06C\uC2DC\uD2B8");
       mkdirSync(dir, { recursive: true });
-      const used = new Set(readdirSync2(dir).map((f) => (f.match(/^쿼리 (\d+)\.dbsql$/) || [])[1]).filter(Boolean).map(Number));
+      const used = new Set(readdirSync5(dir).map((f) => (f.match(/^쿼리 (\d+)\.dbsql$/) || [])[1]).filter(Boolean).map(Number));
       let n = 1;
       while (used.has(n)) n++;
-      const name = `\uCFFC\uB9AC ${n}.dbsql`, file = join2(dir, name);
+      const name = `\uCFFC\uB9AC ${n}.dbsql`, file = join5(dir, name);
       const id = conns().some((c) => c.id === conn) ? String(conn) : "";
       writeFileSync(file, `-- db-viewer: ${id} (DB \uBCF4\uAE30 \uC6CC\uD06C\uC2DC\uD2B8 \u2014 \uC774 \uC904\uC740 \uC811\uC18D \uC815\uBCF4)
 SELECT 1;
@@ -140787,6 +142515,157 @@ SELECT 1;
     } finally {
       await h?.db.close();
     }
+  });
+  handle("mb.list", async ({ project, q, fresh }) => {
+    const all = listStatements(settings.roots, !!fresh);
+    const words = String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
+    const projects = [...new Set(all.map((s) => s.project))].sort();
+    const hit = all.filter((s) => (!project || s.project === project) && words.every((w) => `${s.ns}.${s.id} ${s.file}`.toLowerCase().includes(w)));
+    const w0 = words[0] || "";
+    hit.sort((a, b) => +b.id.toLowerCase().startsWith(w0) - +a.id.toLowerCase().startsWith(w0) || a.ns.localeCompare(b.ns) || a.line - b.line);
+    return { total: hit.length, all: all.length, projects, items: hit.slice(0, 300) };
+  });
+  handle("mb.get", async ({ key }) => {
+    const r = getStatement(String(key || ""));
+    return r ? { ok: true, ...r } : { ok: false, error: "\uBB38\uC7A5\uC744 \uCC3E\uC9C0 \uBABB\uD568 (\uD30C\uC77C\uC774 \uBC14\uB00C\uC5C8\uC73C\uBA74 \uBAA9\uB85D\uC744 \uC0C8\uB85C\uACE0\uCE68)" };
+  });
+  handle("mb.build", async ({ key, values, dialect }) => {
+    try {
+      const r = buildStatement(String(key || ""), values && typeof values === "object" ? values : {}, String(dialect || "mariadb"));
+      return r ? { ok: true, ...r } : { ok: false, error: "\uBB38\uC7A5\uC744 \uCC3E\uC9C0 \uBABB\uD568" };
+    } catch (e) {
+      return { ok: false, error: msg(e) };
+    }
+  });
+  handle("mb.open", async ({ key }) => {
+    const r = getStatement(String(key || ""));
+    if (!r) return { ok: false, error: "\uBB38\uC7A5\uC744 \uCC3E\uC9C0 \uBABB\uD568" };
+    return openInOrca(String(key).slice(0, String(key).lastIndexOf("#")), r.stmt.line);
+  });
+  handle("mb.find", async ({ name }) => {
+    const n = String(name || ""), dot = n.lastIndexOf(".");
+    const all = listStatements(settings.roots, false);
+    const s = all.find((x) => x.ns === n.slice(0, dot) && x.id === n.slice(dot + 1));
+    return { key: s ? s.key : null };
+  });
+  handle("log.files", async ({ fresh }) => ({ files: listLogs(!!fresh).slice(0, 400) }));
+  const addLogPath = async (raw) => {
+    const c = checkPath(raw);
+    if (!c.ok) return c;
+    settings.logPaths = [c.path, ...(settings.logPaths || []).filter((x) => x !== c.path)].slice(0, 30);
+    await orca.storage.set("settings", settings);
+    setLogRoots(settings.roots, settings.logPaths);
+    const files3 = listLogs(true);
+    const pick = c.dir ? files3.filter((f) => f.custom === c.path).sort((a, b) => b.mtime - a.mtime)[0] : files3.find((f) => f.path === c.path);
+    if (c.dir && !pick) return { ok: true, path: "", note: "\uD3F4\uB354\uB97C \uB354\uD588\uC9C0\uB9CC \uB85C\uADF8 \uD30C\uC77C(.log\xB7.out\xB7.txt\xB7.gz)\uC774 \uC5C6\uC2B5\uB2C8\uB2E4" };
+    return { ok: true, path: pick ? pick.path : c.path };
+  };
+  handle("log.add", async ({ path: path3 }) => addLogPath(String(path3 || "")));
+  handle("log.pick", async ({ folder }) => {
+    if (process.platform !== "darwin") return { ok: false, error: "\uC774 \uCEF4\uD4E8\uD130\uC5D0\uC120 \uACE0\uB974\uAE30 \uCC3D\uC744 \uBABB \uB744\uC6C1\uB2C8\uB2E4 \u2014 \uACBD\uB85C\uB97C \uC9C1\uC811 \uC801\uC5B4 \uC8FC\uC138\uC694" };
+    const script = folder ? 'POSIX path of (choose folder with prompt "\uB85C\uADF8 \uD3F4\uB354 \uACE0\uB974\uAE30")' : 'POSIX path of (choose file with prompt "\uB85C\uADF8 \uD30C\uC77C \uACE0\uB974\uAE30")';
+    const out = await new Promise((res) => {
+      const p = spawn2("/usr/bin/osascript", ["-e", "activate", "-e", script], { stdio: ["ignore", "pipe", "pipe"] });
+      let text = "";
+      p.stdout.on("data", (d) => text += d);
+      p.stderr.on("data", (d) => text += d);
+      p.on("close", (code) => res({ code: code ?? 1, text }));
+      p.on("error", (e) => res({ code: 1, text: String(e) }));
+    });
+    if (out.code !== 0) return /-128/.test(out.text) ? { ok: false, cancel: true } : { ok: false, error: "\uACE0\uB974\uAE30 \uCC3D\uC744 \uBABB \uB744\uC6C0: " + out.text.trim().slice(0, 150) };
+    return addLogPath(out.text.trim());
+  });
+  handle("log.remove", async ({ path: path3 }) => {
+    settings.logPaths = (settings.logPaths || []).filter((x) => x !== String(path3));
+    await orca.storage.set("settings", settings);
+    setLogRoots(settings.roots, settings.logPaths);
+    return { ok: true };
+  });
+  handle("api.list", async ({ project, q, fresh }) => {
+    const all = listEndpoints(!!fresh);
+    const words = String(q || "").toLowerCase().split(/\s+/).filter(Boolean);
+    const projects = [...new Set(all.map((e) => e.project))].filter(Boolean).sort();
+    const hit = all.filter((e) => (!project || e.project === project) && words.every((w) => `${e.method} ${e.path} ${e.cls}.${e.fn}`.toLowerCase().includes(w)));
+    hit.sort((a, b) => a.path.localeCompare(b.path) || a.method.localeCompare(b.method));
+    return { total: hit.length, all: all.length, projects, items: hit.slice(0, 300).map(({ key, method, path: path3, project: project2, cls, fn, line }) => ({ key, method, path: path3, project: project2, cls, fn, line })) };
+  });
+  handle("api.get", async ({ key }) => {
+    const e = findEndpoint(String(key || ""));
+    return e ? { ok: true, ep: e, bases: baseUrls(settings.roots, e.project) } : { ok: false, error: "\uC5D4\uB4DC\uD3EC\uC778\uD2B8\uB97C \uCC3E\uC9C0 \uBABB\uD568 (\uD30C\uC77C\uC774 \uBC14\uB00C\uC5C8\uC73C\uBA74 \uBAA9\uB85D\uC744 \uC0C8\uB85C\uACE0\uCE68)" };
+  });
+  handle("api.open", async ({ key }) => {
+    const e = findEndpoint(String(key || ""));
+    return e ? openInOrca(e.file, e.line) : { ok: false, error: "\uC5D4\uB4DC\uD3EC\uC778\uD2B8\uB97C \uCC3E\uC9C0 \uBABB\uD568" };
+  });
+  handle("api.pickFile", async () => {
+    if (process.platform !== "darwin") return { ok: false, error: "\uC774 \uCEF4\uD4E8\uD130\uC5D0\uC120 \uACE0\uB974\uAE30 \uCC3D\uC744 \uBABB \uB744\uC6C1\uB2C8\uB2E4 \u2014 \uACBD\uB85C\uB97C \uC9C1\uC811 \uC801\uC5B4 \uC8FC\uC138\uC694" };
+    const out = await new Promise((res) => {
+      const p = spawn2("/usr/bin/osascript", ["-e", "activate", "-e", 'POSIX path of (choose file with prompt "\uBCF4\uB0BC \uD30C\uC77C \uACE0\uB974\uAE30")'], { stdio: ["ignore", "pipe", "pipe"] });
+      let text = "";
+      p.stdout.on("data", (d) => text += d);
+      p.stderr.on("data", (d) => text += d);
+      p.on("close", (code) => res({ code: code ?? 1, text }));
+      p.on("error", (e) => res({ code: 1, text: String(e) }));
+    });
+    if (out.code !== 0) return /-128/.test(out.text) ? { ok: false, cancel: true } : { ok: false, error: "\uACE0\uB974\uAE30 \uCC3D\uC744 \uBABB \uB744\uC6C0: " + out.text.trim().slice(0, 150) };
+    return { ok: true, path: out.text.trim() };
+  });
+  handle("api.send", async ({ url, method, headers, body, form, files: files3 }) => {
+    let u;
+    try {
+      u = new URL(String(url));
+    } catch {
+      return { ok: false, error: "\uC8FC\uC18C\uAC00 \uC62C\uBC14\uB974\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4" };
+    }
+    if (!/^https?:$/.test(u.protocol)) return { ok: false, error: "http\xB7https \uB9CC \uBCF4\uB0BC \uC218 \uC788\uC2B5\uB2C8\uB2E4" };
+    if (!hostAllowed(u, settings.devHosts)) return { ok: false, error: `${u.hostname} \uC5D0\uB294 \uBCF4\uB0B4\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4 \u2014 \uB0B4 \uCEF4\uD4E8\uD130(localhost)\uC640 \u2699 \uC124\uC815\uC758 \uAC1C\uBC1C \uC8FC\uC18C\uB9CC \uB429\uB2C8\uB2E4` };
+    const m = String(method || "GET").toUpperCase();
+    if (!/^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)$/.test(m)) return { ok: false, error: "\uBAA8\uB974\uB294 \uBA54\uC11C\uB4DC" };
+    loadJar(u.origin, await orca.secrets.get("jar:" + u.origin).then((v) => v ? JSON.parse(v) : null).catch(() => null));
+    try {
+      const obj = (x) => x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, String(v)])) : void 0;
+      const r = await send({ url: u.toString(), method: m, headers: obj(headers) || {}, body: body == null ? void 0 : String(body), form: obj(form), files: obj(files3) });
+      await orca.secrets.set("jar:" + u.origin, JSON.stringify(jarOf(u.origin))).catch(() => {
+      });
+      return { ok: true, ...r, cookies: cookies(u.origin) };
+    } catch (e) {
+      return { ok: false, error: msg(e) };
+    }
+  });
+  handle("api.cookies", async ({ origin, clear }) => {
+    const o = String(origin || "");
+    loadJar(o, await orca.secrets.get("jar:" + o).then((v) => v ? JSON.parse(v) : null).catch(() => null));
+    if (clear) {
+      clearCookies(o);
+      await orca.secrets.set("jar:" + o, "{}").catch(() => {
+      });
+    }
+    return { count: cookies(o) };
+  });
+  handle("log.view", async ({ path: path3, levels, q, limit, groups: groups2 }) => {
+    try {
+      const p = String(path3 || "");
+      if (groups2) {
+        const v = view(p, { limit: 50 }), es = parse(p).entries;
+        return { ok: true, ...v, entries: [], groups: groups(parse(p)).slice(0, 300).map((g) => ({ ...g, ts: es[g.last].ts, firstTs: es[g.first].ts })) };
+      }
+      return { ok: true, ...view(p, { levels: Array.isArray(levels) ? levels.map(String) : [], q: String(q || ""), limit: Number(limit) || 500 }) };
+    } catch (e) {
+      return { ok: false, error: msg(e) };
+    }
+  });
+  handle("log.entry", async ({ path: path3, i, project }) => {
+    try {
+      const d = detail(String(path3 || ""), Number(i), String(project || ""));
+      return d ? { ok: true, ...d } : { ok: false, error: "\uD56D\uBAA9\uC744 \uCC3E\uC9C0 \uBABB\uD568 \u2014 \uD30C\uC77C\uC774 \uBC14\uB00C\uC5C8\uC73C\uBA74 \uC0C8\uB85C\uACE0\uCE68" };
+    } catch (e) {
+      return { ok: false, error: msg(e) };
+    }
+  });
+  handle("log.open", async ({ path: path3, line }) => {
+    const p = String(path3 || "");
+    if (!inRoots(p) || !/\.(java|kt|groovy|scala|xml)$/.test(p) || !existsSync(p)) return { ok: false, error: "\uD504\uB85C\uC81D\uD2B8 \uD3F4\uB354 \uC548\uC758 \uC18C\uC2A4 \uD30C\uC77C\uB9CC \uC5F4 \uC218 \uC788\uC2B5\uB2C8\uB2E4" };
+    return openInOrca(p, Math.max(1, Number(line) || 1));
   });
 }
 export {

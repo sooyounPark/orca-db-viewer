@@ -12,6 +12,10 @@ import './dialect.js'
 import { scan, publicProfile, setDevHosts, DEFAULT_DEV_HOSTS, type Conn } from './profiles'
 import { connect, fmtDate, type Driver } from './drivers'
 import type { ColumnInfo, QueryAnswer, Settings, TableInfo } from './protocol'
+import { listStatements, getStatement, buildStatement, setRoots } from './mybatis'
+import { dirname } from 'node:path'
+import { listEndpoints, findEndpoint, baseUrls, send as apiSend, hostAllowed, cookies as apiCookies, clearCookies, loadJar, jarOf } from './api'
+import { listLogs, checkPath, setLogRoots, view as logView, groups as logGroups, parse as logParse, detail as logDetail, inRoots } from './logs'
 
 const D = (globalThis as any).SqlDialect as {
   verb(sql: string, d?: string): { read: boolean; verb: string }
@@ -21,7 +25,7 @@ const D = (globalThis as any).SqlDialect as {
   fkSql(d: string, table: string): string | null
 }
 
-const DEFAULTS: Settings = { roots: [join(homedir(), 'IdeaProjects')], devHosts: DEFAULT_DEV_HOSTS }
+const DEFAULTS: Settings = { roots: [join(homedir(), 'IdeaProjects')], devHosts: DEFAULT_DEV_HOSTS, logPaths: [] }
 const MAX_ROWS = 1000
 const CELL_MAX = 1000
 const RESULT_BYTES = 600_000          // Orca 응답 한도(1MiB) 아래로
@@ -43,10 +47,13 @@ async function loadSettings(orca: OrcaWorkerApi): Promise<void> {
     const v = (await orca.storage.get('settings')) as Partial<Settings> | null
     settings = {
       roots: Array.isArray(v?.roots) && v!.roots.length ? v!.roots.map(String) : DEFAULTS.roots,
-      devHosts: Array.isArray(v?.devHosts) ? v!.devHosts.map(String) : DEFAULTS.devHosts
+      devHosts: Array.isArray(v?.devHosts) ? v!.devHosts.map(String) : DEFAULTS.devHosts,
+      logPaths: Array.isArray(v?.logPaths) ? v!.logPaths.map(String) : []
     }
   } catch { settings = DEFAULTS }
   setDevHosts(settings.devHosts)
+  setRoots(settings.roots)
+  setLogRoots(settings.roots, settings.logPaths || [])
 }
 
 async function open(orca: OrcaWorkerApi, id: string): Promise<{ c: Conn; db: Driver }> {
@@ -75,6 +82,18 @@ function orcaCli(): string | null {
     if (p && existsSync(p)) return p
   }
   return null
+}
+/** Orca 편집기로 파일의 줄을 연다(그 프로젝트가 Orca 에 추가돼 있어야 함) */
+function openInOrca(path: string, line: number): Promise<{ ok: boolean; error?: string }> {
+  const cli = orcaCli()
+  if (!cli) return Promise.resolve({ ok: false, error: 'Orca 명령(orca)을 찾지 못함' })
+  return new Promise((res) => {
+    const p = spawn(cli, ['file', 'open', path, '--line', String(line), '--focus', '--json'], { cwd: dirname(path), stdio: ['ignore', 'pipe', 'pipe'] })
+    let out = ''
+    p.stdout.on('data', (d) => (out += d)); p.stderr.on('data', (d) => (out += d))
+    p.on('close', (code) => res(code === 0 ? { ok: true } : { ok: false, error: '파일을 열지 못함 — 이 프로젝트가 Orca 에 추가돼 있어야 합니다. ' + out.replace(/\s+/g, ' ').slice(0, 200) }))
+    p.on('error', (e) => res({ ok: false, error: String(e) }))
+  })
 }
 function jdbcUrl(c: Conn): string {
   const hp = `${c.host}:${c.port}`
@@ -112,7 +131,7 @@ export default function activate(orca: OrcaWorkerApi): void {
   handle('db.settings', async ({ set }) => {
     if (set) {
       const clean = (a: unknown, n: number) => (Array.isArray(a) ? a.map((x) => String(x).trim()).filter(Boolean).slice(0, n) : [])
-      const next: Settings = { roots: clean(set.roots, 20), devHosts: clean(set.devHosts, 50) }
+      const next: Settings = { roots: clean(set.roots, 20), devHosts: clean(set.devHosts, 50), logPaths: clean(set.logPaths, 30) }
       if (!next.roots.length) next.roots = DEFAULTS.roots
       await orca.storage.set('settings', next as any)
       await loadSettings(orca)
@@ -288,5 +307,142 @@ export default function activate(orca: OrcaWorkerApi): void {
       const affected = await h.db.write(sql)
       return { ok: true, result: { columns: [], rows: [], truncated: false, affected, ms: Date.now() - t0, note: affected < 0 ? `${v.verb} 완료` : `${v.verb} 완료 · ${affected}행 바뀜` } }
     } catch (e) { return { ok: false, error: msg(e) } } finally { await h?.db.close() }
+  })
+
+  // ── MyBatis 매퍼: 목록(서버에서 걸러 300개까지), 문장·파라미터, SQL 조립, 원본 열기 ──
+  handle('mb.list', async ({ project, q, fresh }) => {
+    const all = listStatements(settings.roots, !!fresh)
+    const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean)
+    const projects = [...new Set(all.map((s) => s.project))].sort()
+    const hit = all.filter((s) => (!project || s.project === project) && words.every((w) => `${s.ns}.${s.id} ${s.file}`.toLowerCase().includes(w)))
+    // 이름이 검색어로 시작하는 것 먼저, 그다음 id 짧은 순
+    const w0 = words[0] || ''
+    hit.sort((a, b) => (+b.id.toLowerCase().startsWith(w0) - +a.id.toLowerCase().startsWith(w0)) || a.ns.localeCompare(b.ns) || a.line - b.line)
+    return { total: hit.length, all: all.length, projects, items: hit.slice(0, 300) }
+  })
+  handle('mb.get', async ({ key }) => {
+    const r = getStatement(String(key || ''))
+    return r ? { ok: true, ...r } : { ok: false, error: '문장을 찾지 못함 (파일이 바뀌었으면 목록을 새로고침)' }
+  })
+  handle('mb.build', async ({ key, values, dialect }) => {
+    try {
+      const r = buildStatement(String(key || ''), values && typeof values === 'object' ? values : {}, String(dialect || 'mariadb'))
+      return r ? { ok: true, ...r } : { ok: false, error: '문장을 찾지 못함' }
+    } catch (e) { return { ok: false, error: msg(e) } }
+  })
+  handle('mb.open', async ({ key }) => {
+    const r = getStatement(String(key || ''))
+    if (!r) return { ok: false, error: '문장을 찾지 못함' }
+    return openInOrca(String(key).slice(0, String(key).lastIndexOf('#')), r.stmt.line)
+  })
+  handle('mb.find', async ({ name }) => {
+    const n = String(name || ''), dot = n.lastIndexOf('.')
+    const all = listStatements(settings.roots, false)
+    const s = all.find((x) => x.ns === n.slice(0, dot) && x.id === n.slice(dot + 1))
+    return { key: s ? s.key : null }
+  })
+
+  // ── 로그 보기 ──
+  handle('log.files', async ({ fresh }) => ({ files: listLogs(!!fresh).slice(0, 400) }))
+  // 원하는 로그 파일·폴더: 직접 적거나(add) 맥 파일 고르기 창(pick). 고른 경로는 설정 logPaths 앞에 저장
+  const addLogPath = async (raw: string) => {
+    const c = checkPath(raw)
+    if (!c.ok) return c
+    settings.logPaths = [c.path, ...(settings.logPaths || []).filter((x) => x !== c.path)].slice(0, 30)
+    await orca.storage.set('settings', settings as any)
+    setLogRoots(settings.roots, settings.logPaths)
+    const files = listLogs(true)
+    const pick = c.dir ? files.filter((f) => f.custom === c.path).sort((a, b) => b.mtime - a.mtime)[0] : files.find((f) => f.path === c.path)
+    if (c.dir && !pick) return { ok: true, path: '', note: '폴더를 더했지만 로그 파일(.log·.out·.txt·.gz)이 없습니다' }
+    return { ok: true, path: pick ? pick.path : c.path }
+  }
+  handle('log.add', async ({ path }) => addLogPath(String(path || '')))
+  handle('log.pick', async ({ folder }) => {
+    if (process.platform !== 'darwin') return { ok: false, error: '이 컴퓨터에선 고르기 창을 못 띄웁니다 — 경로를 직접 적어 주세요' }
+    const script = folder ? 'POSIX path of (choose folder with prompt "로그 폴더 고르기")' : 'POSIX path of (choose file with prompt "로그 파일 고르기")'
+    const out: { code: number; text: string } = await new Promise((res) => {
+      const p = spawn('/usr/bin/osascript', ['-e', 'activate', '-e', script], { stdio: ['ignore', 'pipe', 'pipe'] })
+      let text = ''
+      p.stdout.on('data', (d) => (text += d)); p.stderr.on('data', (d) => (text += d))
+      p.on('close', (code) => res({ code: code ?? 1, text })); p.on('error', (e) => res({ code: 1, text: String(e) }))
+    })
+    if (out.code !== 0) return /-128/.test(out.text) ? { ok: false, cancel: true } : { ok: false, error: '고르기 창을 못 띄움: ' + out.text.trim().slice(0, 150) }
+    return addLogPath(out.text.trim())
+  })
+  handle('log.remove', async ({ path }) => {
+    settings.logPaths = (settings.logPaths || []).filter((x) => x !== String(path))
+    await orca.storage.set('settings', settings as any)
+    setLogRoots(settings.roots, settings.logPaths)
+    return { ok: true }
+  })
+  // ── API 호출: 컨트롤러 목록, 서버 주소 추정, 보내기(로컬·개발 주소만), 세션 쿠키 ──
+  handle('api.list', async ({ project, q, fresh }) => {
+    const all = listEndpoints(!!fresh)
+    const words = String(q || '').toLowerCase().split(/\s+/).filter(Boolean)
+    const projects = [...new Set(all.map((e) => e.project))].filter(Boolean).sort()
+    const hit = all.filter((e) => (!project || e.project === project) && words.every((w) => `${e.method} ${e.path} ${e.cls}.${e.fn}`.toLowerCase().includes(w)))
+    hit.sort((a, b) => a.path.localeCompare(b.path) || a.method.localeCompare(b.method))
+    return { total: hit.length, all: all.length, projects, items: hit.slice(0, 300).map(({ key, method, path, project, cls, fn, line }) => ({ key, method, path, project, cls, fn, line })) }
+  })
+  handle('api.get', async ({ key }) => {
+    const e = findEndpoint(String(key || ''))
+    return e ? { ok: true, ep: e, bases: baseUrls(settings.roots, e.project) } : { ok: false, error: '엔드포인트를 찾지 못함 (파일이 바뀌었으면 목록을 새로고침)' }
+  })
+  handle('api.open', async ({ key }) => {
+    const e = findEndpoint(String(key || ''))
+    return e ? openInOrca(e.file, e.line) : { ok: false, error: '엔드포인트를 찾지 못함' }
+  })
+  handle('api.pickFile', async () => {
+    if (process.platform !== 'darwin') return { ok: false, error: '이 컴퓨터에선 고르기 창을 못 띄웁니다 — 경로를 직접 적어 주세요' }
+    const out: { code: number; text: string } = await new Promise((res) => {
+      const p = spawn('/usr/bin/osascript', ['-e', 'activate', '-e', 'POSIX path of (choose file with prompt "보낼 파일 고르기")'], { stdio: ['ignore', 'pipe', 'pipe'] })
+      let text = ''
+      p.stdout.on('data', (d) => (text += d)); p.stderr.on('data', (d) => (text += d))
+      p.on('close', (code) => res({ code: code ?? 1, text })); p.on('error', (e) => res({ code: 1, text: String(e) }))
+    })
+    if (out.code !== 0) return /-128/.test(out.text) ? { ok: false, cancel: true } : { ok: false, error: '고르기 창을 못 띄움: ' + out.text.trim().slice(0, 150) }
+    return { ok: true, path: out.text.trim() }
+  })
+  handle('api.send', async ({ url, method, headers, body, form, files }) => {
+    let u: URL
+    try { u = new URL(String(url)) } catch { return { ok: false, error: '주소가 올바르지 않습니다' } }
+    if (!/^https?:$/.test(u.protocol)) return { ok: false, error: 'http·https 만 보낼 수 있습니다' }
+    if (!hostAllowed(u, settings.devHosts)) return { ok: false, error: `${u.hostname} 에는 보내지 않습니다 — 내 컴퓨터(localhost)와 ⚙ 설정의 개발 주소만 됩니다` }
+    const m = String(method || 'GET').toUpperCase()
+    if (!/^(GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS)$/.test(m)) return { ok: false, error: '모르는 메서드' }
+    loadJar(u.origin, (await orca.secrets.get('jar:' + u.origin).then((v) => (v ? JSON.parse(v) : null)).catch(() => null)))
+    try {
+      const obj = (x: unknown) => (x && typeof x === 'object' ? Object.fromEntries(Object.entries(x as Record<string, unknown>).map(([k, v]) => [k, String(v)])) : undefined)
+      const r = await apiSend({ url: u.toString(), method: m, headers: obj(headers) || {}, body: body == null ? undefined : String(body), form: obj(form), files: obj(files) })
+      await orca.secrets.set('jar:' + u.origin, JSON.stringify(jarOf(u.origin))).catch(() => {})
+      return { ok: true, ...r, cookies: apiCookies(u.origin) }
+    } catch (e) { return { ok: false, error: msg(e) } }
+  })
+  handle('api.cookies', async ({ origin, clear }) => {
+    const o = String(origin || '')
+    loadJar(o, (await orca.secrets.get('jar:' + o).then((v) => (v ? JSON.parse(v) : null)).catch(() => null)))
+    if (clear) { clearCookies(o); await orca.secrets.set('jar:' + o, '{}').catch(() => {}) }
+    return { count: apiCookies(o) }
+  })
+  handle('log.view', async ({ path, levels, q, limit, groups }) => {
+    try {
+      const p = String(path || '')
+      if (groups) {
+        const v = logView(p, { limit: 50 }), es = logParse(p).entries
+        return { ok: true, ...v, entries: [], groups: logGroups(logParse(p)).slice(0, 300).map((g) => ({ ...g, ts: es[g.last].ts, firstTs: es[g.first].ts })) }
+      }
+      return { ok: true, ...logView(p, { levels: Array.isArray(levels) ? levels.map(String) : [], q: String(q || ''), limit: Number(limit) || 500 }) }
+    } catch (e) { return { ok: false, error: msg(e) } }
+  })
+  handle('log.entry', async ({ path, i, project }) => {
+    try {
+      const d = logDetail(String(path || ''), Number(i), String(project || ''))
+      return d ? { ok: true, ...d } : { ok: false, error: '항목을 찾지 못함 — 파일이 바뀌었으면 새로고침' }
+    } catch (e) { return { ok: false, error: msg(e) } }
+  })
+  handle('log.open', async ({ path, line }) => {
+    const p = String(path || '')
+    if (!inRoots(p) || !/\.(java|kt|groovy|scala|xml)$/.test(p) || !existsSync(p)) return { ok: false, error: '프로젝트 폴더 안의 소스 파일만 열 수 있습니다' }
+    return openInOrca(p, Math.max(1, Number(line) || 1))
   })
 }

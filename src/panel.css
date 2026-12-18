@@ -108,9 +108,78 @@ header { flex: none; }
 .fk .chip { font-family: var(--orca-font-mono); }
 
 /* 워크시트(편집기 탭): 왼쪽 테이블, 오른쪽 SQL·결과 */
-body.sheet { display: grid; grid-template-columns: minmax(240px, var(--leftW, 360px)) 1fr; grid-template-rows: auto minmax(0, 1fr); column-gap: 12px; }
-body.sheet header { grid-column: 1 / -1; }
-body.sheet .tabs { display: none; }
-body.sheet #tab-tables { grid-column: 1; grid-row: 2; min-height: 0; }
-body.sheet #tab-query { grid-column: 2; grid-row: 2; min-height: 0; }
-body.sheet #sql { height: var(--sqlH, 40vh); }
+body.wide { display: grid; grid-template-columns: minmax(240px, var(--leftW, 360px)) 1fr; grid-template-rows: auto minmax(0, 1fr); column-gap: 12px; }
+body.wide header { grid-column: 1 / -1; }
+body.wide .tabs { grid-column: 1; }
+body.wide .tabs button[data-tab=query] { display: none; }
+body.wide #tab-mapper { grid-column: 1; grid-row: 2; min-height: 0; }
+body.wide #tab-logs { grid-column: 1; grid-row: 2; min-height: 0; }
+body.wide #tab-api { grid-column: 1 / -1; grid-row: 2; min-height: 0; display: grid; grid-template-columns: minmax(240px, var(--leftW, 360px)) 1fr; column-gap: 12px; }
+body.wide #tab-api > .apLeft { min-height: 0; }
+body.wide #apRes { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+body.wide #apRes[hidden] { display: flex !important; visibility: hidden; }
+body.wide .apout { flex: 1; max-height: none; min-height: 0; }
+body.wide #tab-tables { grid-column: 1; grid-row: 2; min-height: 0; }
+body.wide #tab-query { grid-column: 2; grid-row: 2; min-height: 0; }
+body.wide #sql { height: var(--sqlH, 40vh); }
+
+/* 매퍼 */
+select.narrow { flex: 0 1 34%; }
+.mono { font-family: var(--orca-font-mono); word-break: break-all; }
+#tab-mapper { flex: 1; min-height: 0; }
+#mbList { flex: 1; max-height: none; min-height: 60px; }
+#tab-mapper:has(#mbDetail:not([hidden])) #mbList { flex: 0 0 auto; height: var(--mbH, 26vh); }
+#mbDetail { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; overflow: auto; }
+#mbList li .k { font-size: 10px; font-weight: 600; text-transform: uppercase; margin-right: 6px; color: var(--orca-muted-foreground); }
+#mbList li .k.select { color: #3fb950; } #mbList li .k.insert, #mbList li .k.update { color: #d29922; } #mbList li .k.delete { color: var(--orca-destructive); }
+.params { display: grid; grid-template-columns: minmax(80px, max-content) 1fr; gap: 4px 8px; align-items: center; }
+.params label { font-family: var(--orca-font-mono); font-size: 11px; word-break: break-all; }
+.params label .pk { font-size: 10px; color: var(--orca-muted-foreground); margin-left: 4px; font-family: var(--orca-font-sans); }
+.params input.set { border-color: var(--orca-primary); }
+.sqlprev { margin: 0; padding: 8px; border: 1px solid var(--orca-border); border-radius: var(--orca-radius); background: var(--orca-card); font: 12px/1.5 var(--orca-font-mono); white-space: pre-wrap; word-break: break-word; max-height: 40vh; overflow: auto; }
+#mbSql:empty::before { content: '문장을 고르면 여기에 실행할 SQL 이 나옵니다'; color: var(--orca-muted-foreground); }
+
+/* 로그 탭 */
+#tab-logs { flex: 1; min-height: 0; }
+#lgFile { flex: 1; min-width: 0; }
+#lgList { flex: 1; max-height: none; min-height: 60px; }
+#tab-logs:has(#lgDetail:not([hidden])) #lgList { flex: 0 0 auto; height: var(--lgH, 30vh); }
+#lgDetail { display: flex; flex-direction: column; gap: 4px; flex: 1; min-height: 0; }
+#lgList li .t { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#lgList li .ts { color: var(--orca-muted-foreground); margin-right: 6px; }
+#lgList li .lv { font-size: 10px; font-weight: 600; margin-right: 6px; }
+#lgList li .wh, #lgList li .n { color: var(--orca-muted-foreground); }
+#lgList li .cnt { font-weight: 700; margin-right: 6px; }
+#lgList li.lv-error .lv, #lgList li.lv-error .cnt { color: var(--orca-destructive); }
+#lgList li.lv-warn .lv, #lgList li.lv-warn .cnt { color: #d29922; }
+#lgList li.lv-debug .lv, #lgList li.lv-trace .lv { color: var(--orca-muted-foreground); }
+#lgList li.lv-error { box-shadow: inset 2px 0 0 var(--orca-destructive); }
+.seg { display: inline-flex; border: 1px solid var(--orca-border); border-radius: var(--orca-radius); overflow: hidden; flex: 0 0 auto; }
+.seg button { border: 0; border-radius: 0; padding: 2px 8px; font-size: 11px; background: transparent; }
+.seg button + button { border-left: 1px solid var(--orca-border); }
+.seg button.on { background: var(--orca-accent); font-weight: 600; }
+#lgFollow.on { color: #3fb950; border-color: #3fb950; }
+.logtext { flex: 1; min-height: 80px; overflow: auto; font-family: var(--orca-font-mono); font-size: 11px; line-height: 1.45; border: 1px solid var(--orca-border); border-radius: var(--orca-radius); padding: 6px 8px; }
+.logtext .ln { white-space: pre; }
+.logtext .lib { color: var(--orca-muted-foreground); }
+.logtext .cause { color: var(--orca-destructive); white-space: pre-wrap; }
+.logtext .app a { color: var(--orca-primary); text-decoration: underline; cursor: pointer; }
+.logtext details.libs > summary { color: var(--orca-muted-foreground); cursor: pointer; list-style: none; padding-left: 28px; }
+.logtext details.libs > summary::-webkit-details-marker { display: none; }
+#lgPath { flex: 1; min-width: 0; }
+#lgAdd .row { margin-bottom: 4px; }
+
+/* API 탭 */
+#tab-api { flex: 1; min-height: 0; overflow: auto; }
+.apLeft { display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; min-height: 0; }
+#apList { flex: 1; max-height: none; min-height: 60px; }
+#tab-api:has(#apDetail:not([hidden])) #apList { flex: 0 0 auto; height: var(--apH, 24vh); }
+#apDetail { display: flex; flex-direction: column; gap: 5px; overflow: auto; min-height: 0; }
+#apList li .t { font-size: 11px; }
+#apList li .m { display: inline-block; min-width: 46px; font-size: 10px; font-weight: 700; margin-right: 6px; color: var(--orca-muted-foreground); }
+#apList li .m.get { color: #3fb950; } #apList li .m.post { color: #d29922; } #apList li .m.put { color: #58a6ff; } #apList li .m.del { color: var(--orca-destructive); }
+#apBase { flex: 1; min-width: 0; font-family: var(--orca-font-mono); }
+.apurl { flex: 1; min-width: 0; word-break: break-all; color: var(--orca-muted-foreground); }
+#apBody, #apHdr { width: 100%; box-sizing: border-box; font-family: var(--orca-font-mono); font-size: 12px; resize: vertical; }
+.apout { max-height: 45vh; overflow: auto; }
+#apStatus.bad { color: var(--orca-destructive); } #apStatus.warnc { color: #d29922; } #apStatus.okc { color: #3fb950; }
