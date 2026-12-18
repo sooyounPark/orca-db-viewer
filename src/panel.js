@@ -697,7 +697,7 @@ function layoutRects(n, r, out, divs) {
 function applyDock() {
   const dock = $('dock'), t = curTab(), set = PANESETS[t]
   document.querySelectorAll('[data-pane-el]').forEach((p) => { p.style.left = p.style.top = p.style.width = p.style.height = '' })
-  dock.replaceChildren(); DIV = []
+  dock.querySelectorAll('.dsplit').forEach((x) => x.remove()); DIV = []        // 놓을 곳 미리 보기(.dropHint)는 남긴다
   if (!GRID() || !set) return
   const br = document.body.getBoundingClientRect(), dr = dock.getBoundingClientRect()
   const ox = dr.left - br.left, oy = dr.top - br.top
@@ -736,16 +736,20 @@ function dividerDrag(e, bar, dv) {
   const total = span - GAP * (n.c.length - 1)
   if (total <= 0) return
   const s0 = n.s[i], s1 = n.s[i + 1], pair = s0 + s1
-  const minA = minSize(n.c[i], dv.d) / total, minB = minSize(n.c[i + 1], dv.d) / total
+  // 최소 크기 범위. 두 칸 최소 합이 남은 길이보다 크면(좁은 창) 지금 값보다 나빠지는 쪽으로만 막는다 - 비율이 0 이하가 되지 않게
+  const lo = Math.min(minSize(n.c[i], dv.d) / total, s0), hi = Math.max(pair - minSize(n.c[i + 1], dv.d) / total, s0)
   bar.classList.add('drag'); document.body.classList.add(horiz ? 'dragging' : 'dragging-h')
+  let moved = false
   dragFrom(e, bar, (m) => {
     const delta = ((horiz ? m.clientX : m.clientY) - p0) / total
-    const na = Math.max(minA, Math.min(pair - minB, s0 + delta))
+    if (!moved && Math.abs(delta * total) < 2) return
+    moved = true
+    const na = Math.max(lo, Math.min(hi, s0 + delta))
     n.s[i] = na; n.s[i + 1] = pair - na
     applyDock(); DIV.find((x) => x.node === n && x.i === i)?.el.classList.add('drag')
   }, () => {
-    document.body.classList.remove('dragging', 'dragging-h')
-    applyDock(); saveDock(t)
+    document.body.classList.remove('dragging', 'dragging-h'); bar.classList.remove('drag')
+    if (moved) { applyDock(); saveDock(t) }         // 누르기만 했으면 다시 그리지 않는다(경계선 요소가 그대로여야 두 번 누르기가 됨)
   })
 }
 /** 칸 또는 나눔이 차지하는 사각형 */
@@ -805,7 +809,8 @@ document.querySelectorAll('.ph').forEach((ph) => {
         hint.textContent = drop.label; hint.className = 'dropHint ' + drop.kind
         ghost.textContent = ph.textContent + ' → ' + drop.label
       } else { hint.style.display = 'none'; ghost.textContent = ph.textContent }
-    }, (m, ok) => {
+    }, (m) => {
+      const ok = m.type !== 'cancel'                  // 놓기 신호를 놓쳐 버튼이 떼어진 움직임으로 끝나도 놓기로 본다
       ghost?.remove(); hint?.remove(); document.body.classList.remove('moving')
       if (!ghost || !ok || !drop || !drop.kind || drop.kind === 'none') return
       const before = dockOf(t)
