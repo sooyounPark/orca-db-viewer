@@ -12,7 +12,7 @@ orca plugin install sooyounpark.db-viewer
 | | |
 |---|---|
 | **DB** | MySQL · MariaDB · PostgreSQL · Oracle 12c+ · SQL Server · CUBRID — 접속 정보는 `application*.properties` / `*.yml` 에서 자동으로 |
-| **안전 Safety** | 운영 DB 는 조회만(쓰기는 접속 전에 차단), 개발 DB 쓰기는 한 번 더 확인 후 트랜잭션으로. Production is read-only. |
+| **안전 Safety** | 개발 DB 쓰기는 한 번 더 확인 후 트랜잭션으로. 운영 DB 쓰기는 확인창에 DB 이름을 직접 입력해야 실행(버튼 한 번으로는 실행 안 됨). Writes to production run only after you type the database name to confirm. |
 | **매퍼 MyBatis** | 매퍼 XML 문장을 골라 값만 넣으면 실행할 SQL 이 바로 조립된다 (`if`·`choose`·`where`·`foreach`·`include`·`bind`…) |
 | **로그 Logs** | Tomcat·Spring Boot 로그의 에러 모음, 스택트레이스 → 소스 줄, 로그 속 SQL → SQL 칸, MyBatis 오류 → 매퍼 |
 | **API** | 컨트롤러(`@GetMapping`·`@PostMapping`…)를 읽어 목록을 만들고, 값·본문 넣어 localhost 로 보낸다 |
@@ -35,7 +35,7 @@ orca plugin install sooyounpark.db-viewer
 
 - **접속 찾기**: 프로젝트 폴더 아래 `application*.properties` / `*.yml` (또는 `spring-*-application.properties`, `globals*.properties` 등)의
   `….url = jdbc:…` 와 같은 앞부분의 `username` / `password`. 비밀번호가 `ENC(…)` 거나 없으면 패널에서 한 번 넣으면 Orca 비밀 저장소에 암호화해 보관.
-- **운영 판별**: "개발 DB 주소" 목록(⚙ 설정)에 없는 주소는 모두 운영으로 보고 조회만. 운영 설정 파일(prod·real·live 등)도 조회만.
+- **운영 판별**: "개발 DB 주소" 목록(⚙ 설정)에 없는 주소는 모두 운영으로 본다. 운영 설정 파일(prod·real·live 등)도 운영. 운영 쓰기는 DB 이름 입력 확인 후에만(워커가 다시 검사).
 - **SQL**: 커서가 있는 문장만 실행, 자동완성(테이블·별칭.컬럼·키워드), DB 종류·버전에 맞지 않는 문법 경고
   (예: Oracle 11g 의 LIMIT, MySQL 5.7 의 WITH, SQL Server 2016 의 STRING_AGG). 한 번에 최대 1,000행.
 - **여러 문장 실행**: ⇧⌘Enter(「범위 넓히기」)를 누를 때마다 범위가 문장 → 단락(빈 줄) → 절(`-- [1]` 같은 제목 줄) → 전체로 넓어지고,
