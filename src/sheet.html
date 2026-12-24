@@ -16,7 +16,7 @@
       <b>설정</b>
       <label class="small">프로젝트 폴더 (한 줄에 하나) - 이 아래의 application*.properties·*.yml 에서 접속 정보를 찾습니다
         <textarea id="setRoots" rows="3" spellcheck="false"></textarea></label>
-      <label class="small">쓰기를 허용할 개발 DB 주소 (한 줄에 하나) - 여기 없는 주소는 모두 조회만
+      <label class="small">쓰기를 허용할 개발 DB 주소 (한 줄에 하나) - 여기 없는 주소는 모두 운영으로 보고, 쓰기는 DB 이름을 입력해 확인한 뒤에만
         <textarea id="setHosts" rows="3" spellcheck="false"></textarea></label>
       <label class="small">로그 폴더·파일 더하기 (한 줄에 하나) - IDE Tomcat·프로젝트 logs 폴더는 저절로 찾습니다
         <textarea id="setLogs" rows="2" spellcheck="false"></textarea></label>
@@ -81,7 +81,7 @@
       <div id="mbHint" class="muted small">빈칸 = null · <code>''</code> = 빈 글자 · 목록은 쉼표로(A,B) 또는 JSON</div>
       <div id="mbWarn" class="callout warn small" hidden></div>
       <pre id="mbSql" class="sqlprev" aria-label="조립된 SQL"></pre>
-      <div class="row wrap"><button id="mbRun" class="primary" title="조립된 SQL 을 SQL 칸 끝에 붙이고 실행 (운영 DB 는 조회만)">실행 ▶</button><button id="mbInsert">SQL 칸에 넣기</button><button id="mbCopy" class="sm">복사</button><button id="mbClear" class="sm">값 지우기</button></div>
+      <div class="row wrap"><button id="mbRun" class="primary" title="조립된 SQL 을 SQL 칸 끝에 붙이고 실행 (운영 DB 쓰기는 DB 이름 확인 후)">실행 ▶</button><button id="mbInsert">SQL 칸에 넣기</button><button id="mbCopy" class="sm">복사</button><button id="mbClear" class="sm">값 지우기</button></div>
       <details id="mbRawBox"><summary class="small">원본 XML</summary><pre id="mbRaw" class="sqlprev"></pre></details>
     </div>
     </div>
@@ -156,7 +156,7 @@
     <div class="ph" data-pane="sql" title="끌어서 다른 칸 가장자리에 놓으면 그쪽으로 나눠 들어가고, 가운데에 놓으면 자리를 바꿔요 · 두 번 누르면 처음 배치로">SQL 입력</div>
     <textarea id="sql" rows="14" spellcheck="false" placeholder="SQL 입력. 커서가 있는 문장만 실행돼요 (⌘Enter)"></textarea>
     <div class="row between">
-      <span class="row"><button id="run" class="primary" title="선택한 부분(문장이 여럿이면 차례로), 없으면 커서가 있는 문장(; 기준)을 실행 - ⌘/Ctrl+Enter">실행 ▶</button><button id="runBlock" title="누를 때마다 실행 범위를 문장 → 단락(빈 줄) → 절(-- [1] 같은 제목 줄) → 전체로 넓혀 선택. 실행은 ⌘Enter 또는 실행 ▶ - ⇧⌘/Ctrl+Shift+Enter">범위 넓히기</button><span id="roBadge" class="badge prod" hidden>운영 DB 조회만</span></span>
+      <span class="row"><button id="run" class="primary" title="선택한 부분(문장이 여럿이면 차례로), 없으면 커서가 있는 문장(; 기준)을 실행 - ⌘/Ctrl+Enter">실행 ▶</button><button id="runBlock" title="누를 때마다 실행 범위를 문장 → 단락(빈 줄) → 절(-- [1] 같은 제목 줄) → 전체로 넓혀 선택. 실행은 ⌘Enter 또는 실행 ▶ - ⇧⌘/Ctrl+Shift+Enter">범위 넓히기</button><span id="roBadge" class="badge prod" hidden>운영 DB · 쓰기는 이름 확인 후</span></span>
       <span class="row"><span id="qStatus" class="muted small"></span><span class="muted small keys" title="⇧⌘Enter: 실행 범위를 문장, 단락, 절, 전체 순으로 넓히기 · Ctrl+Space: 자동완성">⇧⌘Enter 범위 · Ctrl+Space 자동완성</span></span>
     </div>
     <div id="acStatus" class="muted small"></div>
@@ -164,6 +164,7 @@
     <div id="confirm" class="callout warn" hidden>
       <div id="cTitle"></div>
       <div id="cWhere" class="muted small"></div>
+      <div id="cAckRow" class="row" hidden><input id="cAck" type="text" autocomplete="off" spellcheck="false" placeholder=""></div>
       <div class="row"><button id="cYes" class="danger">실행</button><button id="cNo">취소</button></div>
     </div>
     <div id="qErr" class="callout bad" hidden></div>

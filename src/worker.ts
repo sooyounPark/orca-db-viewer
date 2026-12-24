@@ -1,6 +1,6 @@
 // DB 보기 워커. 설정 파일에서 접속 정보를 읽어 DB 에 붙는다.
 // 지원: MariaDB·MySQL·PostgreSQL·Oracle·SQL Server·CUBRID
-// - 운영(prod) 접속: 조회 문장만, 읽기 전용으로만 실행
+// - 운영(prod) 접속: 조회는 그대로, 쓰기는 실행자가 패널에서 DB 이름을 직접 입력해 확인한 뒤에만 실행
 // - 개발(dev) 접속: 쓰기는 패널에서 한 번 더 확인받은 뒤에만 실행
 // - 비밀번호는 워커 밖으로 나가지 않는다
 import type { OrcaWorkerApi } from 'orca/worker'
@@ -271,7 +271,7 @@ export default function activate(orca: OrcaWorkerApi): void {
     } catch (e) { return { ok: false as const, error: msg(e) } }
   })
 
-  handle('db.query', async ({ id, sql, confirmWrite }): Promise<QueryAnswer> => {
+  handle('db.query', async ({ id, sql, confirmWrite, prodAck }): Promise<QueryAnswer> => {
     if (typeof sql !== 'string' || !sql.trim()) return { ok: false, error: 'SQL 이 비어 있습니다.' }
     if (sql.length > 100_000) return { ok: false, error: 'SQL 이 너무 깁니다.' }
     const c = conns().find((x) => x.id === id)
@@ -282,8 +282,9 @@ export default function activate(orca: OrcaWorkerApi): void {
     if (D.multiple(sql, c.dialect)) return { ok: false, error: '한 번에 한 문장만 실행할 수 있습니다.' }
     const v = D.verb(sql, c.dialect)
     if (!v.read) {
-      if (c.kind === 'prod') return { ok: false, error: `운영 DB 에서는 조회만 할 수 있습니다 (${v.verb} 차단).` }
-      if (!confirmWrite) return { ok: false, needConfirm: true, verb: v.verb }
+      if (!confirmWrite) return { ok: false, needConfirm: true, verb: v.verb, ...(c.kind === 'prod' ? { prod: true } : {}) }
+      // 운영은 실행자가 DB 이름을 직접 입력해야 한다(버튼 한 번으로는 실행되지 않게)
+      if (c.kind === 'prod' && String(prodAck ?? '').trim() !== c.db) return { ok: false, error: `운영 DB 쓰기는 확인 칸에 DB 이름(${c.db})을 정확히 입력해야 실행됩니다.` }
     }
     let h
     const t0 = Date.now()

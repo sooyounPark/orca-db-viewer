@@ -15,7 +15,7 @@ export interface Profile {
   port: number
   db: string
   user: string
-  kind: Kind           // prod = 조회만
+  kind: Kind           // prod = 쓰기는 실행자가 DB 이름을 입력해 확인한 뒤에만
   why: string          // 운영으로 본 이유
   password: 'ok' | 'encrypted' | 'missing' | 'manual'
 }
@@ -38,7 +38,7 @@ export interface QueryResult {
 
 export type QueryAnswer =
   | { ok: true; result: QueryResult }
-  | { ok: false; needConfirm: true; verb: string }
+  | { ok: false; needConfirm: true; verb: string; prod?: boolean }
   | { ok: false; error: string }
 
 declare module 'orca' {
@@ -46,7 +46,7 @@ declare module 'orca' {
     'db.profiles': { output: Profile[] }
     'db.tables': { input: { id: string }; output: { ok: true; tables: TableInfo[]; server: { dialect: Dialect; version: string } } | { ok: false; error: string } }
     'db.columns': { input: { id: string; table: string }; output: { ok: true; columns: ColumnInfo[]; fks: { out: string[][]; in: string[][] } | null } | { ok: false; error: string } }
-    'db.query': { input: { id: string; sql: string; confirmWrite?: boolean }; output: QueryAnswer }
+    'db.query': { input: { id: string; sql: string; confirmWrite?: boolean; prodAck?: string }; output: QueryAnswer }
     /** 자동완성용: 테이블별 컬럼 이름(타입·설명 짧게) */
     'db.schema': { input: { id: string; page?: number; fresh?: boolean }; output: { ok: true; tables: Record<string, { comment: string; cols: [string, string, string][] }>; next: number | null } | { ok: false; error: string } }
     'db.external': { input: { id: string; check?: boolean }; output: { ok: true; app: string | null; askPw?: boolean } | { ok: false; error: string } }

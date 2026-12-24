@@ -142498,7 +142498,7 @@ SELECT 1;
       return { ok: false, error: msg(e) };
     }
   });
-  handle("db.query", async ({ id, sql, confirmWrite }) => {
+  handle("db.query", async ({ id, sql, confirmWrite, prodAck }) => {
     if (typeof sql !== "string" || !sql.trim()) return { ok: false, error: "SQL \uC774 \uBE44\uC5B4 \uC788\uC2B5\uB2C8\uB2E4." };
     if (sql.length > 1e5) return { ok: false, error: "SQL \uC774 \uB108\uBB34 \uAE41\uB2C8\uB2E4." };
     const c = conns().find((x) => x.id === id);
@@ -142508,8 +142508,8 @@ SELECT 1;
     if (D.multiple(sql, c.dialect)) return { ok: false, error: "\uD55C \uBC88\uC5D0 \uD55C \uBB38\uC7A5\uB9CC \uC2E4\uD589\uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4." };
     const v = D.verb(sql, c.dialect);
     if (!v.read) {
-      if (c.kind === "prod") return { ok: false, error: `\uC6B4\uC601 DB \uC5D0\uC11C\uB294 \uC870\uD68C\uB9CC \uD560 \uC218 \uC788\uC2B5\uB2C8\uB2E4 (${v.verb} \uCC28\uB2E8).` };
-      if (!confirmWrite) return { ok: false, needConfirm: true, verb: v.verb };
+      if (!confirmWrite) return { ok: false, needConfirm: true, verb: v.verb, ...c.kind === "prod" ? { prod: true } : {} };
+      if (c.kind === "prod" && String(prodAck ?? "").trim() !== c.db) return { ok: false, error: `\uC6B4\uC601 DB \uC4F0\uAE30\uB294 \uD655\uC778 \uCE78\uC5D0 DB \uC774\uB984(${c.db})\uC744 \uC815\uD655\uD788 \uC785\uB825\uD574\uC57C \uC2E4\uD589\uB429\uB2C8\uB2E4.` };
     }
     let h;
     const t0 = Date.now();

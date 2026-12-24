@@ -6,12 +6,12 @@ import { join, relative, basename } from 'node:path'
 import { createHash } from 'node:crypto'
 import type { Dialect, Kind, Profile } from './protocol'
 
-/** 쓰기를 허용하는 개발 DB 주소. 이 밖의 주소는 모두 조회만 허용한다. */
+/** 쓰기를 허용하는 개발 DB 주소. 이 밖의 주소는 모두 운영으로 보고, 쓰기는 실행자가 DB 이름을 입력해 확인한 뒤에만 허용한다. */
 export const DEFAULT_DEV_HOSTS = ['localhost', '127.0.0.1']
 let DEV_HOSTS = new Set(DEFAULT_DEV_HOSTS)
-/** 설정에서 개발 주소 목록을 바꾼다(운영 확정 주소는 여기 넣어도 조회만) */
+/** 설정에서 개발 주소 목록을 바꾼다(운영 확정 주소는 여기 넣어도 운영으로 본다) */
 export function setDevHosts(list: string[]): void { DEV_HOSTS = new Set(list.map((h) => h.trim().toLowerCase()).filter(Boolean)) }
-/** 운영으로 확인된 주소(조회만). DEV_HOSTS 에 없으면 어차피 조회만이지만 이유 표시용. */
+/** 운영으로 확인된 주소. DEV_HOSTS 에 없으면 어차피 운영으로 보지만 이유 표시용. */
 export const PROD_HOSTS = new Set<string>()
 /** 설정 파일 프로필 이름(application-<여기>.properties)이 운영을 뜻하는지 */
 const PROD_PROFILE = /(^|[-_.])(prod|production|real|live|oper|operation)([-_.]|$)/i

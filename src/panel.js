@@ -60,11 +60,11 @@ function onConn() {
   if (!p) return
   store('current', p.id)
   if (SHEET && sheet && sheet.value.conn !== p.id) saveSql()
-  info.appendChild(el('span', 'badge ' + p.kind, p.kind === 'prod' ? '운영 · 조회만' : '개발 · 쓰기는 확인 후'))
+  info.appendChild(el('span', 'badge ' + p.kind, p.kind === 'prod' ? '운영 · 쓰기는 이름 확인 후' : '개발 · 쓰기는 확인 후'))
   const badge = el('span', 'badge db', Dl.label(p.dialect || 'mariadb', '')); badge.id = 'dbBadge'; info.appendChild(badge)
   info.appendChild(el('span', 'addr', `${p.user}@${p.host}:${p.port}/${p.db}`))
   if (S.extApp && p.kind !== 'prod') { const b = el('button', 'sm ext', 'DBeaver'); b.title = '이 접속을 DBeaver 에서 열기 (임시 접속)'; b.onclick = openExternal; info.appendChild(b) }
-  if (p.kind === 'prod') info.appendChild(el('div', 'prodline', `${p.why}. 조회(SELECT 등)만 실행됩니다.`))
+  if (p.kind === 'prod') info.appendChild(el('div', 'prodline', `${p.why}. 쓰기(INSERT·UPDATE·DDL 등)는 DB 이름(${p.db})을 직접 입력해 확인해야 실행됩니다.`))
   show('roBadge', p.kind === 'prod')
   S.server = null
   window.SqlComplete.setKeywords(Dl.keywords(p.dialect || 'mariadb'))
@@ -73,7 +73,7 @@ function onConn() {
   const needPw = p.password === 'encrypted' || p.password === 'missing'
   show('pwBox', needPw)
   if (needPw) $('pwTitle').textContent = p.password === 'encrypted' ? '설정의 비밀번호가 암호화(ENC)되어 있어 직접 입력이 필요합니다' : '설정 파일에 비밀번호가 없습니다'
-  S.result = null; S.pendingSql = ''; renderResult(); show('qErr', false); show('qNote', false); show('confirm', false); $('qStatus').textContent = ''
+  S.result = null; S.pendingSql = ''; renderResult(); show('qErr', false); show('qNote', false); show('confirm', false); show('cAckRow', false); $('qStatus').textContent = ''
   loadTables()
   loadSchema()
   window.Mapper?.onConn(); window.Api?.onConn()
@@ -368,7 +368,7 @@ async function run(confirmWrite) {
   S.runT = setInterval(() => { $('qStatus').textContent = `실행 중… ${Math.round((Date.now() - t0) / 1000)}초` }, 1000)
   show('qErr', false); show('qNote', false); show('confirm', false)
   try {
-    const r = await req('db.query', { id: p.id, sql, confirmWrite: !!confirmWrite }, 60000)
+    const r = await req('db.query', { id: p.id, sql, confirmWrite: !!confirmWrite, ...(confirmWrite && S.prodAck ? { prodAck: S.prodAck } : {}) }, 60000)
     if (r.ok) {
       S.result = r.result; S.sort = null; $('resFilter').value = ''
       if (r.result.note) { $('qNote').textContent = `${r.result.note} · ${r.result.ms}ms`; show('qNote', true) }
@@ -378,15 +378,13 @@ async function run(confirmWrite) {
       if (confirmWrite && /^\s*(CREATE|ALTER|DROP|RENAME|TRUNCATE|COMMENT)\b/i.test(sql)) refreshAll()   // 구조가 바뀌면 목록·자동완성도 새로
     } else if (r.needConfirm) {
       S.pendingSql = sql; S.pendingMany = null
-      $('cTitle').textContent = `개발 DB 에 ${r.verb} 을(를) 실행할까요?`
-      $('cWhere').textContent = `${p.user}@${p.host}/${p.db} 에 바로 반영됩니다(트랜잭션 후 커밋).`
-      show('confirm', true); $('qStatus').textContent = '확인 대기'
+      askWrite(p, `${r.verb} 을(를) 실행할까요?`, `${p.user}@${p.host}/${p.db} 에 바로 반영됩니다(트랜잭션 후 커밋).`)
     } else {
       $('qErr').textContent = r.error; show('qErr', true); $('qStatus').textContent = ''
     }
   } catch (e) {
     $('qErr').textContent = String(e && e.message || e); show('qErr', true); $('qStatus').textContent = ''
-  } finally { clearInterval(S.runT); S.busy = false; $('run').disabled = false }
+  } finally { clearInterval(S.runT); S.busy = false; $('run').disabled = false; S.prodAck = '' }
 }
 
 // ── 여러 문장 실행: ⇧⌘Enter 로 범위(문장→단락→절→전체)를 넓혀 고르고 ⌘Enter, 또는 드래그 후 ⌘Enter ──
@@ -462,7 +460,19 @@ function expandRange() {
   const next = S.expand.ranges.length > 1 ? ` · ⇧⌘Enter 다시 = ${S.expand.ranges[(S.expand.i + 1) % S.expand.ranges.length].name}` : ''
   $('qStatus').textContent = `범위: ${r.name} (${n}문장) - ⌘Enter 실행${next}`
 }
-/** 문장들을 위에서부터 차례로. 쓰기가 있으면 개발 DB 는 단락당 한 번 확인, 운영은 하나도 실행하지 않고 막는다. 오류가 나면 멈춘다 */
+/** 쓰기 확인창. 운영은 실행자가 DB 이름을 직접 입력해야 [실행] 이 통과한다(워커도 같은 값을 다시 검사) */
+function askWrite(p, what, where) {
+  const prod = p.kind === 'prod'
+  S.prodAck = ''
+  $('cTitle').textContent = (prod ? '⚠ 운영 DB 에 ' : '개발 DB 에 ') + what
+  $('cWhere').textContent = where + (prod ? `\n운영입니다. 실행하려면 아래 칸에 DB 이름 「${p.db}」 를 그대로 입력하세요.` : '')
+  $('cWhere').style.whiteSpace = 'pre-wrap'
+  $('cAck').value = ''; $('cAck').placeholder = prod ? p.db : ''
+  show('cAckRow', prod)
+  show('confirm', true); $('qStatus').textContent = '확인 대기'
+  if (prod) setTimeout(() => $('cAck').focus(), 0)
+}
+/** 문장들을 위에서부터 차례로. 쓰기가 있으면 단락당 한 번 확인(운영은 DB 이름 입력까지). 오류가 나면 멈춘다 */
 async function runMany(stmts, whole, confirmed) {
   const p = prof()
   if (!p || !stmts.length || S.busy) return
@@ -472,11 +482,8 @@ async function runMany(stmts, whole, confirmed) {
     if (writes.length) {
       const cnt = new Map(); for (const v of writes) cnt.set(v.verb, (cnt.get(v.verb) || 0) + 1)
       const kinds = [...cnt].map(([k, n]) => `${k} ${n}`).join(', ')
-      if (p.kind === 'prod') { $('qErr').textContent = `운영 DB 에서는 조회만 할 수 있습니다. 이 범위에 쓰기 ${writes.length}건(${kinds})이 있어 하나도 실행하지 않았습니다.`; show('qErr', true); return }
       S.pendingMany = { stmts, whole }
-      $('cTitle').textContent = `개발 DB 에 ${stmts.length}문장 중 쓰기 ${writes.length}건(${kinds}) 을 실행할까요?`
-      $('cWhere').textContent = `${p.user}@${p.host}/${p.db} 에 위에서부터 차례로 바로 반영됩니다(문장마다 트랜잭션 후 커밋). 오류가 나면 거기서 멈춥니다.`
-      show('confirm', true); $('qStatus').textContent = '확인 대기'
+      askWrite(p, `${stmts.length}문장 중 쓰기 ${writes.length}건(${kinds}) 을 실행할까요?`, `${p.user}@${p.host}/${p.db} 에 위에서부터 차례로 바로 반영됩니다(문장마다 트랜잭션 후 커밋). 오류가 나면 거기서 멈춥니다.`)
       return
     }
   }
@@ -489,7 +496,7 @@ async function runMany(stmts, whole, confirmed) {
       const head = s.replace(/\s+/g, ' ').slice(0, 60)
       $('qStatus').textContent = `실행 중… ${i + 1}/${stmts.length}`
       let r
-      try { r = await req('db.query', { id: p.id, sql: s, confirmWrite: !!confirmed }, 60000) } catch (e) { r = { ok: false, error: String(e && e.message || e) } }
+      try { r = await req('db.query', { id: p.id, sql: s, confirmWrite: !!confirmed, ...(confirmed && S.prodAck ? { prodAck: S.prodAck } : {}) }, 60000) } catch (e) { r = { ok: false, error: String(e && e.message || e) } }
       if (!r.ok) {
         lines.push(`${i + 1}. ✕ ${head}`)
         $('qErr').textContent = `${i + 1}번째 문장에서 멈춤 (뒤 ${stmts.length - i - 1}문장은 실행 안 함)\n${r.needConfirm ? '쓰기 확인이 필요합니다.' : r.error}`
@@ -500,7 +507,7 @@ async function runMany(stmts, whole, confirmed) {
       else { lines.push(`${i + 1}. ${res.rows.length.toLocaleString()}행${res.truncated ? '(잘림)' : ''} · ${res.ms}ms · ${head}`); lastRead = res }
       if (/^\s*(CREATE|ALTER|DROP|RENAME|TRUNCATE|COMMENT)\b/i.test(s)) structural = true
     }
-  } finally { S.busy = false; $('run').disabled = false; $('runBlock').disabled = false }
+  } finally { S.busy = false; $('run').disabled = false; $('runBlock').disabled = false; S.prodAck = '' }
   $('qNote').textContent = lines.join('\n'); $('qNote').style.whiteSpace = 'pre-wrap'; show('qNote', true)
   $('qStatus').textContent = `${failed ? '멈춤' : '완료'} · ${lines.length - (failed ? 1 : 0)}/${stmts.length}문장`
   S.result = lastRead; S.sort = null; $('resFilter').value = ''; renderResult()   // 마지막 SELECT 결과를 표로
@@ -554,8 +561,17 @@ $('dRetry').onclick = () => { if (S.picked) pick(S.picked) }
 $('fkBox').addEventListener('toggle', () => { S.fkOpen = $('fkBox').open })
 $('run').onclick = () => run(false)
 $('runBlock').onclick = expandRange
-$('cYes').onclick = () => { const m = S.pendingMany; S.pendingMany = null; if (m) runMany(m.stmts, m.whole, true); else run(true) }
-$('cNo').onclick = () => { S.pendingMany = null; show('confirm', false); $('qStatus').textContent = '취소함' }
+$('cYes').onclick = () => {
+  const p = prof()
+  if (p && p.kind === 'prod') {
+    const v = $('cAck').value.trim()
+    if (v !== p.db) { $('qStatus').textContent = `DB 이름이 맞지 않아요 (${p.db})`; $('cAck').focus(); return }
+    S.prodAck = v
+  }
+  const m = S.pendingMany; S.pendingMany = null; show('cAckRow', false); if (m) runMany(m.stmts, m.whole, true); else run(true)
+}
+$('cAck').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); $('cYes').click() } else if (e.key === 'Escape') $('cNo').click() }
+$('cNo').onclick = () => { S.pendingMany = null; S.prodAck = ''; show('confirm', false); show('cAckRow', false); $('qStatus').textContent = '취소함' }
 $('sql').onkeydown = (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); if (e.shiftKey) expandRange(); else run(false) } }
 let lintT = 0
 $('sql').oninput = () => { saveSql(); clearTimeout(lintT); lintT = setTimeout(lint, 250) }
